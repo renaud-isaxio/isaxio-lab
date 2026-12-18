@@ -51,7 +51,7 @@ def tete(racine, menu, marque_lien):
     liens = "".join(f'<a href="{h}">{t}</a>' for h, t in menu)
     return f'''<header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="{marque_lien}">Isaxio Lab</a><nav aria-label="Menu">{liens}</nav></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header>'''
 def pied(racine):
-    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine}">Accueil</a><a href="{racine}manifeste/">Le manifeste</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a></nav></div></footer>'''
+    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine}">Accueil</a><a href="{racine}manifeste/">Le manifeste</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a></nav></div></footer>'''
 def haut(racine, titre, desc, url, css):
     return f'''<!doctype html>
 <html lang="fr">
@@ -319,7 +319,7 @@ for n in range(1, 11):
 
 accueil = haut("", "Isaxio Lab · coaching en IA, sans peur ni jargon",
     "Isaxio Lab t'accompagne sur l'IA, en groupe ou en individuel : le cours débutant du mercredi midi, le parcours dirigeant, l'atelier d'équipe.", "https://lab.isaxio.com/", CSS_A) + \
-tete("", [("#formules", "Les formules"), ("#videos", "Les vidéos"), ("#manifeste", "Le manifeste"), ("#nous", "Qui nous sommes"), ("#contact", "Nous écrire")], "./") + f'''
+tete("", [("#formules", "Les formules"), ("#videos", "Les vidéos"), ("#manifeste", "Le manifeste"), ("#nous", "Qui nous sommes"), ("#contact", "Nous écrire"), ("https://axio-assistant.com/", "Axio ↗")], "./") + f'''
 <main>
   <section class="page" data-bloc>
     <div class="hero">
