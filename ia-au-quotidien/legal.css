@@ -1,18 +1,21 @@
-:root{color-scheme:light;--navy:#0B132B;--carte:#FFFDF8;--creme:#F4EEE3;--cuivre:#D97706;--cuivre2:#F2B35C;--cuivre3:#9A4A0A;--ardoise:#3A506B;
---titre:"Bricolage Grotesque",system-ui,sans-serif;--corps:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{color-scheme:light;--ink:#17130f;--red:#e0392d;--red2:#b82a20;--paper:#ebe7de;--card:#f6f3ec;--g1:#6b655e;--g3:#d3cdc1;--sans:'Archivo',system-ui,sans-serif}
+@font-face{font-family:'Archivo';src:url('../media/Archivo-latin.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Archivo';src:url('../media/Archivo-latin-ext.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+100-2BA,U+1E00-1E9F,U+2000-206F}
 *{box-sizing:border-box;margin:0}
-body{font:400 17px/1.65 var(--corps);color:var(--navy);background:var(--creme)}
-.page{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px) 80px}
-.retour{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cuivre3);text-decoration:none;margin-bottom:22px}
+body{font:500 17px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.page{max-width:780px;margin:0 auto;padding:14px clamp(16px,4vw,32px) 80px}
+.page::before{content:"";display:block;height:15px;border-top:7px solid var(--ink);border-bottom:2px solid var(--ink);margin-bottom:22px}
+.retour{display:inline-block;font-weight:800;font-stretch:88%;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--red);text-decoration:none;margin-bottom:22px}
 .retour:hover{text-decoration:underline}
-h1{font-family:var(--titre);font-weight:800;text-transform:uppercase;font-size:clamp(32px,5vw,46px);line-height:1}
-.maj{margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--ardoise)}
-.carte{margin-top:28px;background:var(--carte);border:3px solid var(--navy);border-radius:22px;box-shadow:8px 10px 0 var(--cuivre2);padding:clamp(20px,4vw,36px)}
-h2{font-family:var(--titre);font-weight:800;font-size:22px;line-height:1.15;margin:32px 0 10px}
-h2:first-child{margin-top:0}
+h1{font-weight:880;font-stretch:76%;text-transform:uppercase;font-size:clamp(40px,7vw,72px);line-height:.9;letter-spacing:-.015em}
+.maj{margin-top:12px;font-size:15px;font-weight:600;color:var(--g1)}
+.carte{margin-top:28px;background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 rgba(23,19,15,.16);padding:clamp(20px,4vw,36px)}
+h2{font-weight:850;font-stretch:84%;font-size:24px;line-height:1.12;margin:32px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+h2:first-child{margin-top:0;padding-top:0;border-top:0}
 p,li{margin-top:10px}
 ul{padding-left:22px}
-a{color:var(--cuivre3)}
-.a-completer{background:#ffe7c2;border-radius:4px;padding:0 4px;font-family:var(--mono);font-size:.9em}
-.formulaire{margin-top:14px;padding:16px 18px;border:2px dashed var(--navy);border-radius:14px;font-size:16px}
-footer{margin-top:28px;font-size:14px;color:var(--ardoise);display:flex;flex-wrap:wrap;gap:8px 20px}
+a{color:var(--red2);font-weight:700}
+.a-completer{background:#f6d9d5;border-radius:4px;padding:0 4px;font-size:.95em}
+.formulaire{margin-top:14px;padding:16px 18px;border:3px dashed var(--ink);border-radius:12px;font-size:16px}
+footer{margin-top:28px;font-size:15px;font-weight:600;color:var(--g1);display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:var(--g1)}
