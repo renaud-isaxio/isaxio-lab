@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'IA au quotidien · le cours débutant du mercredi midi · Isaxio Lab</title>
+<meta name="description" content="Une heure en visio, le mercredi midi, pour comprendre l'IA et t'en servir sans peur ni jargon. Pour les débutants. 20&nbsp;€.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lab.isaxio.com/ia-au-quotidien/">
+<meta property="og:title" content="L'IA au quotidien · le cours débutant du mercredi midi · Isaxio Lab">
+<meta property="og:description" content="Une heure en visio, le mercredi midi, pour comprendre l'IA et t'en servir sans peur ni jargon. Pour les débutants. 20&nbsp;€.">
+<meta property="og:image" content="https://lab.isaxio.com/media/partage-ia-au-quotidien.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../axio.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="991af07d-b9c7-4dd4-945d-59c8b4f9254d"></script>
+<style>
+:root{color-scheme:dark;--navy:#0B132B;--navy2:#1C2541;--trait:#2b3a60;--creme:#F4EEE3;--carte:#FFFDF8;--cuivre:#D97706;--cuivre2:#F2B35C;--cuivre3:#9A4A0A;--gris:#9AA7BC;--ardoise:#3A506B;--ciel:#5BC0DE;--alerte:#D9443A;
+--titre:"Bricolage Grotesque",system-ui,sans-serif;--corps:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 var(--corps);color:var(--creme);background:radial-gradient(ellipse 55% 40% at 18% 12%,var(--navy2) 0,transparent 70%),var(--navy);min-height:100vh}
+a{color:inherit}
+.page{max-width:1160px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.lab{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+
+/* colonne gauche */
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--navy2);border:2px solid #34436a;border-radius:999px;padding:5px 18px 5px 5px;font-weight:600;font-size:15px}
+.pill img{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block}
+h1{margin-top:22px;font-family:var(--titre);font-weight:800;text-transform:uppercase;font-size:clamp(48px,7vw,78px);line-height:.92;letter-spacing:-.01em}
+h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--cuivre2);font-size:1.12em;line-height:1}
+.sous{margin-top:18px;font-size:19px;color:#dfe4ee;max-width:32ch}
+.sous b{color:var(--cuivre2)}
+.prog{margin-top:40px}
+.prog ol{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px;counter-reset:n}
+.prog li{counter-increment:n;display:flex;gap:14px;align-items:flex-start;background:var(--navy2);border:2px solid var(--trait);border-radius:16px;padding:12px 16px}
+.prog li::before{content:counter(n,decimal-leading-zero);font-family:var(--mono);font-weight:700;font-size:13px;color:var(--cuivre2);padding-top:3px}
+.prog li.alerte{border-color:var(--cuivre)}
+.axio{display:flex;align-items:flex-end;gap:14px;margin-top:34px}
+.axio img{width:120px;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.bulle{background:#e3f2f8;color:var(--navy);border:2px solid var(--ciel);border-radius:16px;border-bottom-left-radius:4px;padding:12px 15px;font-size:15px;line-height:1.4;margin-bottom:22px}
+
+/* carte de réservation */
+.resa{color-scheme:light;position:sticky;top:24px;background:var(--carte);color:var(--navy);border:3px solid var(--navy);border-radius:26px;box-shadow:10px 12px 0 var(--cuivre2);padding:clamp(22px,3vw,32px)}
+.resa .lab{color:var(--cuivre3)}
+.resa h2{margin-top:8px;font-family:var(--titre);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3vw,32px);line-height:1.02}
+.tampon{position:absolute;top:-16px;right:18px;transform:rotate(7deg);font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--alerte);border:3px solid var(--alerte);border-radius:10px;padding:5px 9px;background:var(--carte)}
+.info{margin-top:10px;color:var(--ardoise);font-size:16px}
+.etape{margin-top:24px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.etape .lab{color:var(--navy)}
+.etape .lab i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--carte);font-size:11px;letter-spacing:0;margin-right:8px}
+.mois{margin-top:14px}
+.mois h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ardoise);margin-bottom:8px}
+.dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.date{appearance:none;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:14px;padding:8px 4px 7px;cursor:pointer;font:inherit;display:grid;justify-items:center;line-height:1.05;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.date b{font-family:var(--titre);font-weight:800;font-size:24px}
+.date span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ardoise);margin-top:3px}
+.date:hover{transform:translate(-1px,-2px);box-shadow:2px 3px 0 var(--navy)}
+.date[aria-pressed="true"]{background:var(--navy);color:var(--carte);box-shadow:3px 4px 0 var(--cuivre2)}
+.date[aria-pressed="true"] span{color:var(--cuivre2)}
+.date:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through;box-shadow:none;transform:none}
+.date:focus-visible,.btn:focus-visible,.plus{margin-top:12px;appearance:none;background:none;border:0;font:600 15px var(--corps);color:var(--cuivre3);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+.total{margin-top:20px;display:flex;align-items:baseline;gap:12px}
+.total b{font-family:var(--mono);font-size:40px;font-weight:700;line-height:1}
+.total s{font-family:var(--mono);color:var(--ardoise);font-size:18px}
+.total span{color:var(--ardoise);font-size:15px}
+.btn{margin-top:18px;display:block;width:100%;text-align:center;text-decoration:none;background:var(--cuivre);color:#fff;border:3px solid var(--navy);border-radius:16px;box-shadow:5px 6px 0 var(--navy);font-family:var(--titre);font-weight:800;font-size:clamp(17px,2vw,20px);text-transform:uppercase;padding:17px 14px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(2px,3px);box-shadow:2px 3px 0 var(--navy)}
+.btn[aria-disabled="true"]{background:#c9ccd3;color:#59627a;box-shadow:none;cursor:not-allowed;transform:none}
+.sur{margin-top:14px;font-size:13px;color:var(--ardoise);text-align:center}
+.q{margin-top:22px;padding-top:16px;border-top:1px solid #e3ddd0;font-size:14px;color:var(--ardoise);text-align:center}
+.q a{color:var(--cuivre3);font-weight:600}
+
+.haut-l{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ig-top{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;background:var(--navy2);border:2px solid #34436a;border-radius:999px;padding:5px 16px 5px 5px;transition:border-color .15s ease}
+.ig-top:hover{border-color:var(--cuivre2)}
+.ig-top .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.ig-top .ic svg{width:22px;height:22px}
+.insta{margin-top:36px;display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--navy2);border:2px solid #34436a;border-radius:20px;padding:16px 18px;transition:border-color .15s ease,transform .15s ease}
+.insta:hover{border-color:var(--cuivre2);transform:translateY(-2px)}
+.insta .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.insta .ic svg{width:28px;height:28px}
+.insta .t{flex:1;min-width:0}
+.insta .t b{display:block;font-family:var(--titre);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.insta .t span{display:block;font-size:15px;color:var(--gris);line-height:1.4}
+.insta .go{flex:none;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--cuivre2);border-radius:999px;padding:9px 14px}
+.legal{grid-column:1/-1;margin-top:8px;padding-top:20px;border-top:1px solid var(--trait);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--gris)}
+.legal a{color:var(--gris)}
+html{scroll-behavior:smooth}
+.cta-mob{display:none;margin-top:22px;text-align:center;text-decoration:none;background:var(--cuivre);color:#fff;border:3px solid var(--carte);border-radius:16px;box-shadow:5px 6px 0 var(--cuivre2);font-family:var(--titre);font-weight:800;font-size:19px;text-transform:uppercase;padding:15px 14px}
+.cta-mob small{display:block;font-family:var(--corps);font-weight:600;font-size:14px;text-transform:none;opacity:.9;margin-top:2px}
+.faq{grid-column:1/-1;max-width:760px}
+.faq details{margin-top:10px;background:var(--navy2);border:2px solid var(--trait);border-radius:16px;padding:0 18px}
+.faq details[open]{border-color:var(--cuivre2)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 0;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:22px;color:var(--cuivre2)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 16px;color:#dfe4ee}
+.faq h2{margin-top:10px;font-family:var(--titre);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3vw,32px)}
+@media (max-width:480px){.insta .go{display:none}}
+@media (max-width:860px){.page{grid-template-columns:1fr}.resa{position:relative;top:0}.axio img{width:96px}.cta-mob{display:block}}
+.prof{margin-top:40px;background:var(--navy2);border:2px solid var(--trait);border-radius:22px;padding:22px}
+.prof .tete{display:flex;align-items:center;gap:16px;margin-top:14px}
+.prof .tete img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--cuivre2);flex:none}
+.prof h2{font-family:var(--titre);font-weight:800;font-size:26px;line-height:1.05}
+.prof .role{margin-top:4px;color:var(--gris);font-size:15px}
+.prof p.txt{margin-top:16px;color:#dfe4ee}
+.prof ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:8px}
+.prof li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.prof li::before{content:"✓";color:var(--cuivre2);font-weight:700}
+.prof .verif{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--gris)}
+.prof .verif a{color:var(--gris)}
+.prof .verif a:first-child{color:var(--cuivre2);font-weight:700}
+/* 18/12/2026 : manifeste (étiquettes de règle, carte, ligne sous le bouton, bloc dirigeants) */
+.prog li .pt{flex:1;min-width:0}
+.regle{flex:none;align-self:center;display:inline-block;padding:7px 0;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--navy);background:var(--cuivre2);border-radius:999px}
+.regle a{position:relative;display:inline-block;text-decoration:none}
+.regle a:first-child{padding-left:11px}
+.regle a:last-child{padding-right:11px}
+.regle a::after{content:attr(data-titre);position:absolute;right:0;bottom:calc(100% + 8px);z-index:5;width:max-content;max-width:min(240px,70vw);white-space:normal;text-transform:none;letter-spacing:0;font:600 14px/1.3 var(--corps);color:var(--navy);background:var(--carte);border:2px solid var(--cuivre);border-radius:12px;padding:8px 11px;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
+.regle a:hover::after,.regle a:focus-visible::after,.regle a.ouvert::after{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.regle a:hover,.regle a:focus-visible,.regle a.ouvert{text-decoration:underline;text-underline-offset:3px;outline:none}
+.mani{color-scheme:light;margin-top:40px;background:var(--carte);color:var(--navy);border:3px solid var(--navy);border-radius:22px;box-shadow:8px 9px 0 var(--cuivre2);padding:22px}
+.mani .lab{color:var(--cuivre3)}
+.mani h2{margin-top:8px;font-family:var(--titre);font-weight:800;font-size:clamp(24px,3vw,30px);line-height:1.05}
+.mani .signe{margin-top:6px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--cuivre3)}
+.mani .txt{margin-top:14px;color:var(--ardoise)}
+.mani ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:8px}
+.mani li{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.mani li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--cuivre);transform:translateY(-2px)}
+.mani .lire{display:inline-block;margin-top:18px;text-decoration:none;font-family:var(--titre);font-weight:800;font-size:17px;color:var(--carte);background:var(--navy);border-radius:14px;padding:12px 18px;transition:transform .12s ease}
+.mani .lire:hover{transform:translate(2px,2px)}
+.r1{margin-top:10px;font-size:14px;font-weight:600;color:var(--navy);text-align:center}
+.r1 a{color:var(--cuivre3)}
+.pro{grid-column:1/-1;max-width:760px;border:2px dashed var(--trait);border-radius:16px;padding:16px 18px}
+.pro h2{font-family:var(--titre);font-weight:800;font-size:19px}
+.pro p{margin-top:4px;font-size:15px;color:var(--gris)}
+.pro a{color:var(--cuivre2);font-weight:600}
+@media (max-width:480px){.prog li{flex-wrap:wrap}.prog li .pt{flex:1 1 calc(100% - 40px)}.regle{margin-left:27px}.regle a::after{right:auto;left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <section>
+    <div class="haut-l">
+      <div class="pill"><img src="../media/renaud-160.jpg" alt="Renaud" width="42" height="42"><span>Renaud Bertrand · 12 ans dans la tech</span></div>
+      <a class="ig-top" href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="ia-quotidien-instagram-haut"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>@isaxio.lab</a>
+    </div>
+    <h1>L'IA au <em>quotidien</em></h1>
+    <p class="sous">Le cours pour <b>débuter</b> : comprendre ce qu'est l'IA et apprendre les bases, en une heure de visio. Aucune connaissance nécessaire.</p>
+    <a class="cta-mob" href="#resa" data-umami-event="ia-quotidien-cta-mobile">Réserver · 20&#8239;€<small>Choisis ton mercredi</small></a>
+    <div class="prog">
+      <p class="lab">Ce qu'on fait ensemble</p>
+      <ol>
+        <li><span class="pt">Comprendre ce qu'est l'IA et ce qu'elle sait faire, simplement</span><span class="regle"><a href="../manifeste/#regle-1" data-titre="Personne n'est en retard" aria-label="Règle 1 du manifeste : Personne n'est en retard" data-umami-event="ia-quotidien-regle-1">Règle 1</a></span></li>
+        <li><span class="pt">Découvrir les principaux outils (ChatGPT, Claude, Gemini…) et lequel choisir</span><span class="regle"><a href="../manifeste/#regle-6" data-titre="Le problème d'abord, l'outil ensuite" aria-label="Règle 6 du manifeste : Le problème d'abord, l'outil ensuite" data-umami-event="ia-quotidien-regle-6">Règle 6</a></span></li>
+        <li><span class="pt">Savoir lui poser une question pour obtenir une réponse utile</span><span class="regle"><a href="../manifeste/#regle-2" data-titre="Tu réfléchis d'abord, je t'aide ensuite" aria-label="Règle 2 du manifeste : Tu réfléchis d'abord, je t'aide ensuite" data-umami-event="ia-quotidien-regle-2">Règle 2</a></span></li>
+        <li><span class="pt">Voir ce qu'elle peut faire pour toi au quotidien</span><span class="regle"><a href="../manifeste/#regle-10" data-titre="On apprend en faisant, sur ses vrais dossiers" aria-label="Règle 10 du manifeste : On apprend en faisant, sur ses vrais dossiers" data-umami-event="ia-quotidien-regle-10">Règle 10</a></span></li>
+        <li class="alerte"><span class="pt">Repérer ses erreurs et les arnaques, savoir quand ne pas lui faire confiance</span><span class="regle"><a href="../manifeste/#regle-4" data-titre="Je me trompe avec aplomb" aria-label="Règles 4 du manifeste : Je me trompe avec aplomb" data-umami-event="ia-quotidien-regle-4">Règles 4</a> <a href="../manifeste/#regle-5" data-titre="Tu sais où vont tes données" aria-label="et 5 du manifeste : Tu sais où vont tes données" data-umami-event="ia-quotidien-regle-5">et 5</a></span></li>
+      </ol>
+    </div>
+    <div class="axio">
+      <img src="../media/axio-telephone.webp" alt="" width="120" loading="lazy">
+      <p class="bulle">Tu n'as jamais utilisé l'IA ? Parfait, ce cours est fait pour toi. On part de zéro, ensemble.</p>
+    </div>
+    <div class="mani" id="manifeste">
+      <p class="lab">Le manifeste Isaxio Lab</p>
+      <h2>Dix règles pour vivre avec l'IA.</h2>
+      <p class="signe">Écrites par une IA, signées par deux humains.</p>
+      <p class="txt">On ne t'apprend pas une liste d'outils. On t'apprend une façon de t'en servir, qui tient en quatre préférences&nbsp;:</p>
+      <ul>
+        <li><span><b>Comprendre</b>, plutôt que courir après chaque nouveauté</span></li>
+        <li><span><b>L'humain qui valide</b>, plutôt que l'IA qui décide seule</span></li>
+        <li><span><b>Tes usages à toi</b>, plutôt que les recettes des autres</span></li>
+        <li><span><b>La curiosité</b>, plutôt que la peur</span></li>
+      </ul>
+      <a class="lire" href="../manifeste/" data-umami-event="ia-quotidien-manifeste">Lire les dix règles <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="prof">
+      <p class="lab">Ton coach</p>
+      <div class="tete">
+        <img src="../media/renaud-160.jpg" alt="Renaud Bertrand" width="84" height="84" loading="lazy">
+        <div><h2>Renaud Bertrand</h2><p class="role">Senior Delivery Manager et Program Manager, plus de 12 ans dans la tech</p></div>
+      </div>
+      <p class="txt">Mon métier, c'est de piloter des projets tech et de faire travailler ensemble les équipes techniques et ceux qui utilisent les outils. Je suis passé par Accenture, et aujourd'hui l'IA fait partie de mon travail de tous les jours.</p>
+      <ul>
+        <li>Avec Isaxio, je conçois Axio, un assistant IA pour les petites entreprises. Je sais donc où l'IA aide et où elle se trompe</li>
+        <li>J'explique l'IA en vidéo, sans peur ni jargon, sur Instagram</li>
+        <li>Mon objectif : qu'à la fin de l'heure, tu saches t'en servir seul</li>
+      </ul>
+      <p class="verif"><a href="https://www.linkedin.com/in/renaud-bertrand-directeur-de-projet-digital/" target="_blank" rel="noopener" data-umami-event="ia-quotidien-linkedin">Mon parcours sur LinkedIn</a></p>
+    </div>
+    <a class="insta" href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="ia-quotidien-instagram">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span>
+      <span class="t"><b>@isaxio.lab</b><span>J'explique l'IA sans peur ni jargon, en vidéo. Et tu peux me poser tes questions en privé.</span></span>
+      <span class="go">Suivre</span>
+    </a>
+  </section>
+
+  <aside class="resa" id="resa" aria-labelledby="resa-titre">
+    <span class="tampon">Débutants</span>
+    <p class="lab">Réserve ta place</p>
+    <h2 id="resa-titre">Le mercredi, 12 h – 13 h</h2>
+    <p class="info">Une heure en visio sur Google Meet. Le lien s'affiche juste après le paiement.</p>
+
+    <div class="etape"><p class="lab"><i>1</i>Choisis ton mercredi</p></div>
+    <div id="calendrier"></div>
+    <button type="button" class="plus" id="plus" hidden>Voir les dates suivantes</button>
+
+    <div class="total" aria-live="polite"><b>20&#8239;€</b><span>pour une séance</span></div>
+    <a class="btn" id="reserver" href="#" aria-disabled="true" data-umami-event="ia-quotidien-reserver">Choisis d'abord un mercredi</a>
+    <p class="sur">Paiement sécurisé par Stripe : carte bancaire ou Apple Pay. En réservant, tu acceptes les <a href="cgv/">conditions générales de vente</a>.</p>
+    <p class="r1">Personne n'est en retard. C'est <a href="../manifeste/#regle-1">la règle n°1 du manifeste</a>.</p>
+    <p class="q">Une question ? Écris-moi en privé sur Instagram : <a href="https://www.instagram.com/isaxio.lab/">@isaxio.lab</a></p>
+  </aside>
+  <section class="faq" aria-labelledby="faq-titre">
+    <p class="lab">Avant de réserver</p>
+    <h2 id="faq-titre">Tes questions</h2>
+    <details><summary>Combien de personnes ?</summary><p>Un petit groupe, en visio. Tu peux garder ta caméra coupée et poser tes questions dans le chat, à tout moment.</p></details>
+    <details><summary>Et si je ne peux plus venir ?</summary><p>Préviens-moi au moins 48 h avant, en privé sur Instagram ou par e-mail : je reporte ta place à un autre mercredi, ou je te rembourse. Après, la séance reste due.</p></details>
+    <details><summary>Je n'y connais vraiment rien, c'est grave ?</summary><p>Au contraire, ce cours est fait pour toi. On part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet, rien à installer.</p></details>
+    <details><summary>Qui a écrit le manifeste ?</summary><p>Une IA, Claude. Renaud et Karim l'ont relu et signé. C'est la règle 8&nbsp;: on dit quand on se sert de l'IA.</p></details>
+  </section>
+  <section class="pro" aria-labelledby="pro-titre">
+    <h2 id="pro-titre">Tu diriges une petite entreprise ?</h2>
+    <p>Avec Karim, on accompagne aussi les dirigeants et leurs équipes. <a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="ia-quotidien-dirigeants">Écris-moi en privé sur Instagram</a>, on en parle.</p>
+  </section>
+  <footer class="legal"><span>Bertrand Conseil</span><a href="cgv/">Conditions générales de vente</a><a href="mentions-legales/">Mentions légales et données personnelles</a></footer>
+</main>
+
+<script>
+(function(){
+  var tactile=window.matchMedia('(hover:none)').matches, liens=document.querySelectorAll('.regle a');
+  function fermer(sauf){liens.forEach(function(a){if(a!==sauf)a.classList.remove('ouvert')})}
+  liens.forEach(function(a){a.addEventListener('click',function(e){
+    if(!tactile)return;
+    if(!a.classList.contains('ouvert')){e.preventDefault();fermer(a);a.classList.add('ouvert')}
+  })});
+  document.addEventListener('click',function(e){if(!e.target.closest('.regle a'))fermer(null)});
+})();
+</script>
+<script>
+(function(){
+  var LIEN_STRIPE='https://buy.stripe.com/8x23cxfF4eJL9mG8Pz7wA00';
+  var NB_SEMAINES=24, VISIBLES=8;
+  /* Mercredis sans cours : ajouter la date au format AAAA-MM-JJ, par exemple '2026-12-23' */
+  var DATES_FERMEES=['2026-12-30'];
+  /* Le jour même, on peut encore réserver jusqu'à 11 h 30 */
+  var LIMITE_JOUR_MEME={h:11,m:30};
+
+  var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var MOIS_COURT=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+  /* les 24 prochains mercredis */
+  var now=new Date(), d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var ecart=(3-d.getDay()+7)%7;
+  if(ecart===0 && (now.getHours()>LIMITE_JOUR_MEME.h || (now.getHours()===LIMITE_JOUR_MEME.h && now.getMinutes()>=LIMITE_JOUR_MEME.m))) ecart=7;
+  d.setDate(d.getDate()+ecart);
+  /* toujours 24 mercredis réservables : une date fermée est remplacée par le mercredi suivant */
+  var dates=[];
+  while(dates.length<NB_SEMAINES){if(DATES_FERMEES.indexOf(iso(d))<0)dates.push(new Date(d));d.setDate(d.getDate()+7)}
+
+  var cal=document.getElementById('calendrier'), plus=document.getElementById('plus'), btn=document.getElementById('reserver');
+  var choix=null, toutVoir=false;
+
+  function dessiner(){
+    cal.innerHTML='';
+    var liste=toutVoir?dates:dates.slice(0,VISIBLES), groupe=null, grille=null;
+    liste.forEach(function(x){
+      var cle=x.getFullYear()+'-'+x.getMonth();
+      if(cle!==groupe){
+        groupe=cle;
+        var m=document.createElement('div');m.className='mois';
+        var h=document.createElement('h3');h.textContent=MOIS[x.getMonth()]+' '+x.getFullYear();
+        grille=document.createElement('div');grille.className='dates';
+        m.appendChild(h);m.appendChild(grille);cal.appendChild(m);
+      }
+      var b=document.createElement('button');b.type='button';b.className='date';
+      var id=iso(x), ferme=DATES_FERMEES.indexOf(id)>-1;
+      b.innerHTML='<b>'+x.getDate()+'</b><span>'+MOIS_COURT[x.getMonth()]+'</span>';
+      b.setAttribute('aria-label','Mercredi '+x.getDate()+' '+MOIS[x.getMonth()]+(ferme?', pas de cours':''));
+      b.setAttribute('aria-pressed',choix===id?'true':'false');
+      if(ferme)b.disabled=true;
+      b.addEventListener('click',function(){choix=id;dessiner();maj()});
+      grille.appendChild(b);
+    });
+    plus.hidden=toutVoir;
+  }
+  plus.addEventListener('click',function(){toutVoir=true;dessiner()});
+
+  function maj(){
+    if(!choix){btn.setAttribute('aria-disabled','true');btn.href='#';btn.textContent="Choisis d'abord un mercredi";return}
+    var x=dates.filter(function(y){return iso(y)===choix})[0];
+    var url=LIEN_STRIPE+'?client_reference_id=mercredi-'+choix;
+    btn.href=url;btn.removeAttribute('aria-disabled');
+    btn.textContent='Je réserve le mercredi '+x.getDate()+' '+MOIS[x.getMonth()];
+  }
+  btn.addEventListener('click',function(e){
+    if(!choix){e.preventDefault();cal.querySelector('.date:not(:disabled)').focus();return}
+    try{localStorage.setItem('iaq-date',choix)}catch(err){}
+  });
+  dessiner();maj();
+})();
+</script>
+</body>
+</html>

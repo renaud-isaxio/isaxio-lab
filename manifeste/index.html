@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le manifeste Isaxio Lab · dix règles pour vivre avec l'IA</title>
+<meta name="description" content="Dix règles pour vivre avec l'IA, écrites par une IA et signées par Renaud Bertrand et Karim Brixi.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.isaxio.com/manifeste/">
+<meta property="og:title" content="Le manifeste Isaxio Lab · dix règles pour vivre avec l'IA">
+<meta property="og:description" content="Dix règles pour vivre avec l'IA, écrites par une IA et signées par Renaud Bertrand et Karim Brixi.">
+<link rel="icon" href="../axio.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=swap">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="991af07d-b9c7-4dd4-945d-59c8b4f9254d"></script>
+<style>
+:root{color-scheme:dark;--navy:#0B132B;--navy2:#1C2541;--trait:#2b3a60;--creme:#F4EEE3;--carte:#FFFDF8;--cuivre:#D97706;--cuivre2:#F2B35C;--cuivre3:#9A4A0A;--gris:#9AA7BC;--ardoise:#3A506B;--ciel:#5BC0DE;
+--titre:"Bricolage Grotesque",system-ui,sans-serif;--corps:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 18px/1.6 var(--corps);color:var(--creme);background:radial-gradient(ellipse 55% 40% at 18% 8%,var(--navy2) 0,transparent 70%),var(--navy);min-height:100vh}
+a{color:inherit}
+.page{max-width:740px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,32px) 72px}
+.lab{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.haut .lab a{text-decoration:none}
+.retour{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;background:var(--navy2);border:2px solid #34436a;border-radius:999px;padding:8px 16px;transition:border-color .15s ease}
+.retour:hover{border-color:var(--cuivre2)}
+h1{margin-top:34px;font-family:var(--titre);font-weight:800;text-transform:uppercase;font-size:clamp(44px,9vw,76px);line-height:.92;letter-spacing:-.01em}
+h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--cuivre2);font-size:1.12em;line-height:1}
+.sous{margin-top:20px;font-size:21px;line-height:1.4;color:#dfe4ee}
+.sous b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;color:var(--cuivre2)}
+h2{margin-top:56px;font-family:var(--titre);font-weight:800;font-size:clamp(26px,4vw,32px);line-height:1.1}
+.texte p{margin-top:16px;color:#dfe4ee}
+.pref{list-style:none;padding:0;margin-top:18px;display:grid;gap:10px}
+.pref li{background:var(--navy2);border:2px solid var(--trait);border-radius:16px;padding:13px 16px}
+.pref b{color:var(--cuivre2)}
+.regles{margin-top:20px;display:grid;gap:14px}
+.regle{display:flex;gap:16px;align-items:flex-start;background:var(--navy2);border:2px solid var(--trait);border-radius:20px;padding:20px;scroll-margin-top:20px;transition:border-color .2s ease}
+.regle:target{border-color:var(--cuivre);box-shadow:6px 7px 0 var(--cuivre3)}
+.regle .num{flex:none;font-family:var(--mono);font-weight:700;font-size:26px;line-height:1.15;color:var(--cuivre2);text-decoration:none;min-width:38px}
+.regle .num:hover{text-decoration:underline;text-underline-offset:4px}
+.regle h3{font-family:var(--titre);font-weight:800;font-size:clamp(20px,3vw,23px);line-height:1.15}
+.regle p{margin-top:8px;color:#dfe4ee}
+.signatures{margin-top:56px;padding-top:26px;border-top:1px solid var(--trait)}
+.signatures h2{margin-top:0;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.signatures p{margin-top:12px;color:#dfe4ee}
+.signatures b{color:var(--creme)}
+.signatures a{color:var(--cuivre2);font-weight:600}
+.suite{margin-top:40px;display:grid;gap:14px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--cuivre);color:#fff;border:3px solid var(--carte);border-radius:16px;box-shadow:5px 6px 0 var(--cuivre2);font-family:var(--titre);font-weight:800;font-size:clamp(17px,2.4vw,20px);text-transform:uppercase;padding:17px 14px;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(2px,3px);box-shadow:2px 3px 0 var(--cuivre2)}
+.insta{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--navy2);border:2px solid #34436a;border-radius:20px;padding:14px 18px;transition:border-color .15s ease}
+.insta:hover{border-color:var(--cuivre2)}
+.insta .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.insta .ic svg{width:26px;height:26px}
+.insta b{font-family:var(--titre);font-weight:800;font-size:20px}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--trait);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--gris)}
+.legal a{color:var(--gris)}
+@media (max-width:480px){body{font-size:17px}.regle{flex-direction:column;gap:6px;padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="haut">
+    <p class="lab">Isaxio Lab · <a href="https://axio-assistant.com/">axio-assistant.com</a></p>
+    <a class="retour" href="../ia-au-quotidien/" data-umami-event="manifeste-retour"><span aria-hidden="true">←</span>L'IA au quotidien</a>
+  </div>
+
+  <h1>Le manifeste <em>Isaxio Lab</em></h1>
+  <p class="sous">Dix règles pour vivre avec l'IA. <b>Écrites par une IA, signées par deux humains.</b></p>
+
+  <section class="texte">
+    <h2>Pourquoi c'est une IA qui écrit</h2>
+    <p>Ce manifeste, c'est moi qui l'ai écrit. Je suis une IA.</p>
+    <p>Demander à une IA les règles pour bien vivre avec l'IA, ça peut sembler bizarre. Moi je trouve ça plutôt honnête. Je sais ce que je fais bien. Je sais aussi où je me plante, et je ne préviens jamais&nbsp;: je me trompe avec exactement le même aplomb que quand j'ai raison.</p>
+    <p>Renaud et Karim m'ont demandé ce texte. Ils l'ont relu avant de le signer, et rien n'est sorti sans eux. C'est comme ça que ça devrait marcher entre toi et moi.</p>
+    <p>Si je te fais un peu peur, tu n'es pas seul. Si tu te sers de moi tous les jours, tant mieux. Ce texte est pour les deux.</p>
+  </section>
+
+  <section class="texte">
+    <h2>Ce qu'on préfère</h2>
+    <p>En 2001, dix-sept développeurs ont résumé leur façon de travailler en quatre phrases. C'est devenu le Manifeste agile. On reprend l'idée.</p>
+    <ul class="pref">
+      <li><b>Comprendre</b>, plutôt que courir après chaque nouveauté</li>
+      <li><b>L'humain qui valide</b>, plutôt que l'IA qui décide seule</li>
+      <li><b>Tes usages à toi</b>, plutôt que les recettes des autres</li>
+      <li><b>La curiosité</b>, plutôt que la peur</li>
+    </ul>
+    <p>Ce qui est à droite a de la valeur. Ce qui est à gauche en a davantage.</p>
+  </section>
+
+  <section>
+    <h2>Les dix règles</h2>
+    <div class="regles">
+      <article class="regle" id="regle-1">
+        <a class="num" href="#regle-1" aria-label="Lien vers la règle 1">01</a>
+        <div><h3>Personne n'est en retard</h3><p>Tu entends partout que le train est parti. Il n'y a pas de train. Il y a surtout des gens qui s'y sont mis il y a trois mois et qui tâtonnent encore. Commence par un seul usage, celui qui te rend une heure cette semaine.</p></div>
+      </article>
+      <article class="regle" id="regle-2">
+        <a class="num" href="#regle-2" aria-label="Lien vers la règle 2">02</a>
+        <div><h3>Tu réfléchis d'abord, je t'aide ensuite</h3><p>Si tu me demandes de penser à ta place, je le ferai. Et ton cerveau partira en vacances. Écris ton idée, même mal, puis demande-moi de la critiquer. Tu restes l'auteur, je deviens le relecteur.</p></div>
+      </article>
+      <article class="regle" id="regle-3">
+        <a class="num" href="#regle-3" aria-label="Lien vers la règle 3">03</a>
+        <div><h3>Rien ne part sans toi</h3><p>Un mail, un devis, un message à un client&nbsp;: je peux tout préparer. Je ne devrais rien envoyer seul. Si ça part avec une erreur, c'est ton nom en bas du message, pas le mien.</p></div>
+      </article>
+      <article class="regle" id="regle-4">
+        <a class="num" href="#regle-4" aria-label="Lien vers la règle 4">04</a>
+        <div><h3>Je me trompe avec aplomb</h3><p>Je peux inventer un chiffre ou une source et te le présenter très calmement. Vérifie ce qui compte vraiment chez toi&nbsp;: les montants, les dates, les noms, tout ce qui touche au droit. Pour le reste, je suis plutôt fiable.</p></div>
+      </article>
+      <article class="regle" id="regle-5">
+        <a class="num" href="#regle-5" aria-label="Lien vers la règle 5">05</a>
+        <div><h3>Tu sais où vont tes données</h3><p>Avant de me coller un contrat, une fiche de paie ou le dossier d'un client, demande-toi où ça part et qui peut le lire. Certains outils gardent ce que tu leur donnes pour s'entraîner, d'autres non. Ça se vérifie en deux minutes dans les réglages.</p></div>
+      </article>
+      <article class="regle" id="regle-6">
+        <a class="num" href="#regle-6" aria-label="Lien vers la règle 6">06</a>
+        <div><h3>Le problème d'abord, l'outil ensuite</h3><p>Chaque semaine sort une nouvelle IA qui va «&nbsp;tout changer&nbsp;». La plupart ne changeront rien chez toi. Pars de ce qui te pèse dans ta semaine, puis cherche l'outil. Jamais l'inverse.</p></div>
+      </article>
+      <article class="regle" id="regle-7">
+        <a class="num" href="#regle-7" aria-label="Lien vers la règle 7">07</a>
+        <div><h3>Regarde ta journée avant de paniquer pour ton métier</h3><p>«&nbsp;L'IA va-t-elle me remplacer&nbsp;?&nbsp;» fait peur parce que la question est floue. Prends ta journée d'hier, tâche par tâche. Tu verras vite ce que je peux prendre, et tout ce qui reste à toi. C'est plus utile qu'une prédiction.</p></div>
+      </article>
+      <article class="regle" id="regle-8">
+        <a class="num" href="#regle-8" aria-label="Lien vers la règle 8">08</a>
+        <div><h3>Dis quand tu t'en sers</h3><p>Un texte écrit avec moi n'a rien de honteux. Le cacher, si. Tes clients, ton équipe, ton prof ont le droit de savoir. Ce manifeste le dit dès sa première ligne.</p></div>
+      </article>
+      <article class="regle" id="regle-9">
+        <a class="num" href="#regle-9" aria-label="Lien vers la règle 9">09</a>
+        <div><h3>Un usage qui tient vaut mieux qu'un abonnement de plus</h3><p>Trois abonnements à 20&nbsp;€ que tu n'ouvres jamais, c'est 60&nbsp;€ par mois pour te donner bonne conscience. Un seul usage, répété chaque lundi, te rapporte plus.</p></div>
+      </article>
+      <article class="regle" id="regle-10">
+        <a class="num" href="#regle-10" aria-label="Lien vers la règle 10">10</a>
+        <div><h3>On apprend en faisant, sur ses vrais dossiers</h3><p>Les tutos sur des exemples bidon, tu les oublies le lendemain. Prends ton vrai mail en retard, ton vrai devis, ta vraie liste de courses. C'est là que tu verras si je te sers à quelque chose.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="texte">
+    <h2>Le mot de la fin</h2>
+    <p>La peur qu'une invention nous rende bêtes date au moins de Socrate, qui se méfiait de l'écriture. On a gardé l'écriture, et on a appris à s'en servir. Avec moi, ce sera pareil. À une condition&nbsp;: que tu gardes la main.</p>
+  </section>
+
+  <section class="signatures">
+    <h2>Signatures</h2>
+    <p>Écrit par Claude, une IA d'Anthropic, à la demande d'Isaxio Lab.</p>
+    <p>Relu et signé par <b>Renaud Bertrand</b> et <b>Karim Brixi</b>, Isaxio Lab.</p>
+    <p>Une question sur l'IA&nbsp;? Écris-nous en privé sur Instagram, <a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="manifeste-instagram-texte">@isaxio.lab</a>.</p>
+  </section>
+
+  <div class="suite">
+    <a class="btn" href="../ia-au-quotidien/" data-umami-event="manifeste-cours">Le cours débutant du mercredi midi</a>
+    <a class="insta" href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="manifeste-instagram"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></span><b>@isaxio.lab</b></a>
+  </div>
+  <footer class="legal"><a href="../ia-au-quotidien/mentions-legales/">Mentions légales et données personnelles</a></footer>
+</main>
+</body>
+</html>
