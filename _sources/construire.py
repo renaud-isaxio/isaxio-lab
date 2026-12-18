@@ -65,7 +65,8 @@ def haut(racine, titre, desc, url, css):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{desc}">
-<link rel="icon" href="{racine}axio.webp">
+<link rel="icon" href="{racine}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{racine}apple-touch-icon.png">
 <link rel="preload" href="{racine}media/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
