@@ -2,3 +2,10 @@
 .playwright-mcp/
 .taste-skill/
 .manifeste-source.html
+# prix internes, notes pour Renaud, captures et fichiers de fabrication : jamais dans le dépôt public
+_content/prix-internes.json
+A-VALIDER-renaud.md
+_captures/
+_fabrique/
+node_modules/
+__pycache__/

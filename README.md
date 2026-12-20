@@ -1,10 +1,34 @@
 # Isaxio Lab : lab.isaxio.com
 
-Site d'Isaxio Lab (média et coaching IA). Pages statiques, prévues pour GitHub Pages sur le domaine **lab.isaxio.com** (fichier `CNAME`).
+Site d'Isaxio Lab (média et coaching IA). Pages statiques, publiées par GitHub Pages sur **lab.isaxio.com** (fichier `CNAME`).
+Tout push sur `main` publie le site en une minute : travailler sur une branche. Tout le site reste en `noindex,nofollow` jusqu'à l'accord écrit de Renaud.
 
-- `/ia-au-quotidien/` : le cours débutant du mercredi midi (Stripe, CGV, mentions légales, page de remerciement).
-- `/manifeste/` : le manifeste Isaxio Lab, ancres `#regle-1` à `#regle-10`.
-- `/` : renvoie vers le cours.
+## Les pages
 
-Préparé le 18/12/2026 à partir de `axio-assistant-git` (commit 24784be). Pas encore en ligne.
-Tout push sur `main` publie le site : travailler sur une branche.
+- `/` accueil, `/manifeste/` (ancres `#regle-1` à `#regle-10`), `/ia-au-quotidien/` (cours du mercredi, Stripe, CGV, mentions légales, merci) : la page du cours et ses pages légales sont écrites à la main, on n'y touche pas.
+- Catalogue, fabriqué à partir de `_content/offres.json` : `/gratuit/`, `/regles/`, `/quiz/`, `/kits/`, `/seance/`, `/cadeau/`, `/dirigeants/` (scan en haut, `#scan`), `/equipes/`.
+- Brouillons, construits mais liés nulle part et hors `sitemap.xml` : `/cohorte/`, `/soiree/`.
+
+## La source de données
+
+- `_content/offres.json` : une entrée par offre ou ressource. `statut` vaut `live`, `waitlist` ou `draft`. Les cartes de l'accueil et les pages en sortent.
+- `_content/quiz.json` : questions, profils, offres recommandées par couloir.
+- `_content/config.json` : `FORM_ENDPOINT` (adresse qui reçoit les formulaires, vide = « Écris-moi en privé sur Instagram » à la place), `SCAN_URL` (page de réservation du scan, vide = « Écris-moi en privé »), `SIGNATURES` et `SEUIL_SIGNATURES` (le compteur ne s'affiche qu'à partir du seuil).
+- `_content/prix-internes.json` : jamais dans le dépôt (il est public). Un prix ne s'affiche que si `afficher_prix` vaut `true` **et** que `cta_paiement.url` est rempli dans `offres.json`.
+
+Les dossiers qui commencent par `_` ne sont pas servis par GitHub Pages.
+
+## Fabriquer
+
+    python3 _sources/construire.py .          # accueil, manifeste, catalogue, sitemap.xml
+    cd _sources && python3 ressources.py ..   # gabarits des PDF, carrousels, images du quiz (dans _fabrique/)
+    PW=<chemin de playwright> node _sources/rendu.mjs . "<dossier de copie des carrousels>"   # rendu dans media/ressources/
+
+## Contrôler avant de publier
+
+    python3 -m http.server 4391 --bind 127.0.0.1
+    python3 _sources/controles.py .                                      # prix, mots interdits, brouillons, noindex, PDF
+    PW=... node _sources/captures.mjs http://127.0.0.1:4391 _captures / /gratuit/ ...   # captures mobile et ordinateur, liens, ancres
+    PW=... node _sources/test-quiz.mjs http://127.0.0.1:4391 _captures  # profils, égalités, clavier
+
+Le formulaire commun (`catalogue.js`) envoie en JSON vers `FORM_ENDPOINT` : `source`, `prenom`, `email`, `nouvelles` (oui ou non), `page`, et selon le cas `profil`, `couloir`, `kit`. Un champ piège invisible écarte les robots.

@@ -1,0 +1,8 @@
+{
+  "_lisez_moi": "Réglages du site. FORM_ENDPOINT : adresse qui reçoit les formulaires (vide = les formulaires sont remplacés par « Écris-moi en privé sur Instagram »). SCAN_URL : page de réservation du scan (vide = « Écris-moi en privé »). SIGNATURES : nombre réel de signatures du manifeste, à mettre à jour à la main. Le compteur ne s'affiche qu'à partir de SEUIL_SIGNATURES.",
+  "FORM_ENDPOINT": "",
+  "SCAN_URL": "",
+  "INSTAGRAM": "https://www.instagram.com/isaxio.lab/",
+  "SIGNATURES": 0,
+  "SEUIL_SIGNATURES": 100
+}

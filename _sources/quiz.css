@@ -1,0 +1,27 @@
+
+.quiz{min-height:70vh}
+.q-tete{display:grid;gap:10px;max-width:860px}
+.q-barre{height:8px;background:var(--g3);border-radius:4px;overflow:hidden}
+.q-barre u{display:block;height:8px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .35s var(--ease)}
+#q-jeu fieldset{border:0;padding:0;margin:clamp(22px,3vw,40px) 0 0;min-width:0;max-width:860px}
+.q-titre{padding:0;font-weight:880;font-stretch:76%;text-transform:uppercase;line-height:.96;letter-spacing:-.015em;font-size:clamp(32px,5vw,64px);text-wrap:balance}
+.q-titre:focus{outline:none}
+.q-rep{display:grid;gap:12px;margin-top:clamp(20px,3vw,34px)}
+.q-rep label{position:relative;display:flex;align-items:center;gap:16px;cursor:pointer;border:3px solid var(--ink);border-radius:12px;padding:18px 20px 16px;background:var(--card);font-weight:700;font-size:clamp(18px,1.9vw,23px);line-height:1.2;transition:transform .14s var(--ease),box-shadow .14s var(--ease),background .14s,color .14s}
+.q-rep input{flex:none;width:24px;height:24px;accent-color:var(--red2);margin:0}
+.q-rep label:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(23,19,15,.2)}
+.q-rep label:has(input:checked){background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--red);transform:translate(-2px,-2px)}
+.q-rep label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.q-nav{display:flex;justify-content:space-between;gap:14px;margin-top:clamp(22px,3vw,34px);max-width:860px}
+#q-res .titre{font-size:clamp(52px,10vw,150px)}
+#q-res .titre:focus{outline:none}
+.r-grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(28px,4vw,56px)}
+.r-h{font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.09em;font-size:14px;color:var(--red2);margin:clamp(24px,3vw,36px) 0 12px;border-top:2px solid var(--ink);padding-top:14px}
+.r-grille>div>.r-h:first-child{margin-top:0}
+#r-second{margin-top:6px}
+.carte .acc{margin-top:10px;font-size:clamp(22px,2.2vw,28px)}
+.r-bas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);align-items:start;margin-top:clamp(32px,5vw,64px)}
+.r-boite{padding:clamp(20px,2.6vw,32px)}
+.r-boite .r-h{border-top:0;padding-top:0}
+#r-img{width:min(260px,70%);height:auto;border:3px solid var(--ink);border-radius:10px}
+@media (max-width:860px){.r-grille,.r-bas{grid-template-columns:1fr}.q-nav .btn{width:auto}}

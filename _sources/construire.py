@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Fabrique l'accueil et la page manifeste de lab.isaxio.com dans la charte papier."""
 import re, sys, html as H
+import catalogue as K
 R = sys.argv[1]
+OFFRES, CFG, QUIZ, PRIX = K.charge(R)
 
 P = [
  '<circle cx="24" cy="24" r="17"/><path class="r" d="M24 13v11l8 5"/>',
@@ -51,8 +53,8 @@ def tete(racine, menu, marque_lien):
     liens = "".join(f'<a href="{h}">{t}</a>' for h, t in menu)
     return f'''<header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="{marque_lien}">Isaxio Lab</a><nav aria-label="Menu">{liens}</nav></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header>'''
 def pied(racine):
-    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine}">Accueil</a><a href="{racine}manifeste/">Le manifeste</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a></nav></div></footer>'''
-def haut(racine, titre, desc, url, css):
+    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine or './'}">Accueil</a><a href="{racine}gratuit/">Gratuit</a><a href="{racine}manifeste/">Le manifeste</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a></nav></div></footer>'''
+def haut(racine, titre, desc, url, css, extra=""):
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -72,7 +74,7 @@ def haut(racine, titre, desc, url, css):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700..900;1,6..96,600..800&display=swap">
 <link rel="stylesheet" href="{racine}lab.css">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="991af07d-b9c7-4dd4-945d-59c8b4f9254d"></script>
+{extra}<script defer src="https://cloud.umami.is/script.js" data-website-id="991af07d-b9c7-4dd4-945d-59c8b4f9254d"></script>
 <style>{css}</style>
 </head>
 <body>
@@ -318,15 +320,15 @@ for n in range(1, 11):
     liste += f'<li data-m><a href="manifeste/#regle-{n}" data-umami-event="accueil-regle-{n}"><span class="gros">{n:02d}</span><b>{a} <i>{b}</i></b>{picto(n)}</a></li>'
 
 accueil = haut("", "Isaxio Lab · coaching en IA, sans peur ni jargon",
-    "Isaxio Lab t'accompagne sur l'IA, en groupe ou en individuel : le cours débutant du mercredi midi, le parcours dirigeant, l'atelier d'équipe.", "https://lab.isaxio.com/", CSS_A) + \
-tete("", [("#formules", "Les formules"), ("#videos", "Les vidéos"), ("#manifeste", "Le manifeste"), ("#nous", "Qui nous sommes"), ("#contact", "Nous écrire"), ("https://axio-assistant.com/", "Axio ↗")], "./") + f'''
+    "Isaxio Lab t'accompagne sur l'IA, en groupe ou en individuel : le cours débutant du mercredi midi, le parcours dirigeant, l'atelier d'équipe.", "https://lab.isaxio.com/", CSS_A, '<link rel="stylesheet" href="catalogue.css">\n') + \
+tete("", K.menu(""), "./") + f'''
 <main>
   <section class="page" data-bloc>
     <div class="hero">
       <div>
         <h1 class="titre" data-m>Coaching en IA<em>Sans peur ni jargon.</em></h1>
         <p class="chapo" data-m>L'IA entre dans ta vie. On t'aide à l'apprivoiser, en groupe ou en individuel. Que tu débutes, que tu diriges une petite entreprise ou que tu veuilles y mettre ton équipe.</p>
-        <div class="actions" data-m><a class="btn rouge" href="#formules" data-umami-event="accueil-formules">Trouver ma formule {FL}</a><a class="btn clair" href="manifeste/" data-umami-event="accueil-manifeste-haut">Lire le manifeste</a></div>
+        <div class="actions" data-m><a class="btn rouge" href="#formules" data-umami-event="accueil-formules">Trouver ma formule {FL}</a><a class="btn clair" href="quiz/" data-umami-event="accueil-quiz-haut">Faire le quiz (2 min)</a></div>
       </div>
       <figure class="ecran" data-m>
         <video data-boucle muted loop playsinline preload="metadata" poster="media/accueil/train-poster.webp" width="540" height="972" aria-label="Extrait animé d'une vidéo d'Isaxio Lab : une voyageuse attend sur un quai, devant un train à l'arrêt"><source src="media/accueil/train.mp4" type="video/mp4"></video>
@@ -335,49 +337,13 @@ tete("", [("#formules", "Les formules"), ("#videos", "Les vidéos"), ("#manifest
     </div>
     <div class="rangs">
       <div class="rang" data-m><span class="gros">1<small>heure</small></span><b>Le cours débutant</b><span>Le mercredi midi, en visio</span></div>
-      <div class="rang" data-m><span class="gros">4<small>séances</small></span><b>Le parcours dirigeant</b><span>En individuel, sur tes sujets</span></div>
+      <div class="rang" data-m><span class="gros">15<small>min</small></span><b>Le scan IA, offert</b><span>Pour les dirigeants, sur ta journée</span></div>
       <div class="rang" data-m><span class="gros">½<small>journée</small></span><b>L'atelier d'équipe</b><span>Avec ta charte d'usage de l'IA</span></div>
       <div class="rang" data-m><span class="gros">10<small>règles</small></span><b>Le manifeste</b><span>Notre façon de faire, écrite noir sur blanc</span></div>
     </div>
   </section>
 
-  <section class="page bloc" id="formules" data-bloc>
-    <div class="entete" data-m><p class="rub">Les formules</p><span>Groupe ou individuel</span></div>
-    <input type="radio" name="qui" id="q1" checked><input type="radio" name="qui" id="q2"><input type="radio" name="qui" id="q3">
-    <div class="choix">
-      <div>
-        <h2 class="t2" data-m>Tu en es où ?</h2>
-        <p class="chapo" data-m style="margin-top:18px">On part de ce qui te pèse dans ta semaine, et on travaille sur tes vrais dossiers. Les outils viennent après.</p>
-        <div class="qui" role="group" aria-label="Choisis ta situation">
-          <label for="q1" data-m><span>Je débute avec l'IA<small>Je ne m'en suis jamais servi, ou presque</small></span>{FL}</label>
-          <label for="q2" data-m><span>Je dirige une petite entreprise<small>Je veux la mettre au travail chez moi</small></span>{FL}</label>
-          <label for="q3" data-m><span>Je veux embarquer mon équipe<small>On s'en sert déjà, chacun à sa façon</small></span>{FL}</label>
-        </div>
-      </div>
-      <div data-m>
-        <article class="boite fiche f1">
-          <p class="rub">En groupe</p>
-          <h3>Le cours débutant du mercredi midi</h3>
-          <ul><li>Comprendre ce qu'est l'IA et ce qu'elle sait faire</li><li>Découvrir les principaux outils, et lequel choisir</li><li>Savoir lui poser une question pour obtenir une réponse utile</li><li>Repérer ses erreurs et les arnaques</li></ul>
-          <dl><div><dt>Quand</dt><dd>Le mercredi, de 12 h à 13 h</dd></div><div><dt>Où</dt><dd>En visio, sur Google Meet</dd></div><div><dt>Niveau</dt><dd>On part de zéro, rien à installer</dd></div></dl>
-          <div class="prix"><span class="gros">20&nbsp;€<small>la séance</small></span><a class="btn rouge" href="ia-au-quotidien/" data-umami-event="accueil-cours">Choisir mon mercredi {FL}</a></div>
-        </article>
-        <article class="boite fiche f2">
-          <p class="rub">En individuel</p>
-          <h3>Le parcours dirigeant</h3>
-          <dl><div><dt>Durée</dt><dd>Quatre séances</dd></div><div><dt>Sur quoi</dt><dd>Tes propres sujets, dans ton entreprise</dd></div><div><dt>Avec qui</dt><dd>Karim ou Renaud</dd></div><div><dt>Ensuite</dt><dd>Un suivi mensuel, si tu veux continuer</dd></div></dl>
-          <div class="prix"><span class="mot">On en parle d'abord.</span><a class="btn rouge" href="#contact" data-umami-event="accueil-parcours">Nous écrire {FL}</a></div>
-        </article>
-        <article class="boite fiche f3">
-          <p class="rub">En groupe, avec ton équipe</p>
-          <h3>L'atelier d'équipe</h3>
-          <dl><div><dt>Durée</dt><dd>Une demi-journée</dd></div><div><dt>Tu repars avec</dt><dd>La charte d'usage de l'IA de ton équipe, écrite ensemble</dd></div><div><dt>Avec qui</dt><dd>Karim ou Renaud</dd></div><div><dt>Ensuite</dt><dd>Un suivi mensuel, si vous voulez continuer</dd></div></dl>
-          <div class="prix"><span class="mot">On en parle d'abord.</span><a class="btn rouge" href="#contact" data-umami-event="accueil-atelier">Nous écrire {FL}</a></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
+{K.accueil_formules(OFFRES, FL, PRIX, CFG)}{K.accueil_gratuit(OFFRES, FL)}
   <section class="page bloc" id="videos" data-bloc>
     <div class="entete" data-m><p class="rub">Les vidéos</p><span>Sur Instagram</span></div>
     <div class="haut-defile">
@@ -419,12 +385,14 @@ tete("", [("#formules", "Les formules"), ("#videos", "Les vidéos"), ("#manifest
   </section>
 
   <section class="page bloc" id="questions" data-bloc>
-    <div class="entete" data-m><p class="rub">Tes questions</p><span>Quatre réponses</span></div>
+    <div class="entete" data-m><p class="rub">Tes questions</p><span>Six réponses</span></div>
     <h2 class="t2" data-m style="margin-bottom:clamp(20px,3vw,36px)">Avant de te lancer</h2>
     <div class="faq">
+      <details data-m><summary>Par quoi je commence ?</summary><p>Par le quiz. Il prend deux minutes et te dit où tu en es. Ensuite, le cours du mercredi midi si c'est pour toi, ou le scan offert si c'est pour ton entreprise.</p></details>
       <details data-m><summary>Je n'y connais vraiment rien, c'est grave ?</summary><p>Au contraire. Le cours du mercredi midi est fait pour toi : on part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet.</p></details>
       <details data-m><summary>Combien ça coûte ?</summary><p>Le cours du mercredi midi coûte 20&nbsp;€ la séance. Pour le parcours dirigeant et l'atelier d'équipe, on en parle d'abord ensemble, en privé.</p></details>
       <details data-m><summary>Je dirige une petite entreprise, par où je commence ?</summary><p>Par un message. Écris-nous en privé sur Instagram, raconte-nous ce qui te pèse dans ta semaine, et on voit ensemble quelle formule te va.</p></details>
+      <details data-m><summary>C'est pour mes parents, ça marche ?</summary><p>Oui. La carte cadeau et la checklist voix clonée sont faites pour ça.</p></details>
       <details data-m><summary>Qui a écrit le manifeste ?</summary><p>Une IA, Claude. Renaud et Karim l'ont relu et signé. C'est la règle 8 : on dit quand on se sert de l'IA.</p></details>
     </div>
   </section>
@@ -448,3 +416,10 @@ open(R + '/index.html', 'w', encoding='utf-8').write(accueil)
 for nom, s in (("accueil", accueil), ("manifeste", manifeste)):
     corps = re.sub(r'<style>.*?</style>|<script.*?</script>', '', s, flags=re.S)
     print(nom, len(s), 'tiret long:', corps.count('—'), 'point-virgule:', len(re.findall(r';(?![^<]*>)', re.sub(r'&[a-z#0-9]+;', '', corps))))
+
+# ───────────────────────── pages du catalogue (offres, gratuit, règles, quiz, kits)
+PAGES, PUBLIEES = K.fabrique(R, dict(haut=haut, tete=tete, pied=pied, picto=picto, FL=FL, RULE=RULE, PREFS=PREFS))
+for nom, s in PAGES.items():
+    corps = re.sub(r'<style>.*?</style>|<script.*?</script>', '', s, flags=re.S)
+    print(nom, len(s), 'tiret long:', corps.count('—'), 'point-virgule:', len(re.findall(r';(?![^<]*>)', re.sub(r'&[a-z#0-9]+;', '', corps))))
+print('plan du site :', ' '.join(PUBLIEES))
