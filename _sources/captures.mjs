@@ -9,7 +9,7 @@ const b = await chromium.launch();
 const vus = new Map(); let soucis = 0;
 for (const [nom, w, h] of [['mobile', 375, 800], ['ordinateur', 1280, 900]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
-  await ctx.route(/umami\.is/, r => r.abort());
+  await ctx.route(/umami\.is/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // pas de mesure d'audience pendant les essais
   for (const pg of pages) {
     const p = await ctx.newPage(); const err = [];
     p.on('console', m => { if (m.type() === 'error') err.push(m.text()); }); p.on('pageerror', e => err.push(String(e)));
