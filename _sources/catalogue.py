@@ -210,7 +210,7 @@ def section(rub, droite, titre, corps, ident=""):
 
 
 def couverture(o, racine, FL, PRIX, CFG, fil=None, h="h1"):
-    fil = fil or f'{COULOIR[o["couloir"]]} · {o["format"]}'
+    fil = fil or f'{o.get("couloir_libelle") or COULOIR[o["couloir"]]} · {o["format"]}'
     return f'''
   <section class="page o-couv" data-bloc>
     <p class="o-fil" data-m>{T(fil)}</p>
@@ -225,10 +225,10 @@ def corps_offre(o, racine, FL, PRIX, CFG, RULE, picto, num=False, apres_recois="
     """La trame commune d'une page d'offre, sans la couverture."""
     s = ""
     avant = f'<p class="o-avant" data-m>{T(o["avant"])}</p>' if o.get("avant") else ""
-    s += section("Le déroulé", o["format"], T(o["deroule_titre"]), avant + deroule(o, num))
+    s += section(o.get("deroule_rub", "Le déroulé"), o["format"], T(o["deroule_titre"]), avant + deroule(o, num))
     if o.get("recois"):
         opt = f'<p class="o-avant" data-m style="margin:18px 0 0">{T(o["option"])}</p>' if o.get("option") else ""
-        s += section("Ce que tu reçois", "", "Ce que tu reçois", liste(o["recois"]) + opt + apres_recois)
+        s += section("En pratique", "", o.get("recois_titre", "Ce que tu reçois"), liste(o["recois"]) + opt + apres_recois)
     s += f'''
   <section class="page bloc" data-bloc>
     {entete("Pour qui", "")}
@@ -447,7 +447,7 @@ def fabrique(R, o_):
         <div class="actions" data-m><a class="btn clair" href="{rc}manifeste/" data-umami-event="regles-manifeste">Lire le manifeste en entier {FL}</a></div>
       </div>
     </div>
-  </section>''' + section("Je signe", "", "Je signe", signer + compteur, "signer") + section(
+  </section>''' + section("Le manifeste", "", "Je signe", signer + compteur, "signer") + section(
         "Pour Instagram", "1080 × 1080", "L'image carrée",
         f'<p class="o-avant" data-m>Les dix règles en une image, à partager si tu veux.</p><a class="btn clair" data-m href="{rc}media/ressources/10-regles-isaxio-lab-1080.png" download data-umami-event="png-10-regles">Télécharger l\'image {FL}</a>') + bloc_quiz(rc, FL))
 
@@ -456,7 +456,7 @@ def fabrique(R, o_):
     cartes = "".join(
         f'<article class="boite carte" data-m><p class="rub">Bientôt</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul></article>'
         for k in o["kits"])
-    form = formulaire(CFG, rc, FL, "kits", o["bouton_formulaire"], o["merci"], sans="Dis-moi quel kit tu veux en premier.", caches=(),
+    form = formulaire(CFG, rc, FL, "kits", o["bouton_formulaire"], o["merci"], sans="Écris-moi son nom en privé.", caches=(),
                       choix={"nom": "kit", "legende": "Le kit que tu veux en premier", "options": [(k["id"], k["nom"]) for k in o["kits"]]})
     ecris("/kits/", "Des kits pour des situations de la vraie vie · Isaxio Lab", o["promesse"], f'''
   <section class="page o-couv" data-bloc>
@@ -466,6 +466,7 @@ def fabrique(R, o_):
   </section>
   <section class="page bloc" data-bloc>
     {entete("Les quatre kits", "En préparation")}
+    <h2 class="vh">Les quatre kits</h2>
     <div class="cartes c4">{cartes}</div>
   </section>''' + section("La liste d'attente", "Un seul choix", T(o["question"]), form, "attente") + bloc_quiz(rc, FL))
 
@@ -484,15 +485,16 @@ def fabrique(R, o_):
         donnees["accroches"][i] = typo(a) if isinstance(a, str) else {k: typo(v) for k, v in a.items()}
     gabarits = "".join(f'<template id="o-{i}">{carte_offre(par_id[i], rc, FL, PRIX, CFG, quiz=True)}</template>' for i in utiles)
     form = formulaire(CFG, rc, FL, "quiz", "Recevoir ma fiche", "Merci {prenom}. Ta fiche et les 10 règles arrivent par email.",
-                      sans="Pour recevoir ta fiche complète et les 10 règles :", discret=True, caches=("profil", "couloir"))
+                      sans="Je te les envoie en message privé.", discret=True, caches=("profil", "couloir"))
     secret = "Tes réponses ne quittent pas ton navigateur. Si tu remplis ce formulaire, seuls ton profil et ton couloir partent avec ton prénom et ton email." \
         if CFG.get("FORM_ENDPOINT") else "Tes réponses ne quittent pas ton navigateur."
     css_q = open(R + "/_sources/quiz.css", encoding="utf-8").read()
     ecris("/quiz/", "Quel est ton profil face à l'IA ? · le quiz d'Isaxio Lab", par_id["quiz"]["promesse"], f'''
   <section class="page o-couv quiz" id="quiz">
+    <h1 class="vh">Quiz : {T(QUIZ["titre"])}</h1>
     <div id="q-intro">
       <p class="o-fil">Quiz · gratuit, sans email obligatoire</p>
-      <h1 class="titre">{T(QUIZ["titre"])}</h1>
+      <p class="titre" aria-hidden="true">{T(QUIZ["titre"])}</p>
       <p class="chapo">{T(QUIZ["sous_titre"])}</p>
       <div class="actions"><button class="btn rouge" type="button" id="q-go" data-umami-event="quiz-commencer">Commencer {FL}</button></div>
       <p class="note" style="margin-top:18px">Tes réponses ne quittent pas ton navigateur.</p>
@@ -531,7 +533,7 @@ def fabrique(R, o_):
       </div>
       <div class="r-bas">
         <div class="boite r-boite">
-          <h3 class="r-h" style="margin-top:0">Reçois ta fiche complète et les 10 règles par email</h3>
+          <h3 class="r-h" style="margin-top:0">Reçois ta fiche complète et les 10 règles{" par email" if CFG.get("FORM_ENDPOINT") else ""}</h3>
           {form}
           <p class="note" style="margin-top:12px">{T(secret)}</p>
         </div>
