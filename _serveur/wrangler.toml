@@ -9,3 +9,18 @@ preview_urls = false
 
 [observability]
 enabled = false
+
+# Boutique (brief du 21/12/2026) : les PDF payants sont des fichiers PRIVÉS du Worker, rangés dans _serveur/prive/
+# (dossier ignoré par git, jamais publié sur le site). run_worker_first = toute requête passe d'abord par le code,
+# qui ne sert un PDF qu'avec un jeton valide de 7 jours (route /telecharger).
+# Secrets en plus : npx wrangler secret put STRIPE_WEBHOOK_SECRET  ·  npx wrangler secret put LIENS_SECRET
+[assets]
+directory = "./prive"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+# identifiants plink_… des liens de paiement Stripe, à remplir quand Renaud les a créés
+LIEN_GUIDE = ""
+LIEN_KIT = ""
+LIEN_CADEAU = ""

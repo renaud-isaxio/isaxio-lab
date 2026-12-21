@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pages du catalogue de lab.isaxio.com, fabriquées à partir de _content/offres.json.
 Appelé par construire.py. Aucun prix interne ne sort d'ici tant que afficher_prix vaut false."""
-import json, os, re, html as H
+import json, sys, os, re, html as H
 import vente as V
 
 DATES = []
@@ -19,15 +19,20 @@ NOUS = [
 ]
 
 
+OUVERTE = False   # BOUTIQUE_OUVERTE de config.json : les liens vers /boutique/ n'existent qu'à l'ouverture
+
+
 def charge(R):
-    global TEMOINS
+    global TEMOINS, OUVERTE
     def lis(nom):
         return json.load(open(f"{R}/_content/{nom}.json", encoding="utf-8"))
     offres = lis("offres")["offres"]
     TEMOINS = lis("temoignages")["temoignages"]
     chemin = f"{R}/_content/prix-internes.json"
     prix = json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else {}
-    return offres, lis("config"), lis("quiz"), prix
+    cfg = lis("config")
+    OUVERTE = bool(cfg.get("BOUTIQUE_OUVERTE"))
+    return offres, cfg, lis("quiz"), prix
 
 
 def typo(s):
@@ -67,7 +72,7 @@ def prix_public(o, PRIX):
 
 
 def menu(racine):
-    return [(racine + "#formules", "Les formules"), (racine + "gratuit/", "Gratuit"), (racine + "manifeste/", "Le manifeste"),
+    return [(racine + "#formules", "Les formules"), (racine + "gratuit/", "Gratuit")] + ([(racine + "boutique/", "Boutique")] if OUVERTE else []) + [(racine + "manifeste/", "Le manifeste"),
             (racine + "#nous", "Qui nous sommes"), (racine + "#contact", "Nous écrire"), ("https://axio-assistant.com/", "Axio ↗")]
 
 
@@ -355,6 +360,13 @@ def accueil_formules(offres, FL, PRIX, CFG):
 '''
 
 
+def ligne_boutique(racine, evt, texte, page):
+    """Lien vers la boutique, seulement quand elle est ouverte (« CGV validées, boutique ouverte »)."""
+    if not OUVERTE:
+        return ""
+    return f'<p class="note" data-m style="margin-top:18px"><a href="{racine}{page}" data-umami-event="{evt}">{T(texte)}</a></p>'
+
+
 def accueil_gratuit(offres, FL):
     par_id = {o["id"]: o for o in offres}
     cartes = "".join(carte_ressource(par_id[i], "", FL) for i in ("quiz", "regles", "checklist-voix", "kits") if par_id[i]["statut"] in ("live", "waitlist"))
@@ -364,7 +376,7 @@ def accueil_gratuit(offres, FL):
     <h2 class="t2" data-m>Avant de payer <mark class="sl">quoi que ce soit</mark></h2>
     <p class="chapo" data-m style="margin-top:18px">Commence par là. Si ça te parle, on se retrouve un mercredi.</p>
     <div class="cartes c4" style="margin-top:clamp(22px,3vw,36px)">{cartes}</div>
-    <div class="actions" data-m><a class="btn clair" href="gratuit/" data-umami-event="accueil-gratuit">Toutes les ressources {FL}</a></div>
+    <div class="actions" data-m><a class="btn clair" href="gratuit/" data-umami-event="accueil-gratuit">Toutes les ressources {FL}</a></div>{ligne_boutique("", "accueil-boutique", "Tu préfères avancer seul ? La boutique : un guide pour les pros, un kit pour protéger tes parents.", "boutique/")}
   </section>
 '''
 
@@ -398,7 +410,8 @@ def fabrique(R, o_):
     # /cadeau/
     o = par_id["cadeau"]
     lr = o["lien_ressource"]
-    voix = f'<p class="o-avant" data-m style="margin:22px 0 14px">{T(lr["texte"])}</p><a class="btn clair" data-m href="{A(lien(rc, lr["url"]))}" data-umami-event="cadeau-voix">{T(lr["label"])} {FL}</a>'
+    voix = f'<p class="o-avant" data-m style="margin:22px 0 14px">{T(lr["texte"])}</p><a class="btn clair" data-m href="{A(lien(rc, lr["url"]))}" data-umami-event="cadeau-voix">{T(lr["label"])} {FL}</a>' + \
+        ligne_boutique(rc, "cadeau-kit", "Tu préfères leur laisser un guide ? Le kit « Protéger tes parents », 15 € en prévente.", "boutique/kit-parents/")
     ecris("/cadeau/", "Offre l'IA à tes parents · la carte cadeau d'Isaxio Lab", o["promesse"],
           couverture(o, **kw) + corps_offre(o, RULE=RULE, picto=picto, num=True, apres_recois=voix, **kw))
 
@@ -452,6 +465,8 @@ def fabrique(R, o_):
     blocs += bloc_lien(par_id["regles"], rc, FL, "Le manifeste · une page")
     for i in ("checklist-donnees", "checklist-voix", "checklist-jouet"):
         blocs += fiche_checklist(par_id[i], rc, FL, CFG, RULE)
+        if i == "checklist-voix" and OUVERTE:
+            blocs += f'<div data-bloc>{ligne_boutique(rc, "gratuit-kit", "Pour aller plus loin avec tes parents : le kit « Protéger tes parents », 10 situations, 15 € en prévente.", "boutique/kit-parents/")}</div>'
     blocs += bloc_lien(par_id["kits"], rc, FL, "Les kits · bientôt")
     ch = par_id["charte-modele"]
     if ch["statut"] == "live":
@@ -506,7 +521,10 @@ def fabrique(R, o_):
     # /kits/
     o = par_id["kits"]
     cartes = "".join(
-        f'<article class="boite carte" data-m><p class="rub">Bientôt</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul></article>'
+        (f'<article class="boite carte" data-m><p class="rub">En prévente · 15{NBSP}€</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul>'
+         f'<div class="bas"><a class="btn rouge" href="{rc}boutique/kit-parents/" data-umami-event="kits-parents-prevente">Le précommander {FL}</a></div></article>'
+         if OUVERTE and k["id"] == "parents" else
+         f'<article class="boite carte" data-m><p class="rub">Bientôt</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul></article>')
         for k in o["kits"])
     form = formulaire(CFG, rc, FL, "kits", o["bouton_formulaire"], o["merci"], sans="Écris-moi son nom en privé.", caches=(),
                       choix={"nom": "kit", "legende": "Le kit que tu veux en premier", "options": [(k["id"], k["nom"]) for k in o["kits"]]})
@@ -610,6 +628,10 @@ def fabrique(R, o_):
   {gabarits}
   <script type="application/json" id="q-donnees">{json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")}</script>''',
           css=css_q, scripts=f'<script src="quiz.js"></script>\n')
+
+    # la boutique (brouillon tant que BOUTIQUE_OUVERTE est faux)
+    import boutique as B
+    pages.update(B.fabrique(R, o_, sys.modules[__name__], offres, CFG, PRIX, SITE))
 
     # plan du site : seulement les pages publiées (live et waitlist)
     publiees = ["/", "/manifeste/"]

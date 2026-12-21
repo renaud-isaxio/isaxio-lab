@@ -14,6 +14,12 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 - Resend : 9 propriétés de contact, 3 modèles publiés (lab-bienvenue-1, -2, -3, avec lien de désinscription), automatisation « Bienvenue Isaxio Lab » activée (événement lab.inscription, email 1 tout de suite, email 2 à J+2, email 3 à J+5). Installée par `installer-resend.mjs` (à ne pas relancer : elle recréerait tout en double).
 - `FORM_ENDPOINT` rempli dans `_content/config.json`, mentions légales complétées.
 
+## Boutique (21/12/2026) : routes prêtes, rien en vente
+- `boutique.js` : `/stripe` (webhook Stripe signé, emails d'achat, contact Resend) et `/telecharger` (PDF privé, lien HMAC de 7 jours).
+- Secrets Cloudflare : RESEND_API_KEY, LIENS_SECRET (posé, copie dans ~/.config/isaxio/liens.env), STRIPE_WEBHOOK_SECRET (à poser par Renaud).
+- Variables `LIEN_GUIDE`, `LIEN_KIT`, `LIEN_CADEAU` dans wrangler.toml : identifiants plink_… des liens Stripe (sinon le produit est reconnu au montant).
+- PDF payants dans `prive/` (ignoré par git). `installer-boutique-resend.mjs` déjà lancé une fois (relançable sans doublon). `livrer-kit.mjs` pour le 19/02/2027.
+
 ## Mettre à jour
 
 - Modifier la fonction : éditer `formulaires.js`, puis `cd _serveur && npx wrangler deploy`.

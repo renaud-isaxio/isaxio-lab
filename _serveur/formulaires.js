@@ -68,6 +68,7 @@ export async function traiter(req, env) {
     PRENOM: prenom, SOURCE: d.source, PROFIL: d.profil || '', COULOIR: d.couloir || '', KIT: d.kit || '',
     INSCRIPTION: new Date().toISOString().slice(0, 10), RESSOURCE_LIEN: res.lien, RESSOURCE_NOM: res.nom, RESSOURCE_LIEN_2: res.lien2 || '',
   };
+  if (d.source === 'regles') proprietes.SIGNE_MANIFESTE = 'oui'; // reste vrai même si la personne remplit ensuite un autre formulaire
   try {
     await resend('/contacts', env.RESEND_API_KEY, { email, first_name: prenom, unsubscribed: false, properties: proprietes });
     await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
@@ -77,4 +78,15 @@ export async function traiter(req, env) {
   return reponse({ ok: true }, 200, ORIGINE);
 }
 
-export default { fetch: (req, env) => traiter(req, env) };
+import { stripe, telecharger } from './boutique.js';
+
+// aiguillage : / = formulaires du site, /stripe = paiements de la boutique, /telecharger = lien personnel du guide ou du kit
+export default {
+  fetch(req, env) {
+    const chemin = new URL(req.url).pathname;
+    if (chemin === '/stripe') return stripe(req, env);
+    if (chemin === '/telecharger') return telecharger(req, env);
+    if (chemin === '/') return traiter(req, env);
+    return new Response('Introuvable', { status: 404 });
+  },
+};

@@ -1,9 +1,10 @@
 {
-  "_lisez_moi": "Réglages du site. FORM_ENDPOINT : adresse qui reçoit les formulaires (vide = les formulaires sont remplacés par « Écris-moi en privé » (lien vers EMAIL)). SCAN_URL : page de réservation du scan (vide = « Écris-moi en privé »). SIGNATURES : nombre réel de signatures du manifeste, à mettre à jour à la main. Le compteur ne s'affiche qu'à partir de SEUIL_SIGNATURES. EMAIL : adresse derrière chaque « Écris-moi en privé ».",
+  "_lisez_moi": "Réglages du site. FORM_ENDPOINT : adresse qui reçoit les formulaires (vide = les formulaires sont remplacés par « Écris-moi en privé » (lien vers EMAIL)). SCAN_URL : page de réservation du scan (vide = « Écris-moi en privé »). SIGNATURES : nombre réel de signatures du manifeste, à mettre à jour à la main. Le compteur ne s'affiche qu'à partir de SEUIL_SIGNATURES. EMAIL : adresse derrière chaque « Écris-moi en privé ». BOUTIQUE_OUVERTE : faux = la boutique reste en brouillon (aucun lien vers /boutique/). À passer à vrai seulement quand Renaud écrit « CGV validées, boutique ouverte ».",
   "FORM_ENDPOINT": "https://lab-isaxio-formulaires.isaxio.workers.dev",
   "SCAN_URL": "",
   "INSTAGRAM": "https://www.instagram.com/isaxio.lab/",
   "SIGNATURES": 0,
   "SEUIL_SIGNATURES": 100,
-  "EMAIL": "renaud@isaxio.com"
+  "EMAIL": "renaud@isaxio.com",
+  "BOUTIQUE_OUVERTE": false
 }

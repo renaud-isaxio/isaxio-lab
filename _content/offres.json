@@ -1084,22 +1084,266 @@
     },
     {
       "id": "guide-tpe",
-      "fiche": "E9",
-      "type": "offre",
+      "fiche": "Boutique",
+      "type": "produit",
       "couloir": "entreprise",
       "statut": "draft",
-      "page": "",
-      "nom": "Le guide IA pour les petites entreprises",
-      "afficher_prix": false,
+      "page": "/boutique/guide-tpe/",
+      "nom": "L'IA pour ta petite entreprise",
+      "nom_carte": "Le guide « L'IA pour ta petite entreprise »",
+      "badge": "Pour les pros",
+      "etiquette": "Guide PDF · 42 pages · Pour les pros",
+      "titre_surligne": "L'IA dans ta petite entreprise, [sans y passer tes soirées]",
+      "promesse": "Un guide pour t'en servir sur ce qui te prend le plus de temps, avec un plan pour les 4 semaines qui viennent.",
+      "sous_titre": "Un guide de 42 pages pour comprendre l'IA, puis t'en servir sur ce qui te prend le plus de temps : répondre aux clients, te faire connaître, la paperasse. Et un plan pour les 4 semaines qui viennent.",
+      "format": "Guide PDF · 42 pages",
+      "points_carte": [
+        "Répondre aux clients sans y passer tes soirées",
+        "Te faire connaître, la paperasse",
+        "Un plan pour les 4 semaines qui viennent"
+      ],
+      "benefices": [
+        "Ce qu'il faut comprendre avant de t'en servir",
+        "Tes clients, ta visibilité, ta paperasse",
+        "Un plan pour les 4 semaines à venir"
+      ],
+      "bulles": [
+        "Je réponds à mes mails clients le soir, après ma journée.",
+        "L'IA me prépare les réponses, je relis et j'envoie. Je garde mes soirées."
+      ],
+      "deroule_rub": "Le contenu",
+      "deroule_titre": "Ce qu'il y a dedans",
+      "deroule": [
+        {
+          "duree": "Partie 1",
+          "t": "Comprendre l'IA avant de t'en servir"
+        },
+        {
+          "duree": "Partie 2",
+          "t": "Répondre à tes clients sans y passer tes soirées"
+        },
+        {
+          "duree": "Partie 3",
+          "t": "Te faire connaître sans y passer tes dimanches"
+        },
+        {
+          "duree": "Partie 4",
+          "t": "La paperasse"
+        },
+        {
+          "duree": "Partie 5",
+          "t": "Où tu en es"
+        },
+        {
+          "duree": "Partie 6",
+          "t": "Ton plan pour les 4 semaines à venir"
+        }
+      ],
+      "recois": [
+        "Le PDF par email, juste après le paiement.",
+        "Une facture.",
+        "Une question par email à Renaud si un passage coince."
+      ],
+      "recois_carte": "Le PDF par email, juste après le paiement.",
+      "pour_qui": [
+        "Tu diriges une TPE, tu es artisan, commerçant ou indépendant.",
+        "Tu débutes avec l'IA."
+      ],
+      "pas_pour_qui": [
+        "Tu t'en sers déjà tous les jours. Le parcours dirigeant te conviendra mieux."
+      ],
+      "regles": [
+        3,
+        6
+      ],
+      "faq": [
+        {
+          "q": "Comment je reçois mon achat ?",
+          "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
+        },
+        {
+          "q": "J'ai besoin d'une facture",
+          "r": "Tu la reçois par email après le paiement. Si tu as besoin d'un nom d'entreprise dessus, réponds à l'email de confirmation."
+        },
+        {
+          "q": "Le paiement est sécurisé ?",
+          "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
+        },
+        {
+          "q": "Il faut un abonnement payant à une IA ?",
+          "r": "Non. Tout fonctionne avec les versions gratuites."
+        }
+      ],
+      "afficher_prix": true,
+      "prix_interne": 29,
+      "prix_unite": "le guide",
       "cta": {
         "type": "dm",
-        "label": "Écris-moi en privé",
+        "label": "Écris-moi en privé pour le commander",
         "url": "mailto:renaud@isaxio.com"
       },
       "cta_paiement": {
-        "label": "",
+        "label": "Je prends le guide · 29 €",
         "url": ""
+      },
+      "carte_bouton": "Voir le guide",
+      "retractation": [
+        "Je demande à recevoir le guide tout de suite, avant la fin du délai de rétractation de 14 jours.",
+        "Je reconnais qu'en le recevant, je perds mon droit de rétractation."
+      ]
+    },
+    {
+      "id": "kit-parents",
+      "fiche": "P7",
+      "type": "produit",
+      "couloir": "toi",
+      "statut": "draft",
+      "page": "/boutique/kit-parents/",
+      "nom": "Protéger tes parents",
+      "nom_carte": "Le kit « Protéger tes parents »",
+      "badge": "En prévente",
+      "etiquette": "Kit · En prévente · Sortie le 19 février",
+      "titre_surligne": "Protéger tes parents [des arnaques à l'IA]",
+      "promesse": "10 situations pour aider tes parents à s'en servir sans se faire avoir. Sortie le 19 février.",
+      "sous_titre": "10 situations, de la voix clonée au faux SMS, pour aider tes parents à s'en servir sans se faire avoir. Et la conversation à avoir avec eux, sans les vexer.",
+      "format": "Kit PDF + 3 vidéos",
+      "points_carte": [
+        "La voix clonée, les faux SMS, les fausses vidéos",
+        "Une page par situation, en gros caractères",
+        "Bonus prévente : 30 min de questions en visio"
+      ],
+      "benefices": [
+        "Une page par situation, à laisser près du téléphone",
+        "Ce qu'on fait, ce qu'on vérifie",
+        "La conversation à avoir avec eux"
+      ],
+      "bulles": [
+        "Ma mère a reçu un appel avec la voix de mon frère.",
+        "On a un mot de passe familial. Elle raccroche et elle rappelle."
+      ],
+      "deroule_rub": "Le contenu",
+      "deroule_titre": "Les 10 situations",
+      "avant": "Pour chaque situation : ce qu'il faut savoir, ce qu'on fait, ce qu'on vérifie, et la règle du manifeste.",
+      "deroule": [
+        {
+          "duree": "1",
+          "t": "La voix clonée au téléphone"
+        },
+        {
+          "duree": "2",
+          "t": "Les faux SMS : colis, amende, compte bloqué"
+        },
+        {
+          "duree": "3",
+          "t": "Choisir un mot de passe familial"
+        },
+        {
+          "duree": "4",
+          "t": "Installer un assistant simple sur leur téléphone"
+        },
+        {
+          "duree": "5",
+          "t": "Leur montrer la dictée vocale"
+        },
+        {
+          "duree": "6",
+          "t": "Comprendre un courrier de la caisse de retraite ou de la banque"
+        },
+        {
+          "duree": "7",
+          "t": "Repérer une fausse vidéo"
+        },
+        {
+          "duree": "8",
+          "t": "Que faire si c'est arrivé"
+        },
+        {
+          "duree": "9",
+          "t": "Partager des photos sans risque"
+        },
+        {
+          "duree": "10",
+          "t": "La conversation à avoir avec eux, sans les vexer"
+        }
+      ],
+      "recois": [
+        "Le kit en PDF, une page par situation, en gros caractères pour être imprimé et laissé près du téléphone.",
+        "3 courtes vidéos.",
+        "Les deux par email, le vendredi 19 février 2027.",
+        "Bonus réservé à la prévente : une séance de questions-réponses en visio de 30 minutes, le mercredi 24 février 2027 à 18 h 30."
+      ],
+      "recois_carte": "Le kit par email le 19 février, et le bonus en visio le 24.",
+      "pour_qui": [
+        "Tes parents ou tes grands-parents ont un téléphone et tu t'inquiètes pour eux.",
+        "Tu veux leur expliquer sans les vexer."
+      ],
+      "pas_pour_qui": [
+        "Tu cherches une installation à domicile."
+      ],
+      "regles": [
+        1,
+        4
+      ],
+      "faq": [
+        {
+          "q": "Comment je reçois mon achat ?",
+          "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
+        },
+        {
+          "q": "Je peux changer d'avis ?",
+          "r": "Les conditions de rétractation sont détaillées dans nos CGV."
+        },
+        {
+          "q": "Le paiement est sécurisé ?",
+          "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
+        },
+        {
+          "q": "Il faut un abonnement payant à une IA ?",
+          "r": "Non. Tout fonctionne avec les versions gratuites."
+        }
+      ],
+      "afficher_prix": true,
+      "prix_interne": 15,
+      "prix_unite": "le kit",
+      "cta": {
+        "type": "dm",
+        "label": "Écris-moi en privé pour le précommander",
+        "url": "mailto:renaud@isaxio.com"
+      },
+      "cta_paiement": {
+        "label": "Je le précommande · 15 €",
+        "url": ""
+      },
+      "carte_bouton": "Voir le kit",
+      "prevente": {
+        "sortie": "2027-02-19",
+        "sortie_texte": "vendredi 19 février 2027",
+        "bonus": "2027-02-24T18:30",
+        "bonus_texte": "mercredi 24 février 2027 à 18 h 30",
+        "encadre": "Le kit sort le vendredi 19 février 2027. Tu le reçois ce jour-là par email. Si on ne tient pas cette date, on te rembourse en entier, sans que tu aies à le demander. Et tu peux changer d'avis pendant 14 jours après ton achat."
       }
+    }
+  ],
+  "faq_boutique": [
+    {
+      "q": "Comment je reçois mon achat ?",
+      "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
+    },
+    {
+      "q": "Je peux changer d'avis ?",
+      "r": "Les conditions de rétractation sont détaillées dans nos CGV."
+    },
+    {
+      "q": "J'ai besoin d'une facture",
+      "r": "Tu la reçois par email après le paiement. Si tu as besoin d'un nom d'entreprise dessus, réponds à l'email de confirmation."
+    },
+    {
+      "q": "Le paiement est sécurisé ?",
+      "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
+    },
+    {
+      "q": "Il faut un abonnement payant à une IA ?",
+      "r": "Non. Tout fonctionne avec les versions gratuites."
     }
   ]
 }

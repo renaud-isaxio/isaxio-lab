@@ -10,3 +10,4 @@ _fabrique/
 node_modules/
 __pycache__/
 _serveur/.wrangler/
+_serveur/prive/*.pdf

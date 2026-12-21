@@ -147,3 +147,16 @@ mark.sl{background:linear-gradient(transparent 8%,var(--sl) 8%,var(--sl) 92%,tra
 }
 .o-preuve{color:var(--g1)!important}
 @media (max-width:860px){.hero-fig .ecran{aspect-ratio:16/11}.hero-fig .ecran video{object-position:50% 30%}}
+/* boutique : bloc d'achat du guide (cases de renonciation) et encadré de prévente */
+.o-prix.achat{flex-wrap:wrap;align-items:flex-start;gap:18px 28px}
+.achat-d{flex:1 1 320px;display:grid;gap:12px}
+.achat-d .cases{border:0;margin:0;padding:0;display:grid;gap:10px}
+.achat-d .coche{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer}
+.achat-d .coche input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--red,#b6271f)}
+.achat-d .btn{justify-self:start}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.sombre .achat-d .note{color:var(--g3)}
+.prevente{border-width:3px;margin:clamp(18px,3vw,28px) 0 16px}
+.prevente p:last-child{font-size:clamp(16px,1.6vw,19px);line-height:1.5;margin:6px 0 0}
+.sombre .prevente{background:transparent;color:var(--paper);border-color:var(--paper)}
+.prevente{padding:clamp(16px,2vw,22px) clamp(18px,2.4vw,26px)}

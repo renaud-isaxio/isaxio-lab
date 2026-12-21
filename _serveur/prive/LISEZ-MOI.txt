@@ -1,0 +1,5 @@
+Dossier privé de la boutique. Rien ici n'est publié sur le site ni envoyé sur GitHub (ignoré par git).
+Y déposer, quand Renaud les valide :
+  guide-ia-petite-entreprise.pdf   (le guide à 29 €)
+  kit-proteger-tes-parents.pdf     (le kit à 15 €, avant le 19/02/2027)
+Puis : cd _serveur && npx wrangler deploy

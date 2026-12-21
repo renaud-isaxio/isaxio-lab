@@ -7,9 +7,10 @@ def dis(ok, t):
 fichiers = subprocess.run(['git', '-C', R, 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True).stdout.split('\n')
 fichiers = [f for f in fichiers if f and os.path.exists(os.path.join(R, f))]
 textes = [f for f in fichiers if re.search(r'\.(html|json|js|css|py|mjs|md|xml|svg|txt)$', f) or f == 'CNAME']
-NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|quiz|kits|seance|cadeau|dirigeants|equipes|cohorte|soiree)/|_content/|catalogue\.|media/ressources/|sitemap)')
+NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|quiz|kits|seance|cadeau|dirigeants|equipes|cohorte|soiree|boutique)/|_content/|catalogue\.|media/ressources/|sitemap)')
 offres = json.load(open(R + '/_content/offres.json', encoding='utf-8'))['offres']
 drafts = sorted({o['page'].split('#')[0] for o in offres if o['statut'] == 'draft' and o.get('page') and not o['page'].startswith('/gratuit')})
+if not json.load(open(R + '/_content/config.json', encoding='utf-8')).get('BOUTIQUE_OUVERTE'): drafts = sorted(set(drafts) | {'/boutique/'})
 
 def visible(s):
     s = re.sub(r'<(script|style|template)\b.*?</\1>', lambda m: m.group(0) if 'application/json' in m.group(0)[:80] or m.group(1) == 'template' else '', s, flags=re.S)
@@ -58,7 +59,7 @@ for f in textes:
     if f.endswith(('.html', '.xml', '.js')) and not f.startswith('.'):
         s = open(os.path.join(R, f), encoding='utf-8').read()
         for d in drafts:
-            if f.startswith(d.strip('/') + '/'): continue
+            if f.startswith(d.strip('/') + '/') or (f.startswith('boutique/') and d.startswith('/boutique/')): continue
             if re.search(r'(href="[^"]*|lab\.isaxio\.com/|\'\.\./)' + d.strip('/') + r'/', s): liens.append((f, d))
 dis(not liens, f'pages brouillon {drafts} : aucun lien, absentes du menu et du plan du site' + (' → ' + str(liens) if liens else ''))
 dis(all(os.path.exists(R + d + 'index.html') for d in drafts), 'pages brouillon construites, accessibles par adresse directe')
