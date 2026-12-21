@@ -146,6 +146,18 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
 @media (max-width:860px){.page{grid-template-columns:1fr}.resa{position:relative;top:0}.axio img{width:92px}.cta-mob{display:block}}
 @media (max-width:480px){.insta .go{display:none}.prog li{flex-wrap:wrap}.prog li .pt{flex:1 1 calc(100% - 70px)}.regle{margin-left:64px}.regle a::after{right:auto;left:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* 21/12/2026 : bulles avant / après et barre fixe sur mobile (ajouts au-dessus de la réservation, la réservation ne change pas) */
+.ba{margin-top:34px;display:flex;flex-direction:column;gap:10px}
+.ba .etq{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
+.ba .bu{max-width:86%;padding:12px 16px 11px;border-radius:20px;font-size:18px;line-height:1.35;font-weight:600}
+.ba .bu small{display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;opacity:.85}
+.ba .av{align-self:flex-start;background:var(--g3);border-bottom-left-radius:5px}
+.ba .ap{align-self:flex-end;background:var(--red2);color:#fff;border-bottom-right-radius:5px}
+.ba .note{font-size:14px;font-style:italic;color:var(--g1)}
+.barre-mob{display:none}
+@media (max-width:860px){.barre-mob:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-weight:750;font-size:15px;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.barre-mob a{flex:none;background:var(--red2);color:#fff;text-decoration:none;border-radius:10px;padding:11px 14px 10px;font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+body.avec-barre{padding-bottom:84px}}
 </style>
 </head>
 <body>
@@ -204,6 +216,12 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
       <span class="t"><b>@isaxio.lab</b><span>J'explique l'IA sans peur ni jargon, en vidéo. Et tu peux me poser tes questions en privé.</span></span>
       <span class="go">Suivre</span>
     </a>
+    <div class="ba" aria-label="Ce qui change">
+      <p class="etq">Ce qui change</p>
+      <p class="bu av"><small>Avant</small>Je n'ose pas y toucher. J'ai peur pour mes données.</p>
+      <p class="bu ap"><small>Après</small>Je m'en sers pour mes papiers. Et je sais ce que je ne lui donne jamais.</p>
+      <p class="note">Situation type, pas un témoignage.</p>
+    </div>
   </section>
 
   <aside class="resa" id="resa" aria-labelledby="resa-titre">
@@ -309,6 +327,27 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
     try{localStorage.setItem('iaq-date',choix)}catch(err){}
   });
   dessiner();maj();
+})();
+</script>
+<aside class="barre-mob" data-barre hidden aria-label="Réserver"><span>Prochain cours&nbsp;: <span data-prochain-court></span></span><a href="#resa" data-umami-event="ia-quotidien-barre">Réserver</a></aside>
+<script>
+/* 21/12/2026 : présélection de la date venue d'une pastille (?mercredi=AAAA-MM-JJ) et barre fixe sur mobile. Ne modifie pas la réservation : clique seulement sur le bouton de la date. */
+(function(){
+  var MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  function bouton(t){var r=null;document.querySelectorAll('#calendrier .date').forEach(function(b){if(b.textContent.replace(/\s+/g,' ').trim()===t&&!b.disabled)r=b});return r}
+  var m=(location.search.match(/[?&]mercredi=(\d{4})-(\d{2})-(\d{2})/)||[]);
+  if(m.length){
+    var t='Mercredi '+(+m[3])+' '+MC[+m[2]-1], b=bouton(t);
+    if(!b){var plus=document.getElementById('plus');if(plus&&!plus.hidden){plus.click();b=bouton(t)}}
+    if(b)b.click();
+  }
+  var premier=document.querySelector('#calendrier .date:not(:disabled)'), barre=document.querySelector('[data-barre]');
+  if(premier)barre.querySelector('[data-prochain-court]').textContent='mer. '+premier.textContent.replace(/\s+/g,' ').replace('Mercredi ','').trim();
+  if(!('IntersectionObserver' in window)||!premier)return;
+  var hautVu=true,resaVu=false;
+  function maj(){var v=!hautVu&&!resaVu;barre.hidden=!v;document.body.classList.toggle('avec-barre',v)}
+  new IntersectionObserver(function(e){hautVu=e[0].isIntersecting;maj()}).observe(document.querySelector('h1'));
+  new IntersectionObserver(function(e){resaVu=e[0].isIntersecting;maj()}).observe(document.getElementById('resa'));
 })();
 </script>
 </body>

@@ -15,21 +15,51 @@
 <link rel="preload" href="../media/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700..900;1,6..96,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700..900;1,6..96,600..800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700..900;1,6..96,600..800&display=swap"></noscript>
 <link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="../vente.css">
 <link rel="stylesheet" href="../catalogue.css">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="991af07d-b9c7-4dd4-945d-59c8b4f9254d"></script>
 <style></style>
 </head>
 <body>
-<header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="../">Isaxio Lab</a><nav aria-label="Menu"><a href="../#formules">Les formules</a><a href="../gratuit/">Gratuit</a><a href="../manifeste/">Le manifeste</a><a href="../#nous">Qui nous sommes</a><a href="../#contact">Nous écrire</a><a href="https://axio-assistant.com/">Axio ↗</a></nav></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header>
+<aside class="bandeau" data-bandeau aria-label="Les prochains cours"><div class="page"><a href="../ia-au-quotidien/#resa" data-umami-event="bandeau"><span data-b-texte>En janvier au Lab · 4 cours débutants, du mercredi 6 au mercredi 27 janvier</span> <b>Je réserve <span aria-hidden="true">→</span></b></a></div></aside><header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="../">Isaxio Lab</a><nav aria-label="Menu"><a href="../#formules">Les formules</a><a href="../gratuit/">Gratuit</a><a href="../manifeste/">Le manifeste</a><a href="../#nous">Qui nous sommes</a><a href="../#contact">Nous écrire</a><a href="https://axio-assistant.com/">Axio ↗</a></nav></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header>
 <main>
   <section class="page o-couv" id="scan" data-bloc>
-    <p class="o-fil" data-m>Pour ton entreprise · 15 min, offert</p>
-    <h1 class="titre" data-m>15 minutes pour voir ce que l'IA changerait chez toi</h1>
+    <p class="etq" data-m>Pour les dirigeants · 15 min offertes</p>
+    <h1 class="titre" data-m>15 minutes pour voir ce que l'IA <mark class="sl">changerait chez toi</mark></h1>
     <p class="chapo" data-m>Offert, sans engagement. On regarde ta journée, on repère deux usages, et tu repars avec.</p>
     <div class="actions" data-m><a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20scan%20IA%20de%20ta%20journ%C3%A9e" data-umami-event="scan-ecris">Écris-moi en privé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn clair" href="#parcours">Voir le parcours dirigeant <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    <p class="preuve o-preuve" data-m>15 ans de projets digitaux chez Accenture, Groupe M6, Canal+ et BPCE · Un manifeste écrit par une IA, signé par deux humains</p>
     <div class="o-benef"><div data-m><span class="gros">1</span><b>On ne te vend rien pendant ces 15 minutes</b></div><div data-m><span class="gros">2</span><b>Deux usages concrets, possibles tout de suite</b></div><div data-m><span class="gros">3</span><b>Un compte rendu de 5 lignes, envoyé le jour même</b></div></div>
+  </section>
+  <section class="page bloc" data-bloc>
+    <p class="etq" data-m>Ce qui change</p>
+    <div class="o-2col">
+      <div><h2 class="t3" data-m>Ce que ça <mark class="sl">change</mark></h2></div>
+      <div><div class="bulles" data-m>
+        <p class="bu av"><small>Avant</small>Mes salariés s'en servent en douce, et je ne sais pas ce qu'ils y mettent.</p>
+        <p class="bu ap"><small>Après</small>On a nos règles écrites. Chacun sait ce qu'il peut confier à l'IA.</p><p class="bu-note">Situation type, pas un témoignage.</p>
+      </div></div>
+    </div>
+  </section>
+  <section class="page bloc" id="calcul" data-bloc>
+    <p class="etq" data-m>Calcule</p>
+    <h2 class="t2" data-m>Ce que la paperasse <mark class="sl">te coûte</mark></h2>
+    <div class="sim boite" data-sim="paperasse" data-m>
+      <div class="sim-entrees">
+        <label class="sim-champ" for="p-heures"><span>Heures par semaine sur les devis, mails, relances et comptes rendus</span><span class="sim-saisie"><input type="number" id="p-heures" inputmode="decimal" value="6" min="0" max="60" step="0.5"><i>h</i></span></label>
+        <label class="sim-champ" for="p-valeur"><span>Ce que vaut une heure de ton temps</span><span class="sim-saisie"><input type="number" id="p-valeur" inputmode="decimal" value="50" min="0" max="1000" step="5"><i>€</i></span></label>
+        <label class="sim-champ" for="p-part"><span>Part que l'IA peut te préparer en premier jet</span><span class="sim-curseur"><input type="range" id="p-part" min="10" max="50" step="5" value="20"><output for="p-part">20 %</output></span></label>
+      </div>
+      <div class="sim-res sombre" aria-live="polite">
+        <p class="sim-chiffre"><span class="mono" data-r="h">56</span> heures par an</p>
+        <p class="sim-sous">soit <span class="mono" data-r="e">2 820</span> € de ton temps.</p>
+        <p class="sim-note">Estimation à partir de tes chiffres. Ça ne garantit aucun résultat.</p>
+        <p class="sim-suite">On regarde ensemble où sont ces heures, en 15 minutes offertes.</p>
+        <a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20scan%20IA%20de%20ta%20journ%C3%A9e" data-umami-event="scan-ecris">Écris-moi en privé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
   </section>
   <section class="page bloc" data-bloc>
     <div class="entete" data-m><p class="rub">Le scan</p><span>15 min, offert</span></div>
@@ -45,7 +75,7 @@
     <div class="o-benef"><div data-m><span class="gros">1</span><b>Sur tes vrais dossiers, pas sur des exemples</b></div><div data-m><span class="gros">2</span><b>Des règles claires pour toi et ton équipe</b></div><div data-m><span class="gros">3</span><b>Un plan à 90 jours que tu peux tenir</b></div></div>
   </section>
   <section class="page bloc" data-bloc>
-    <div class="entete" data-m><p class="rub">Le déroulé</p><span>4 séances de 1 h 30</span></div>
+    <div class="entete" data-m><p class="rub">Comment ça se passe</p><span>4 séances de 1 h 30</span></div>
     <div class="o-2col">
       <div><h2 class="t3" data-m>Les quatre séances</h2></div>
       <div><ol class="o-pas"><li data-m><span>Séance 1</span><div>Ta journée, tes trois irritants, ce que tu fais déjà.</div></li><li data-m><span>Séance 2</span><div>On installe deux usages sur tes vrais dossiers.</div></li><li data-m><span>Séance 3</span><div>Tes règles. Ce qu'on confie, ce qu'on ne confie pas, qui valide. Première version de ta mini-charte.</div></li><li data-m><span>Séance 4</span><div>Bilan, plan à 90 jours, et ce qu'un assistant comme Axio pourrait prendre en charge.</div></li></ol></div>
@@ -55,7 +85,7 @@
     <div class="entete" data-m><p class="rub">En pratique</p></div>
     <div class="o-2col">
       <div><h2 class="t3" data-m>Ce que tu reçois</h2></div>
-      <div><ul class="o-liste"><li data-m>La carte de tes usages.</li><li data-m>Ta mini-charte.</li><li data-m>Ton plan à 90 jours.</li></ul><p class="o-avant" data-m style="margin:18px 0 0">Et si tu veux continuer après les quatre séances, il y a un suivi mensuel en option.</p></div>
+      <div><ul class="recois-l"><li data-m>La carte de tes usages.</li><li data-m>Ta mini-charte.</li><li data-m>Ton plan à 90 jours.</li></ul><p class="o-avant" data-m style="margin:18px 0 0">Et si tu veux continuer après les quatre séances, il y a un suivi mensuel en option.</p><div class="milieu" data-m><a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20parcours%20dirigeant" data-umami-event="parcours-dirigeant-ecris">Écris-moi en privé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div>
     </div>
   </section>
   <section class="page bloc" data-bloc>
@@ -82,10 +112,12 @@
     <div class="faq"><details data-m><summary>J'ai déjà ChatGPT, ça sert à quoi ?</summary><p>ChatGPT est un outil. Le parcours, c'est savoir quoi lui confier, comment vérifier, et comment en parler à ton équipe.</p></details><details data-m><summary>Mes données clients ?</summary><p>C'est la séance 3. On fixe ensemble ce qui ne sort jamais.</p></details><details data-m><summary>En visio ou sur place ?</summary><p>En visio. Sur place possible en Île-de-France.</p></details></div>
   </section>
   <section class="page bloc" id="reserver" data-bloc>
-    <div class="entete" data-m><p class="rub">On commence</p></div>
-    <div class="boite o-prix" data-m><span class="mot">On en parle d'abord.</span><a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20parcours%20dirigeant" data-umami-event="parcours-dirigeant-ecris">Écris-moi en privé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-    <div class="o-suite" data-m><a class="btn clair" href="../equipes/" data-umami-event="dirigeants-equipes">Pour ton équipe : l'atelier <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn clair" href="https://axio-assistant.com/" data-umami-event="dirigeants-axio">Et quand tu veux passer à l'action : Axio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-  </section>
+    <div class="cloture sombre" data-cloture>
+      <h2 class="t2" data-m>Prêt à <mark class="sl">commencer</mark> ?</h2>
+      <p class="chapo" data-m>En un mois, l'IA installée dans ta façon de travailler, avec des règles claires pour toi et ton équipe.</p>
+      <div class="actions" data-m></div><div class="boite o-prix" data-m><span class="mot">On en parle d'abord.</span><a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20parcours%20dirigeant" data-umami-event="parcours-dirigeant-ecris">Écris-moi en privé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div><div class="o-suite" data-m><a class="btn clair" href="../equipes/" data-umami-event="dirigeants-equipes">Pour ton équipe : l'atelier <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn clair" href="https://axio-assistant.com/" data-umami-event="dirigeants-axio">Et quand tu veux passer à l'action : Axio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section><aside class="barre-mob" data-barre hidden aria-label="Réserver"><span data-barre-texte>Le parcours dirigeant</span><a class="btn rouge" href="#reserver" data-umami-event="parcours-dirigeant-barre">On en parle</a></aside>
   <section class="page bloc" data-bloc>
     <div class="o-quiz"><div>
       <p class="phrase" data-m>Pas encore sûr ? <i>Fais le quiz.</i></p>
@@ -93,7 +125,7 @@
     </div></div>
   </section>
 </main>
-<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="../media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../gratuit/">Gratuit</a><a href="../manifeste/">Le manifeste</a><a href="../ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="../ia-au-quotidien/mentions-legales/">Mentions légales</a></nav></div></footer><script src="../lab.js"></script>
+<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="../media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../gratuit/">Gratuit</a><a href="../manifeste/">Le manifeste</a><a href="../ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="../ia-au-quotidien/mentions-legales/">Mentions légales</a></nav></div></footer><script>window.LAB_DATES={"fermees": ["2026-12-30"], "limite": [11, 30]};</script><script defer src="../vente.js"></script><script src="../lab.js"></script>
 <script src="../catalogue.js"></script>
 </body>
 </html>

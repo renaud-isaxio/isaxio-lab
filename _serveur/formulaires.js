@@ -1,0 +1,80 @@
+// Isaxio Lab · fonction serveur des formulaires (brief du 21/12/2026, §8.2).
+// Reçoit les formulaires de lab.isaxio.com, crée ou met à jour le contact dans Resend, puis déclenche la séquence de bienvenue.
+// Écrite pour Cloudflare Workers (export default { fetch }). Pour une Supabase Edge Function, remplacer la dernière ligne
+// par Deno.serve((req) => traiter(req, Deno.env.toObject())).
+// Secret à poser côté hébergeur (jamais dans le dépôt) : RESEND_API_KEY.
+// Aucune donnée n'est gardée ici : pas de base, pas de journal contenant les emails.
+
+const ORIGINE = 'https://lab.isaxio.com';
+const SITE = 'https://lab.isaxio.com/media/ressources/';
+const SOURCES = ['regles', 'quiz', 'kits', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte'];
+const PROFILS = { inquiet: "L'inquiet", curieux: 'Le curieux', deborde: 'Le débordé', accro: "L'accro" };
+const KITS = { papiers: "L'IA pour tes papiers", enfants: "L'IA et tes enfants", parents: 'Protéger tes parents', entretien: "Préparer un entretien avec l'IA" };
+const EVENEMENT = 'lab.inscription'; // nom de l'événement qui déclenche l'automatisation « Bienvenue » dans Resend
+
+// limite simple : 5 envois par adresse IP et par heure, par instance (suffisant contre un robot bête, sans rien stocker)
+const vus = new Map();
+function tropDEnvois(ip) {
+  const t = Date.now(), l = (vus.get(ip) || []).filter((x) => t - x < 3600e3);
+  l.push(t); vus.set(ip, l);
+  if (vus.size > 5000) vus.clear();
+  return l.length > 5;
+}
+
+// ce que l'email 1 envoie, selon la source
+function ressource(d) {
+  switch (d.source) {
+    case 'regles': return { lien: SITE + '10-regles-isaxio-lab.pdf', nom: 'les 10 règles du manifeste' };
+    case 'quiz': return { lien: SITE + 'fiche-profil-' + d.profil + '.pdf', nom: 'ta fiche « ' + (PROFILS[d.profil] || 'profil') + ' » et les 10 règles', lien2: SITE + '10-regles-isaxio-lab.pdf' };
+    case 'gratuit-donnees': return { lien: SITE + 'checklist-donnees.pdf', nom: 'la checklist « tes données »' };
+    case 'gratuit-voix': return { lien: SITE + 'checklist-voix.pdf', nom: 'les 5 réflexes contre la voix clonée' };
+    case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
+    case 'gratuit-charte': return { lien: SITE + 'charte-ia-equipe-modele.pdf', nom: "le modèle de charte d'équipe" };
+    case 'kits': return { lien: 'https://lab.isaxio.com/kits/', nom: 'ta place sur la liste d\'attente du kit « ' + (KITS[d.kit] || 'choisi') + ' »' };
+  }
+}
+
+function reponse(corps, statut, origine) {
+  return new Response(JSON.stringify(corps), {
+    status: statut,
+    headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': origine, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' },
+  });
+}
+
+async function resend(chemin, cle, corps) {
+  const r = await fetch('https://api.resend.com' + chemin, { method: 'POST', headers: { Authorization: 'Bearer ' + cle, 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+  if (!r.ok) throw new Error(chemin + ' ' + r.status); // le statut seulement : jamais l'email dans un message d'erreur
+  return r.json();
+}
+
+export async function traiter(req, env) {
+  const origine = req.headers.get('Origin') || '';
+  if (origine !== ORIGINE) return new Response('Origine refusée', { status: 403 });
+  if (req.method === 'OPTIONS') return reponse({}, 204, ORIGINE);
+  if (req.method !== 'POST') return reponse({ ok: false }, 405, ORIGINE);
+  if (tropDEnvois(req.headers.get('CF-Connecting-IP') || req.headers.get('x-forwarded-for') || '?')) return reponse({ ok: false, raison: 'trop' }, 429, ORIGINE);
+
+  let d;
+  try { d = await req.json(); } catch { return reponse({ ok: false }, 400, ORIGINE); }
+  if (d.site_web) return reponse({ ok: true }, 200, ORIGINE); // champ piège rempli : un robot, on ne fait rien
+  const email = String(d.email || '').trim().toLowerCase(), prenom = String(d.prenom || '').trim().slice(0, 60);
+  if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(email) || !prenom) return reponse({ ok: false, raison: 'champs' }, 400, ORIGINE);
+  if (d.consentement !== 'oui') return reponse({ ok: false, raison: 'consentement' }, 400, ORIGINE);
+  if (!SOURCES.includes(d.source)) return reponse({ ok: false, raison: 'source' }, 400, ORIGINE);
+  if (d.source === 'quiz' && !PROFILS[d.profil]) return reponse({ ok: false, raison: 'profil' }, 400, ORIGINE);
+
+  const res = ressource(d);
+  const proprietes = {
+    PRENOM: prenom, SOURCE: d.source, PROFIL: d.profil || '', COULOIR: d.couloir || '', KIT: d.kit || '',
+    INSCRIPTION: new Date().toISOString().slice(0, 10), RESSOURCE_LIEN: res.lien, RESSOURCE_NOM: res.nom, RESSOURCE_LIEN_2: res.lien2 || '',
+  };
+  try {
+    await resend('/contacts', env.RESEND_API_KEY, { email, first_name: prenom, unsubscribed: false, properties: proprietes });
+    await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
+  } catch (e) {
+    return reponse({ ok: false }, 502, ORIGINE);
+  }
+  return reponse({ ok: true }, 200, ORIGINE);
+}
+
+export default { fetch: (req, env) => traiter(req, env) };

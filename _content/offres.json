@@ -146,8 +146,8 @@
             "d": "Appelle la personne sur le numéro enregistré dans ton téléphone, pas sur celui qui vient de t'appeler."
           },
           {
-            "t": "Choisissez un mot de passe familial.",
-            "d": "Un mot que seuls vous connaissez. Si la voix ne le connaît pas, ce n'est pas ton proche."
+            "t": "Choisis un mot de passe familial avec tes proches.",
+            "d": "Un mot que vous êtes seuls à connaître. Si la voix ne le connaît pas, ce n'est pas ton proche."
           },
           {
             "t": "Ne donne jamais un code reçu par SMS.",
@@ -319,7 +319,10 @@
       "accroche_quiz": {
         "D": "Une heure, pas plus."
       },
-      "faq": []
+      "faq": [],
+      "badge": "Pour commencer",
+      "recois_carte": "Une heure en direct et tes questions dans le chat.",
+      "en_avant": true
     },
     {
       "id": "seance",
@@ -380,10 +383,10 @@
         2,
         10
       ],
-      "afficher_prix": false,
+      "afficher_prix": true,
       "cta": {
         "type": "dm",
-        "label": "Écris-moi en privé",
+        "label": "Écris-moi en privé pour réserver",
         "url": "mailto:renaud@isaxio.com"
       },
       "cta_paiement": {
@@ -406,8 +409,18 @@
         },
         {
           "q": "Je peux venir à deux ?",
-          "r": "Oui, si vous êtes devant le même écran."
+          "r": "Oui, si vous êtes tous les deux devant le même écran."
         }
+      ],
+      "prix_interne": 59,
+      "prix_unite": "la séance",
+      "badge": "Rien que pour toi",
+      "recois_carte": "Ta fiche « Ton IA à toi » par email sous 24 h.",
+      "etiquette": "En individuel · 1 h en visio",
+      "titre_surligne": "Une heure [rien que pour toi]",
+      "bulles": [
+        "En groupe, je n'ose pas poser mes questions.",
+        "On a passé une heure sur mes vrais papiers. J'ai ma fiche sur le frigo."
       ]
     },
     {
@@ -464,10 +477,10 @@
         1,
         3
       ],
-      "afficher_prix": false,
+      "afficher_prix": true,
       "cta": {
         "type": "dm",
-        "label": "Écris-moi en privé",
+        "label": "Écris-moi en privé pour l'offrir",
         "url": "mailto:renaud@isaxio.com"
       },
       "cta_paiement": {
@@ -494,7 +507,17 @@
           "r": "Non. On commence avec les versions gratuites."
         }
       ],
-      "deroule_rub": "La carte"
+      "deroule_rub": "La carte",
+      "prix_interne": 59,
+      "prix_unite": "la carte",
+      "badge": "À offrir",
+      "recois_carte": "Une carte en PDF à son nom, valable 12 mois.",
+      "etiquette": "À offrir · 1 h en visio",
+      "titre_surligne": "Offre l'IA [à tes parents]",
+      "bulles": [
+        "Mon père clique sur tous les liens qu'on lui envoie.",
+        "Il raccroche, il rappelle, et il me pose ses questions sur l'IA."
+      ]
     },
     {
       "id": "scan",
@@ -570,7 +593,15 @@
       },
       "carte_bouton": "Voir le scan",
       "accroche_quiz": "15 minutes, offertes, pour regarder ta journée.",
-      "faq": []
+      "faq": [],
+      "badge": "Offert",
+      "recois_carte": "Un compte rendu envoyé le jour même.",
+      "etiquette": "Pour les dirigeants · 15 min offertes",
+      "titre_surligne": "15 minutes pour voir ce que l'IA [changerait chez toi]",
+      "bulles": [
+        "Mes salariés s'en servent en douce, et je ne sais pas ce qu'ils y mettent.",
+        "On a nos règles écrites. Chacun sait ce qu'il peut confier à l'IA."
+      ]
     },
     {
       "id": "parcours-dirigeant",
@@ -656,7 +687,9 @@
           "q": "En visio ou sur place ?",
           "r": "En visio. Sur place possible en Île-de-France."
         }
-      ]
+      ],
+      "badge": "Sur 1 mois",
+      "recois_carte": "Ta carte des usages, ta mini-charte, ton plan à 90 jours."
     },
     {
       "id": "atelier-equipe",
@@ -741,6 +774,14 @@
           "q": "Par quoi on commence ?",
           "r": "Par le scan offert. En 15 minutes, on regarde ta journée. Ensuite on te dit si l'atelier convient à ton équipe."
         }
+      ],
+      "badge": "Avec ton équipe",
+      "recois_carte": "Votre charte mise en forme et une affiche des règles.",
+      "etiquette": "Avec ton équipe · une demi-journée",
+      "titre_surligne": "L'atelier [d'équipe]",
+      "bulles": [
+        "La moitié de l'équipe en a peur, l'autre moitié en abuse.",
+        "On a écrit notre charte ensemble. Elle est affichée dans le bureau."
       ]
     },
     {
@@ -810,7 +851,9 @@
         "label": "",
         "url": ""
       },
-      "faq": []
+      "faq": [],
+      "etiquette": "En petit groupe · 4 semaines",
+      "titre_surligne": "Apprivoiser l'IA [en 4 semaines]"
     },
     {
       "id": "soiree",
@@ -869,7 +912,9 @@
       },
       "faq": [],
       "recois_titre": "Ce que chacun emporte",
-      "couloir_libelle": "Pour ta structure"
+      "couloir_libelle": "Pour ta structure",
+      "etiquette": "Pour une structure · une soirée",
+      "titre_surligne": "La soirée « [L'IA sans peur] »"
     },
     {
       "id": "charte-modele",

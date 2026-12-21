@@ -1,0 +1,4 @@
+{
+  "_lisez_moi": "Témoignages réels seulement, avec l'accord écrit de la personne. Champs : prenom, qui (ville ou métier), phrase, offre (id de offres.json), accord (date de l'accord écrit). La section ne s'affiche qu'à partir de 3 témoignages (par page d’offre : 3 pour cette offre).",
+  "temoignages": []
+}

@@ -32,3 +32,12 @@ Les dossiers qui commencent par `_` ne sont pas servis par GitHub Pages.
     PW=... node _sources/test-quiz.mjs http://127.0.0.1:4391 _captures  # profils, égalités, clavier
 
 Le formulaire commun (`catalogue.js`) envoie en JSON vers `FORM_ENDPOINT` : `source`, `prenom`, `email`, `nouvelles` (oui ou non), `page`, et selon le cas `profil`, `couloir`, `kit`. Un champ piège invisible écarte les robots.
+
+## Refonte « donner envie » (21/12/2026)
+
+- Blocs de vente : `_sources/vente.py` (bandeau du mois, surligneur `[mots]`, bulles avant / après, simulateurs, aiguillage, clôture sombre, barre mobile), styles `vente.css`, script `vente.js`.
+- Dates des cours : une seule source, la page du cours (`DATES_FERMEES` et `LIMITE_JOUR_MEME` dans `ia-au-quotidien/index.html`). Le générateur les lit, le navigateur refait le même calcul : bandeau et pastilles restent à jour. Après avoir fermé un mercredi, relancer `construire.py`.
+- Champs de vente dans `offres.json` : `badge`, `recois_carte`, `etiquette`, `titre_surligne`, `bulles`.
+- Témoignages : `_content/temoignages.json`. Rien ne s'affiche avant 3 vrais témoignages (avec accord écrit).
+- Emails : `_serveur/` (fonction serveur Resend, séquence, comptage des signatures). Voir `_serveur/LISEZ-MOI.md`.
+- Le modèle de carte cadeau est sorti du site : `_modeles/carte-cadeau-modele.html`.

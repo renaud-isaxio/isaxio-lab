@@ -2,11 +2,16 @@
 """Pages du catalogue de lab.isaxio.com, fabriquées à partir de _content/offres.json.
 Appelé par construire.py. Aucun prix interne ne sort d'ici tant que afficher_prix vaut false."""
 import json, os, re, html as H
+import vente as V
+
+DATES = []
+TEMOINS = []
 
 SITE = "https://lab.isaxio.com"
 NBSP = " "
-MENTION = "Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les "
-CASE = "Je veux recevoir un email de temps en temps (désinscription en un clic)"
+MENTION = "Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les "
+CASE = "J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)"
+MERCI = "C'est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où)."
 COULOIR = {"toi": "Pour toi", "entreprise": "Pour ton entreprise", "commun": "Gratuit"}
 NOUS = [
     "On s'appelle Renaud et Karim. Avant Isaxio, on a mené de grands projets digitaux pendant quinze ans, chez Accenture, Groupe M6, Canal+ et BPCE.",
@@ -15,9 +20,11 @@ NOUS = [
 
 
 def charge(R):
+    global TEMOINS
     def lis(nom):
         return json.load(open(f"{R}/_content/{nom}.json", encoding="utf-8"))
     offres = lis("offres")["offres"]
+    TEMOINS = lis("temoignages")["temoignages"]
     chemin = f"{R}/_content/prix-internes.json"
     prix = json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else {}
     return offres, lis("config"), lis("quiz"), prix
@@ -48,8 +55,8 @@ def lien(racine, page):
 
 
 def prix_public(o, PRIX):
-    """(montant, unité) seulement si l'affichage est décidé ET que le lien de paiement existe."""
-    if not o.get("afficher_prix") or not o.get("cta_paiement", {}).get("url"):
+    """(montant, unité) seulement si Renaud a décidé de l'afficher (afficher_prix). Depuis le 21/12, le prix s'affiche même sans lien de paiement."""
+    if not o.get("afficher_prix"):
         return None
     if o.get("prix_interne") is not None:
         return o["prix_interne"], o.get("prix_unite", "")
@@ -67,25 +74,33 @@ def menu(racine):
 # ───────────────────────── composants
 
 def carte_offre(o, racine, FL, PRIX, CFG, quiz=False):
-    """Carte d'une offre (accueil et résultat du quiz)."""
+    """Carte d'une offre (accueil et résultat du quiz) : badge, pastille de prix, promesse, trois puces, ce que tu reçois, bouton."""
     p = prix_public(o, PRIX)
     cible = lien(racine, o["page"])
-    pts = "".join(f"<li>{T(x)}</li>" for x in o.get("points_carte", []))
+    pts = "".join(f"<li>{T(x)}</li>" for x in o.get("points_carte", [])[:3])
+    paiement = o.get("cta_paiement", {}).get("url")
     if p:
-        gauche = f'<span class="gros">{p[0]}{NBSP}€<small>{T(p[1])}</small></span>'
-        label, cible_btn = o["cta_paiement"]["label"], lien(racine, o["cta_paiement"]["url"])
+        pastille = f'<span class="prix-p">{p[0]}{NBSP}€<span class="vh"> {T(p[1])}</span></span>'
+    elif o.get("offert"):
+        pastille = ""
     else:
-        gauche = f'<span class="mot">{"Offert." if o.get("offert") else T("On en parle d" + chr(39) + "abord.")}</span>'
+        pastille = f'<span class="prix-p mot">{T("On en parle d" + chr(39) + "abord")}</span>'
+    if p and paiement:
+        label, cible_btn = o["cta_paiement"]["label"], lien(racine, paiement)
+    else:
         label, cible_btn = o.get("carte_bouton", o["cta"]["label"]), cible
     avant = " avant" if o.get("en_avant") and not quiz else ""
     acc = '<p class="mot acc" hidden></p>' if quiz else ""
+    recois = f'<p class="recois"><b>Ce que tu reçois</b>{T(o["recois_carte"])}</p>' if o.get("recois_carte") else ""
+    dates = V.pastilles_dates(racine, DATES) if o["id"] == "cours-mercredi" and DATES and not quiz else ""
     return f'''<article class="boite carte{avant}">
-          <p class="rub">{T(o.get("rubrique", ""))}</p>
+          <div class="haut-c"><span class="badge">{T(o.get("badge") or o.get("rubrique", ""))}</span>{pastille}</div>
           <h3>{T(o["nom_carte"])}</h3>{acc}
           <p class="pro">{T(o["promesse"])}</p>
           <ul>{pts}</ul>
+          {recois}
           <p class="fmt">{T(o["format"])}</p>
-          <div class="bas">{gauche}<a class="btn rouge" href="{A(cible_btn)}" data-umami-event="{"quiz" if quiz else "accueil"}-{o["id"]}">{T(label)} {FL}</a></div>
+          <div class="bas"><a class="btn rouge" href="{A(cible_btn)}" data-umami-event="{"quiz" if quiz else "accueil"}-{o["id"]}">{T(label)} {FL}</a></div>{dates}
         </article>'''
 
 
@@ -106,29 +121,29 @@ def ecrire(CFG, sujet=""):
     return f'mailto:{CFG["EMAIL"]}' + (f'?subject={quote("Isaxio Lab · " + sujet)}' if sujet else "")
 
 
-def formulaire(CFG, racine, FL, source, bouton, merci, sans="", discret=False, caches=(), choix=None):
-    """Le formulaire commun. Sans adresse d'envoi (FORM_ENDPOINT vide), il laisse la place au message privé."""
-    insta = A(ecrire(CFG, source))
+def formulaire(CFG, racine, FL, source, bouton, merci=MERCI, sans="", discret=False, caches=(), choix=None):
+    """Le formulaire commun. Sans adresse d'envoi (FORM_ENDPOINT vide), il laisse la place au message privé (email)."""
+    ecr = A(ecrire(CFG, source))
     if not CFG.get("FORM_ENDPOINT"):
         if discret:
-            return f'<p class="fx-sans">{T(sans)} <a href="{insta}" data-umami-event="{source}-email">Écris-moi en privé</a>.</p>'
+            return f'<p class="fx-sans">{T(sans)} <a href="{ecr}" data-umami-event="{source}-email">Écris-moi en privé</a>.</p>'
         intro = f"<p>{T(sans)}</p>" if sans else ""
-        return f'<div class="fx-sans">{intro}<a class="btn rouge" href="{insta}" data-umami-event="{source}-email">Écris-moi en privé {FL}</a></div>'
+        return f'<div class="fx-sans">{intro}<a class="btn rouge" href="{ecr}" data-umami-event="{source}-email">Écris-moi en privé {FL}</a></div>'
     i = "f-" + source
     champs_caches = f'<input type="hidden" name="source" value="{A(source)}">' + "".join(f'<input type="hidden" name="{c}" value="">' for c in caches)
     bloc_choix = ""
     if choix:
         radios = "".join(f'<label><input type="radio" name="{choix["nom"]}" value="{A(v)}" required> {T(t)}</label>' for v, t in choix["options"])
         bloc_choix = f'<fieldset><legend>{T(choix["legende"])}</legend>{radios}</fieldset>'
-    return f'''<form class="fx" id="{i}" method="post" action="{A(CFG["FORM_ENDPOINT"])}" data-merci="{A(typo(merci))}">
+    return f'''<form class="fx" id="{i}" method="post" action="{A(CFG["FORM_ENDPOINT"])}" data-merci="{A(typo(MERCI))}">
         {champs_caches}
         <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
         {bloc_choix}
         <label for="{i}-p">Prénom <input type="text" id="{i}-p" name="prenom" autocomplete="given-name" required></label>
         <label for="{i}-e">Email <input type="email" id="{i}-e" name="email" autocomplete="email" required></label>
-        <label class="coche" for="{i}-n"><input type="checkbox" id="{i}-n" name="nouvelles" value="oui"> <span>{T(CASE)}</span></label>
+        <label class="coche" for="{i}-n"><input type="checkbox" id="{i}-n" name="consentement" value="oui" required> <span>{T(CASE)}</span></label>
         <button class="btn rouge" type="submit">{T(bouton)} {FL}</button>
-        <p class="erreur" role="alert" hidden>Ça n'a pas marché. Réessaie, ou <a href="{insta}">écris-moi en privé</a>.</p>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="{ecr}">Écris-moi en privé</a>.</p>
         <p class="note">{T(MENTION)}<a href="{racine}ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
       </form>
       <p class="fx-merci" role="status" tabindex="-1" hidden></p>'''
@@ -173,8 +188,8 @@ def bloc_faq(o):
 
 
 def bouton(o, racine, FL, PRIX, CFG, classe="btn rouge"):
-    """Le bouton d'une offre : paiement si le prix est affiché, réservation si l'adresse existe, sinon message privé."""
-    if prix_public(o, PRIX):
+    """Le bouton d'une offre : paiement si le lien Stripe existe, réservation si l'adresse existe, sinon message privé (email)."""
+    if prix_public(o, PRIX) and o.get("cta_paiement", {}).get("url"):
         c = o["cta_paiement"]
         return f'<a class="{classe}" href="{A(lien(racine, c["url"]))}" data-umami-event="{o["id"]}-paiement">{T(c["label"])} {FL}</a>'
     r = o.get("cta_reservation")
@@ -219,26 +234,46 @@ def section(rub, droite, titre, corps, ident=""):
   </section>'''
 
 
-def couverture(o, racine, FL, PRIX, CFG, fil=None, h="h1"):
-    fil = fil or f'{o.get("couloir_libelle") or COULOIR[o["couloir"]]} · {o["format"]}'
+def couverture(o, racine, FL, PRIX, CFG, fil=None, h="h1", second=None):
+    """Haut d'une page d'offre : étiquette, titre surligné, sous-titre, deux boutons, ligne de preuve, trois bénéfices, puis les bulles."""
+    et = o.get("etiquette") or fil or f'{o.get("couloir_libelle") or COULOIR[o["couloir"]]} · {o["format"]}'
+    if second is None:
+        second = f'<a class="btn clair" href="{racine}quiz/" data-umami-event="{o["id"]}-quiz">Je fais le diagnostic (2{NBSP}min)</a>'
     return f'''
   <section class="page o-couv" data-bloc>
-    <p class="o-fil" data-m>{T(fil)}</p>
-    <{h} class="titre" data-m>{T(o["nom"])}</{h}>
+    {V.etiquette(typo(et))}
+    <{h} class="titre" data-m>{V.surligne(typo(o.get("titre_surligne") or o["nom"]))}</{h}>
     <p class="chapo" data-m>{T(o["sous_titre"])}</p>
-    <div class="actions" data-m>{bouton(o, racine, FL, PRIX, CFG)}</div>
+    <div class="actions" data-m>{bouton(o, racine, FL, PRIX, CFG)}{second}</div>
+    <p class="preuve o-preuve" data-m>{T(V.PREUVE)}</p>
     {benefices(o["benefices"])}
+  </section>''' + bloc_bulles(o)
+
+
+def bloc_bulles(o, apres=""):
+    if not o.get("bulles"):
+        return ""
+    av, ap = o["bulles"]
+    return f'''
+  <section class="page bloc" data-bloc>
+    {V.etiquette("Ce qui change")}
+    <div class="o-2col">
+      <div><h2 class="t3" data-m>Ce que ça <mark class="sl">change</mark></h2></div>
+      <div>{V.bulles(typo(av), typo(ap))}</div>
+    </div>{apres}
   </section>'''
 
 
 def corps_offre(o, racine, FL, PRIX, CFG, RULE, picto, num=False, apres_recois="", avant_faq="", suite=""):
-    """La trame commune d'une page d'offre, sans la couverture."""
+    """La trame commune d'une page d'offre, sans la couverture : déroulé, ce que tu reçois, pour qui, règles, témoignages, questions, clôture sombre."""
     s = ""
     avant = f'<p class="o-avant" data-m>{T(o["avant"])}</p>' if o.get("avant") else ""
-    s += section(o.get("deroule_rub", "Le déroulé"), o["format"], T(o["deroule_titre"]), avant + deroule(o, num))
+    s += section(o.get("deroule_rub", "Comment ça se passe"), o["format"], T(o["deroule_titre"]), avant + deroule(o, num))
     if o.get("recois"):
         opt = f'<p class="o-avant" data-m style="margin:18px 0 0">{T(o["option"])}</p>' if o.get("option") else ""
-        s += section("En pratique", "", o.get("recois_titre", "Ce que tu reçois"), liste(o["recois"]) + opt + apres_recois)
+        lis = "".join(f"<li data-m>{T(x)}</li>" for x in o["recois"])
+        milieu = f'<div class="milieu" data-m>{bouton(o, racine, FL, PRIX, CFG)}</div>'
+        s += section("En pratique", "", o.get("recois_titre", "Ce que tu reçois"), f'<ul class="recois-l">{lis}</ul>' + opt + apres_recois + milieu)
     s += f'''
   <section class="page bloc" data-bloc>
     {entete("Pour qui", "")}
@@ -248,6 +283,7 @@ def corps_offre(o, racine, FL, PRIX, CFG, RULE, picto, num=False, apres_recois="
         n = len(o["regles"])
         s += section("Le manifeste", f"{n} règle{'s' if n > 1 else ''}", "La règle du manifeste" if n == 1 else "Les règles du manifeste",
                      bloc_regles(o["regles"], racine, RULE, picto))
+    s += V.temoignages(TEMOINS, o["id"])
     s += avant_faq
     if o.get("faq"):
         s += f'''
@@ -256,12 +292,11 @@ def corps_offre(o, racine, FL, PRIX, CFG, RULE, picto, num=False, apres_recois="
     <h2 class="t3" data-m style="margin-bottom:clamp(20px,3vw,36px)">Avant de te lancer</h2>
     {bloc_faq(o)}
   </section>'''
-    s += f'''
-  <section class="page bloc" id="reserver" data-bloc>
-    {entete("On commence", "")}
-    {bloc_prix(o, racine, FL, PRIX, CFG)}
-    {suite}
-  </section>'''
+    p = prix_public(o, PRIX)
+    s += V.cloture("Prêt à [commencer] ?", T(o["promesse"]), "", ident="reserver",
+                   plus=bloc_prix(o, racine, FL, PRIX, CFG) + suite)
+    texte = T(o["nom_carte"]) + (f" · {p[0]}{NBSP}€" if p else "")
+    s += V.barre_mobile(texte, "#reserver", "Réserver" if p else "On en parle", f'{o["id"]}-barre')
     return s + bloc_quiz(racine, FL)
 
 
@@ -306,8 +341,8 @@ def accueil_formules(offres, FL, PRIX, CFG):
         return "".join(carte_offre(o, "", FL, PRIX, CFG) for o in liste_o)
     return f'''
   <section class="page bloc" id="formules" data-bloc>
-    <div class="entete" data-m><p class="rub">Les formules</p><span>Groupe ou individuel</span></div>
-    <h2 class="t2" data-m>C'est pour qui{NBSP}?</h2>
+    {V.etiquette("Les formules")}
+    <h2 class="t2" data-m>Choisis <mark class="sl">ta porte d'entrée</mark></h2>
     <p class="chapo" data-m style="margin-top:18px">On part de ce qui te pèse dans ta semaine, et on travaille sur tes vrais dossiers. Les outils viennent après.</p>
     <input type="radio" name="couloir" id="c1" checked><input type="radio" name="couloir" id="c2">
     <div class="onglets" role="group" aria-label="Choisis ton couloir" data-m>
@@ -325,8 +360,9 @@ def accueil_gratuit(offres, FL):
     cartes = "".join(carte_ressource(par_id[i], "", FL) for i in ("quiz", "regles", "checklist-voix", "kits") if par_id[i]["statut"] in ("live", "waitlist"))
     return f'''
   <section class="page bloc" id="gratuit" data-bloc>
-    <div class="entete" data-m><p class="rub">Gratuit</p><span>Sans email obligatoire</span></div>
-    <h2 class="t2" data-m>Gratuit pour commencer</h2>
+    {V.etiquette("Gratuit · sans email obligatoire")}
+    <h2 class="t2" data-m>Avant de payer <mark class="sl">quoi que ce soit</mark></h2>
+    <p class="chapo" data-m style="margin-top:18px">Commence par là. Si ça te parle, on se retrouve un mercredi.</p>
     <div class="cartes c4" style="margin-top:clamp(22px,3vw,36px)">{cartes}</div>
     <div class="actions" data-m><a class="btn clair" href="gratuit/" data-umami-event="accueil-gratuit">Toutes les ressources {FL}</a></div>
   </section>
@@ -369,7 +405,7 @@ def fabrique(R, o_):
     # /equipes/
     o = par_id["atelier-equipe"]
     ecris("/equipes/", "L'atelier d'équipe · Isaxio Lab", o["promesse"],
-          couverture(o, **kw) + corps_offre(o, RULE=RULE, picto=picto, **kw,
+          couverture(o, **kw, second=f'<a class="btn clair" href="{rc}dirigeants/#scan" data-umami-event="equipes-scan-haut">Commencer par le scan offert</a>') + corps_offre(o, RULE=RULE, picto=picto, **kw,
             suite=f'<div class="o-suite" data-m><a class="btn clair" href="{rc}dirigeants/#scan" data-umami-event="equipes-scan">Commencer par le scan offert (15{NBSP}min) {FL}</a><a class="btn clair" href="{rc}dirigeants/">Voir le parcours dirigeant {FL}</a></div>'))
 
     # /dirigeants/ : le scan en haut, puis le parcours
@@ -385,11 +421,17 @@ def fabrique(R, o_):
   </section>'''
     corps = f'''
   <section class="page o-couv" id="scan" data-bloc>
-    <p class="o-fil" data-m>{T("Pour ton entreprise · " + s["format"])}</p>
-    <h1 class="titre" data-m>{T(s["nom"])}</h1>
+    {V.etiquette(typo(s["etiquette"]))}
+    <h1 class="titre" data-m>{V.surligne(typo(s["titre_surligne"]))}</h1>
     <p class="chapo" data-m>{T(s["sous_titre"])}</p>
     <div class="actions" data-m>{bouton(s, **kw)}<a class="btn clair" href="#parcours">Voir le parcours dirigeant {FL}</a></div>
+    <p class="preuve o-preuve" data-m>{T(V.PREUVE)}</p>
     {benefices(s["benefices"])}
+  </section>''' + bloc_bulles(s) + f'''
+  <section class="page bloc" id="calcul" data-bloc>
+    {V.etiquette("Calcule")}
+    <h2 class="t2" data-m>Ce que la paperasse <mark class="sl">te coûte</mark></h2>
+    {V.simulateur_paperasse(bouton(s, **kw))}
   </section>''' + section("Le scan", s["format"], T(s["deroule_titre"]), deroule(s) + '<div style="margin-top:22px">' + bloc_regles(s["regles"], rc, RULE, picto) + "</div>") + f'''
   <section class="page bloc" id="parcours" data-bloc>
     {entete("Le parcours dirigeant", o["format"])}
@@ -503,10 +545,14 @@ def fabrique(R, o_):
   <section class="page o-couv quiz" id="quiz">
     <h1 class="vh">Quiz : {T(QUIZ["titre"])}</h1>
     <div id="q-intro">
-      <p class="o-fil">Quiz · gratuit, sans email obligatoire</p>
-      <p class="titre" aria-hidden="true">{T(QUIZ["titre"])}</p>
-      <p class="chapo">{T(QUIZ["sous_titre"])}</p>
-      <div class="actions"><button class="btn rouge" type="button" id="q-go" data-umami-event="quiz-commencer">Commencer {FL}</button></div>
+      <p class="etq">Diagnostic gratuit · 8 questions · 2 minutes</p>
+      <p class="titre" aria-hidden="true">Quel est ton profil <mark class="sl">face à l'IA</mark>{NBSP}?</p>
+      <p class="chapo">Ton profil, trois conseils pour commencer et les deux règles du manifeste qui te parlent. Résultat tout de suite, sans email.</p>
+      <div class="boite q-reco">
+        <p class="r-h" style="margin-top:0">Tu te reconnais si…</p>
+        <ul class="o-liste"><li>Tout le monde en parle et tu ne sais pas par où commencer.</li><li>Tu as essayé ChatGPT une fois, et tu as laissé tomber.</li><li>Tu t'en sers déjà, mais tu ne sais pas toujours si tu peux lui faire confiance.</li></ul>
+      </div>
+      <div class="actions"><button class="btn rouge" type="button" id="q-go" data-umami-event="quiz-commencer">Je commence le diagnostic {FL}</button></div>
       <p class="note" style="margin-top:18px">Tes réponses ne quittent pas ton navigateur.</p>
       <noscript><p class="chapo" style="margin-top:18px">Ce quiz a besoin de JavaScript. Sans lui, va voir <a href="{rc}gratuit/">les ressources gratuites</a>.</p></noscript>
     </div>
@@ -543,7 +589,8 @@ def fabrique(R, o_):
       </div>
       <div class="r-bas">
         <div class="boite r-boite">
-          <h3 class="r-h" style="margin-top:0">Reçois ta fiche complète et les 10 règles{" par email" if CFG.get("FORM_ENDPOINT") else ""}</h3>
+          <h3 class="r-h" style="margin-top:0">Reçois ta fiche <span id="r-fiche-nom"></span> et les 10 règles</h3>
+          <div class="actions" style="margin:6px 0 16px"><a class="btn rouge" id="r-fiche" href="{rc}media/ressources/fiche-profil-curieux.pdf" download data-umami-event="quiz-fiche">Télécharger ma fiche {FL}</a></div>
           {form}
           <p class="note" style="margin-top:12px">{T(secret)}</p>
         </div>

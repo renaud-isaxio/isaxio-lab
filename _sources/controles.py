@@ -7,7 +7,7 @@ def dis(ok, t):
 fichiers = subprocess.run(['git', '-C', R, 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True).stdout.split('\n')
 fichiers = [f for f in fichiers if f and os.path.exists(os.path.join(R, f))]
 textes = [f for f in fichiers if re.search(r'\.(html|json|js|css|py|mjs|md|xml|svg|txt)$', f) or f == 'CNAME']
-NOUVEAU = re.compile(r'^(index\.html|(gratuit|regles|quiz|kits|seance|cadeau|dirigeants|equipes|cohorte|soiree)/|_content/|catalogue\.|media/ressources/|sitemap)')
+NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|quiz|kits|seance|cadeau|dirigeants|equipes|cohorte|soiree)/|_content/|catalogue\.|media/ressources/|sitemap)')
 offres = json.load(open(R + '/_content/offres.json', encoding='utf-8'))['offres']
 drafts = sorted({o['page'].split('#')[0] for o in offres if o['statut'] == 'draft' and o.get('page') and not o['page'].startswith('/gratuit')})
 
@@ -15,17 +15,18 @@ def visible(s):
     s = re.sub(r'<(script|style|template)\b.*?</\1>', lambda m: m.group(0) if 'application/json' in m.group(0)[:80] or m.group(1) == 'template' else '', s, flags=re.S)
     return H.unescape(re.sub(r'<[^>]+>', ' ', s))
 
-# 1. aucun prix autre que 20 € dans ce qui est publié, code source compris
+# 1. aucun prix autre que les prix publics décidés par Renaud (afficher_prix), code source compris
+PUBLICS = {str(o['prix_interne']) for o in offres if o.get('afficher_prix') and o.get('prix_interne') is not None} | {'20'}
 prix = {}
 for f in textes:
     s = open(os.path.join(R, f), encoding='utf-8').read()
     for m in re.finditer(r'(\d[\d   ]*(?:,\d+)?)(?:\s|&nbsp;|\{NBSP\}| )*(?:€|euros?\b|&euro;)', s):
         v = re.sub(r'\D', '', m.group(1).split(',')[0])
-        if v != '20': prix.setdefault(f, set()).add(m.group(0).strip())
+        if v not in PUBLICS: prix.setdefault(f, set()).add(m.group(0).strip())
 connus = {'manifeste/index.html', '.manifeste-source.html', '_sources/controles.py'}
 for f, v in sorted(prix.items()): print('   prix trouvé :', f, sorted(v))
-dis(all(f in connus or f.startswith('ia-au-quotidien/') for f in prix), 'aucun prix autre que 20 € dans les nouvelles pages et les données (restent : les « 60 € par mois » du texte du manifeste et la page du cours, non modifiés)')
-internes = [str(v['prix']) for v in json.load(open(R + '/_content/prix-internes.json')).values() if isinstance(v, dict) and v.get('prix')] if os.path.exists(R + '/_content/prix-internes.json') else []
+dis(all(f in connus or f.startswith('ia-au-quotidien/') for f in prix), f'aucun prix autre que les prix publics {sorted(PUBLICS)} € dans les nouvelles pages et les données (restent : les « 60 € par mois » du texte du manifeste et la page du cours, non modifiés)')
+internes = [str(v['prix']) for v in json.load(open(R + '/_content/prix-internes.json')).values() if isinstance(v, dict) and v.get('prix') and str(v['prix']) not in PUBLICS] if os.path.exists(R + '/_content/prix-internes.json') else []
 fuites = []
 for f in textes:
     if not NOUVEAU.match(f) or f.endswith('.svg'): continue
@@ -68,7 +69,7 @@ for f in sorted(x for x in fichiers if x.endswith('.pdf')):
     b = open(os.path.join(R, f), 'rb').read()
     n = len(re.findall(rb'/Type\s*/Page\b(?!s)', b))
     dis(b[:5] == b'%PDF-' and n == 1 and b.rstrip().endswith(b'%%EOF'), f'{f} : PDF valide, {n} page, {len(b)//1024} Ko')
-attendus = ['10-regles-isaxio-lab.pdf', '10-regles-isaxio-lab-1080.png', 'carte-cadeau-modele.html'] + [f'checklist-{c}.pdf' for c in ('donnees', 'voix', 'jouet')] + \
+attendus = ['10-regles-isaxio-lab.pdf', '10-regles-isaxio-lab-1080.png'] + [f'checklist-{c}.pdf' for c in ('donnees', 'voix', 'jouet')] + \
     [f'checklist-{c}-carrousel-{i}.png' for c in ('donnees', 'voix', 'jouet') for i in range(1, 6)] + [f'quiz-profil-{p}.png' for p in ('inquiet', 'curieux', 'deborde', 'accro')]
 manque = [a for a in attendus if not os.path.exists(f'{R}/media/ressources/{a}')]
 dis(not manque, f'{len(attendus)} fichiers attendus dans media/ressources/' + (' manquent ' + str(manque) if manque else ''))

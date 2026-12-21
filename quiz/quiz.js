@@ -82,6 +82,7 @@
     $('r-second').hidden = !ids[1];
     if (ids[1]) o2.appendChild(carte(ids[1], L));
     var img = '../media/ressources/quiz-profil-' + P.cle + '.png';
+    $('r-fiche').href = '../media/ressources/fiche-profil-' + P.cle + '.pdf'; $('r-fiche-nom').textContent = '« ' + P.nom + ' »';
     $('r-img').src = img; $('r-img').alt = 'Image de partage : je suis ' + P.nom + ' face à l\'IA';
     $('r-dl').href = img;
     document.querySelectorAll('#q-res input[name=profil]').forEach(function (i) { i.value = P.cle; });
