@@ -30,7 +30,8 @@ async function precommandes() {
     for (const c of r.data || []) {
       const d = await (await fetch('https://api.resend.com/contacts/' + c.id, { headers: H })).json();
       // les désinscrits des emails d'information reçoivent quand même le kit : ils l'ont payé
-      if ((d.properties || {}).KIT_PARENTS === 'precommande') liste.push({ id: c.id, email: d.email, prenom: d.first_name || (d.properties || {}).PRENOM || '' });
+      const pr = d.properties || {}, v = (x) => (x && typeof x === 'object' ? x.value : x); // Resend rend { value, type }
+      if (v(pr.KIT_PARENTS) === 'precommande') liste.push({ id: c.id, email: d.email, prenom: d.first_name || v(pr.PRENOM) || '' });
       await pause(220);
     }
     if (!r.has_more || !r.data?.length) break;

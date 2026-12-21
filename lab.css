@@ -82,3 +82,26 @@ section{scroll-margin-top:84px}
   *{animation:none!important}
 }
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* premier écran : titre, sous-titre et boutons visibles tout de suite, sans attendre le script ni le fondu */
+.js .hero-s > div > [data-m],.js .o-couv [data-m]{opacity:1!important;transform:none!important;transition:none!important}
+/* menu mobile : sous 768 px, bouton à trois traits et panneau plein écran (menu-mobile.js) */
+.menu-b,.menu-p{display:none}
+.menu-b,.menu-f{background:none;border:0;padding:6px;margin:-6px;color:var(--ink);cursor:pointer;line-height:0;border-radius:6px}
+@media (max-width:767px){
+ .mjs .tete .ligne{align-items:center;flex-wrap:nowrap}
+ .mjs .tete .ligne>nav{display:none}
+ .mjs .menu-b{display:inline-flex}
+ .menu-p:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:var(--paper);overflow:auto;
+   padding:14px 0 calc(22px + env(safe-area-inset-bottom));animation:menu-in .18s var(--ease)}
+ .menu-h{display:flex;width:100%;justify-content:space-between;align-items:center;border-top:7px solid var(--ink);padding-top:18px;padding-bottom:14px;
+   font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.09em;font-size:14px}
+ .menu-h .marque{color:var(--red2);text-decoration:none}
+ .menu-p nav{display:flex;flex-direction:column;margin-top:8px;width:100%}
+ .menu-p nav a{display:block;text-decoration:none;font-weight:900;font-stretch:80%;text-transform:uppercase;font-size:clamp(28px,9vw,40px);line-height:1.05;
+   letter-spacing:-.01em;padding:14px 0;border-bottom:2px solid var(--ink)}
+ .menu-bas{margin-top:auto;padding-top:28px;width:100%}
+ .menu-bas .btn{width:100%;justify-content:space-between}
+ .menu-ouvert,.menu-ouvert body{overflow:hidden}
+}
+@keyframes menu-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.menu-p{animation:none!important}}

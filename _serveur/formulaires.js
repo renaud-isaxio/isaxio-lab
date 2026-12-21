@@ -68,7 +68,9 @@ export async function traiter(req, env) {
     PRENOM: prenom, SOURCE: d.source, PROFIL: d.profil || '', COULOIR: d.couloir || '', KIT: d.kit || '',
     INSCRIPTION: new Date().toISOString().slice(0, 10), RESSOURCE_LIEN: res.lien, RESSOURCE_NOM: res.nom, RESSOURCE_LIEN_2: res.lien2 || '',
   };
-  if (d.source === 'regles') proprietes.SIGNE_MANIFESTE = 'oui'; // reste vrai même si la personne remplit ensuite un autre formulaire
+  if (d.source === 'regles') proprietes.SIGNE_MANIFESTE = 'oui';
+  // un champ vide n'efface pas ce qu'un formulaire précédent a enregistré (kit choisi, profil du quiz)
+  for (const k of ['PROFIL', 'COULOIR', 'KIT']) if (!proprietes[k]) delete proprietes[k]; // reste vrai même si la personne remplit ensuite un autre formulaire
   try {
     await resend('/contacts', env.RESEND_API_KEY, { email, first_name: prenom, unsubscribed: false, properties: proprietes });
     await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });

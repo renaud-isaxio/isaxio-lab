@@ -12,8 +12,9 @@ for (;;) {
     total++;
     if (c.unsubscribed) continue;
     const d = await (await fetch('https://api.resend.com/contacts/' + c.id, { headers: H })).json();
-    const pr = d.properties || {};
-    if (pr.SIGNE_MANIFESTE === 'oui' || pr.SOURCE === 'regles') signes++;
+    const pr = d.properties || {}, v = (x) => (x && typeof x === 'object' ? x.value : x); // Resend rend { value, type }
+    if (v(pr.TEST) === 'oui') continue; // contacts de test (Renaud) : jamais comptés
+    if (v(pr.SIGNE_MANIFESTE) === 'oui' || v(pr.SOURCE) === 'regles') signes++;
     await pause(220); // reste sous la limite d'appels de l'API
   }
   if (!r.has_more || !r.data?.length) break;
