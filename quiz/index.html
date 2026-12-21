@@ -102,8 +102,19 @@
         <div class="boite r-boite">
           <h3 class="r-h" style="margin-top:0">Reçois ta fiche <span id="r-fiche-nom"></span> et les 10 règles</h3>
           <div class="actions" style="margin:6px 0 16px"><a class="btn rouge" id="r-fiche" href="../media/ressources/fiche-profil-curieux.pdf" download data-umami-event="quiz-fiche">Télécharger ma fiche <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-          <p class="fx-sans">Je te les envoie en message privé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20quiz" data-umami-event="quiz-email">Écris-moi en privé</a>.</p>
-          <p class="note" style="margin-top:12px">Tes réponses ne quittent pas ton navigateur.</p>
+          <form class="fx" id="f-quiz" method="post" action="https://lab-isaxio-formulaires.isaxio.workers.dev" data-merci="C&#x27;est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où).">
+        <input type="hidden" name="source" value="quiz"><input type="hidden" name="profil" value=""><input type="hidden" name="couloir" value="">
+        <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
+        
+        <label for="f-quiz-p">Prénom <input type="text" id="f-quiz-p" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-quiz-e">Email <input type="email" id="f-quiz-e" name="email" autocomplete="email" required></label>
+        <label class="coche" for="f-quiz-n"><input type="checkbox" id="f-quiz-n" name="consentement" value="oui" required> <span>J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)</span></label>
+        <button class="btn rouge" type="submit">Recevoir ma fiche <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20quiz">Écris-moi en privé</a>.</p>
+        <p class="note">Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les <a href="../ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
+      </form>
+      <p class="fx-merci" role="status" tabindex="-1" hidden></p>
+          <p class="note" style="margin-top:12px">Tes réponses ne quittent pas ton navigateur. Si tu remplis ce formulaire, seuls ton profil et ton couloir partent avec ton prénom et ton email.</p>
         </div>
         <div class="boite r-boite">
           <h3 class="r-h" style="margin-top:0">Partage ton profil</h3>

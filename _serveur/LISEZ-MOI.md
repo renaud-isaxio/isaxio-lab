@@ -6,7 +6,21 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 - `sequence-bienvenue.md` : les 3 emails à poser dans l'automatisation « Bienvenue » de Resend (déclencheur : événement `lab.inscription`, puis attente 2 jours, puis attente 3 jours).
 - `compter-signatures.mjs` : compte les signataires du manifeste (SOURCE = regles).
 
-## Ce qu'il reste à faire, dans l'ordre
+## État (21/12/2026) : branché et en ligne
+
+- Domaine isaxio.com vérifié dans Resend (compte « isaxio », Irlande, sans suivi des clics ni des ouvertures). DNS chez PlanetHoster (N0C) : TXT resend._domainkey, CNAME send et rsend.
+- Fonction : Cloudflare Worker `lab-isaxio-formulaires`, adresse https://lab-isaxio-formulaires.isaxio.workers.dev (compte Cloudflare de Renaud). Secret RESEND_API_KEY posé côté Cloudflare.
+- Clé Resend « lab-isaxio-formulaires » sur le Mac de Renaud : `~/.config/isaxio/resend.env` (jamais dans le dépôt).
+- Resend : 9 propriétés de contact, 3 modèles publiés (lab-bienvenue-1, -2, -3, avec lien de désinscription), automatisation « Bienvenue Isaxio Lab » activée (événement lab.inscription, email 1 tout de suite, email 2 à J+2, email 3 à J+5). Installée par `installer-resend.mjs` (à ne pas relancer : elle recréerait tout en double).
+- `FORM_ENDPOINT` rempli dans `_content/config.json`, mentions légales complétées.
+
+## Mettre à jour
+
+- Modifier la fonction : éditer `formulaires.js`, puis `cd _serveur && npx wrangler deploy`.
+- Modifier un email : dans Resend, Templates, puis Publish.
+- Compter les signatures : `set -a; . ~/.config/isaxio/resend.env; set +a; node _serveur/compter-signatures.mjs`.
+
+## Historique : ce qui était prévu
 
 1. Renaud : créer le compte Resend, vérifier le domaine d'envoi (isaxio.com ou un sous-domaine) en ajoutant les enregistrements DNS chez le registrar, créer une clé d'API limitée à l'envoi et aux contacts.
 2. Renaud : choisir l'hébergement de la fonction (Supabase Edge Function s'il a un projet Supabase, sinon Cloudflare Worker) et dire s'il veut une double confirmation (par défaut : non, case de consentement obligatoire non cochée).

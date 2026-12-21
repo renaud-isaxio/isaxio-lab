@@ -45,7 +45,18 @@
     <div class="entete" data-m><p class="rub">Le manifeste</p></div>
     <div class="o-2col">
       <div><h2 class="t3" data-m>Je signe</h2></div>
-      <div><div class="fx-sans"><p>Tu es d'accord avec ces dix règles ? Dis-le-moi.</p><a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Les%2010%20r%C3%A8gles" data-umami-event="regles-email">Écris-moi en privé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div>
+      <div><form class="fx" id="f-regles" method="post" action="https://lab-isaxio-formulaires.isaxio.workers.dev" data-merci="C&#x27;est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où).">
+        <input type="hidden" name="source" value="regles">
+        <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
+        
+        <label for="f-regles-p">Prénom <input type="text" id="f-regles-p" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-regles-e">Email <input type="email" id="f-regles-e" name="email" autocomplete="email" required></label>
+        <label class="coche" for="f-regles-n"><input type="checkbox" id="f-regles-n" name="consentement" value="oui" required> <span>J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)</span></label>
+        <button class="btn rouge" type="submit">Je signe le manifeste <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Les%2010%20r%C3%A8gles">Écris-moi en privé</a>.</p>
+        <p class="note">Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les <a href="../ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
+      </form>
+      <p class="fx-merci" role="status" tabindex="-1" hidden></p></div>
     </div>
   </section>
   <section class="page bloc" data-bloc>

@@ -39,7 +39,18 @@
     <div class="entete" data-m><p class="rub">La liste d'attente</p><span>Un seul choix</span></div>
     <div class="o-2col">
       <div><h2 class="t3" data-m>Lequel veux-tu en premier ?</h2></div>
-      <div><div class="fx-sans"><p>Écris-moi son nom en privé.</p><a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Les%20kits" data-umami-event="kits-email">Écris-moi en privé <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div>
+      <div><form class="fx" id="f-kits" method="post" action="https://lab-isaxio-formulaires.isaxio.workers.dev" data-merci="C&#x27;est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où).">
+        <input type="hidden" name="source" value="kits">
+        <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset><legend>Le kit que tu veux en premier</legend><label><input type="radio" name="kit" value="papiers" required> L'IA pour tes papiers</label><label><input type="radio" name="kit" value="enfants" required> L'IA et tes enfants</label><label><input type="radio" name="kit" value="parents" required> Protéger tes parents</label><label><input type="radio" name="kit" value="entretien" required> Préparer un entretien avec l'IA</label></fieldset>
+        <label for="f-kits-p">Prénom <input type="text" id="f-kits-p" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-kits-e">Email <input type="email" id="f-kits-e" name="email" autocomplete="email" required></label>
+        <label class="coche" for="f-kits-n"><input type="checkbox" id="f-kits-n" name="consentement" value="oui" required> <span>J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)</span></label>
+        <button class="btn rouge" type="submit">Préviens-moi à la sortie <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Les%20kits">Écris-moi en privé</a>.</p>
+        <p class="note">Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les <a href="../ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
+      </form>
+      <p class="fx-merci" role="status" tabindex="-1" hidden></p></div>
     </div>
   </section>
   <section class="page bloc" data-bloc>

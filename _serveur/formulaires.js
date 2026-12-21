@@ -25,7 +25,7 @@ function tropDEnvois(ip) {
 function ressource(d) {
   switch (d.source) {
     case 'regles': return { lien: SITE + '10-regles-isaxio-lab.pdf', nom: 'les 10 règles du manifeste' };
-    case 'quiz': return { lien: SITE + 'fiche-profil-' + d.profil + '.pdf', nom: 'ta fiche « ' + (PROFILS[d.profil] || 'profil') + ' » et les 10 règles', lien2: SITE + '10-regles-isaxio-lab.pdf' };
+    case 'quiz': return { lien: SITE + 'fiche-profil-' + d.profil + '.pdf', nom: 'ta fiche « ' + (PROFILS[d.profil] || 'profil') + ' » (et les 10 règles du manifeste : ' + SITE + '10-regles-isaxio-lab.pdf)', lien2: SITE + '10-regles-isaxio-lab.pdf' };
     case 'gratuit-donnees': return { lien: SITE + 'checklist-donnees.pdf', nom: 'la checklist « tes données »' };
     case 'gratuit-voix': return { lien: SITE + 'checklist-voix.pdf', nom: 'les 5 réflexes contre la voix clonée' };
     case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
@@ -35,7 +35,7 @@ function ressource(d) {
 }
 
 function reponse(corps, statut, origine) {
-  return new Response(JSON.stringify(corps), {
+  return new Response(statut === 204 ? null : JSON.stringify(corps), {
     status: statut,
     headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': origine, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' },
   });

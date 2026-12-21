@@ -1,0 +1,11 @@
+# Fonction serveur des formulaires de lab.isaxio.com (Cloudflare Worker).
+# Déployer depuis ce dossier : npx wrangler deploy
+# Secret (jamais dans le dépôt) : npx wrangler secret put RESEND_API_KEY
+name = "lab-isaxio-formulaires"
+main = "formulaires.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false

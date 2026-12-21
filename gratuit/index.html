@@ -51,7 +51,18 @@
       <p class="apres" data-m>Au travail, une question de plus : qu'est-ce qui est autorisé chez nous ? Si personne ne sait, c'est le moment d'écrire une charte.</p>
       <p class="pied-c" data-m><a href="../manifeste/#regle-5">Règle n°5 du manifeste Isaxio Lab</a> · Tu sais où vont tes données</p>
       <div class="actions" data-m><a class="btn rouge" href="../media/ressources/checklist-donnees.pdf" download data-umami-event="pdf-checklist-donnees">Télécharger le PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-      <div class="sous-form" data-m><h3>Reçois les prochaines ressources</h3><p class="fx-sans">Pour recevoir les prochaines ressources : <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20La%20checklist%20donn%C3%A9es" data-umami-event="gratuit-donnees-email">Écris-moi en privé</a>.</p></div>
+      <div class="sous-form" data-m><h3>Reçois les prochaines ressources</h3><form class="fx" id="f-gratuit-donnees" method="post" action="https://lab-isaxio-formulaires.isaxio.workers.dev" data-merci="C&#x27;est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où).">
+        <input type="hidden" name="source" value="gratuit-donnees">
+        <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
+        
+        <label for="f-gratuit-donnees-p">Prénom <input type="text" id="f-gratuit-donnees-p" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-gratuit-donnees-e">Email <input type="email" id="f-gratuit-donnees-e" name="email" autocomplete="email" required></label>
+        <label class="coche" for="f-gratuit-donnees-n"><input type="checkbox" id="f-gratuit-donnees-n" name="consentement" value="oui" required> <span>J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)</span></label>
+        <button class="btn rouge" type="submit">Recevoir les prochaines ressources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20La%20checklist%20donn%C3%A9es">Écris-moi en privé</a>.</p>
+        <p class="note">Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les <a href="../ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
+      </form>
+      <p class="fx-merci" role="status" tabindex="-1" hidden></p></div>
     </article>
     <article class="boite fiche-c" id="voix" data-bloc>
       <p class="rub" data-m>Checklist · règle 3</p>
@@ -61,7 +72,18 @@
       
       <p class="pied-c" data-m><a href="../manifeste/#regle-3">Règle n°3 du manifeste Isaxio Lab</a> · Rien ne part sans toi</p>
       <div class="actions" data-m><a class="btn rouge" href="../media/ressources/checklist-voix.pdf" download data-umami-event="pdf-checklist-voix">Télécharger le PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-      <div class="sous-form" data-m><h3>Reçois les prochaines ressources</h3><p class="fx-sans">Pour recevoir les prochaines ressources : <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20La%20checklist%20voix%20clon%C3%A9e" data-umami-event="gratuit-voix-email">Écris-moi en privé</a>.</p></div>
+      <div class="sous-form" data-m><h3>Reçois les prochaines ressources</h3><form class="fx" id="f-gratuit-voix" method="post" action="https://lab-isaxio-formulaires.isaxio.workers.dev" data-merci="C&#x27;est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où).">
+        <input type="hidden" name="source" value="gratuit-voix">
+        <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
+        
+        <label for="f-gratuit-voix-p">Prénom <input type="text" id="f-gratuit-voix-p" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-gratuit-voix-e">Email <input type="email" id="f-gratuit-voix-e" name="email" autocomplete="email" required></label>
+        <label class="coche" for="f-gratuit-voix-n"><input type="checkbox" id="f-gratuit-voix-n" name="consentement" value="oui" required> <span>J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)</span></label>
+        <button class="btn rouge" type="submit">Recevoir les prochaines ressources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20La%20checklist%20voix%20clon%C3%A9e">Écris-moi en privé</a>.</p>
+        <p class="note">Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les <a href="../ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
+      </form>
+      <p class="fx-merci" role="status" tabindex="-1" hidden></p></div>
     </article>
     <article class="boite fiche-c" id="jouet" data-bloc>
       <p class="rub" data-m>Checklist · règle 5</p>
@@ -71,7 +93,18 @@
       
       <p class="pied-c" data-m><a href="../manifeste/#regle-5">Règle n°5 du manifeste Isaxio Lab</a> · Tu sais où vont tes données</p>
       <div class="actions" data-m><a class="btn rouge" href="../media/ressources/checklist-jouet.pdf" download data-umami-event="pdf-checklist-jouet">Télécharger le PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-      <div class="sous-form" data-m><h3>Reçois les prochaines ressources</h3><p class="fx-sans">Pour recevoir les prochaines ressources : <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20La%20checklist%20jouet" data-umami-event="gratuit-jouet-email">Écris-moi en privé</a>.</p></div>
+      <div class="sous-form" data-m><h3>Reçois les prochaines ressources</h3><form class="fx" id="f-gratuit-jouet" method="post" action="https://lab-isaxio-formulaires.isaxio.workers.dev" data-merci="C&#x27;est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où).">
+        <input type="hidden" name="source" value="gratuit-jouet">
+        <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
+        
+        <label for="f-gratuit-jouet-p">Prénom <input type="text" id="f-gratuit-jouet-p" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-gratuit-jouet-e">Email <input type="email" id="f-gratuit-jouet-e" name="email" autocomplete="email" required></label>
+        <label class="coche" for="f-gratuit-jouet-n"><input type="checkbox" id="f-gratuit-jouet-n" name="consentement" value="oui" required> <span>J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)</span></label>
+        <button class="btn rouge" type="submit">Recevoir les prochaines ressources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20La%20checklist%20jouet">Écris-moi en privé</a>.</p>
+        <p class="note">Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les <a href="../ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
+      </form>
+      <p class="fx-merci" role="status" tabindex="-1" hidden></p></div>
     </article>
     <article class="boite fiche-c" id="kits" data-bloc>
       <p class="rub" data-m>Les kits · bientôt</p>
