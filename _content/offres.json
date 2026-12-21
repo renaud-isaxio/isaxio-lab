@@ -281,7 +281,7 @@
         }
       ],
       "question": "Lequel veux-tu en premier ?",
-      "bouton_formulaire": "Prévenez-moi à la sortie",
+      "bouton_formulaire": "Préviens-moi à la sortie",
       "merci": "Merci. Le kit qui récolte le plus de demandes sort en premier. Tu seras prévenu.",
       "faq": []
     },

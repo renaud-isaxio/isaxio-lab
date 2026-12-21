@@ -391,7 +391,7 @@ tete("", K.menu(""), "./") + f'''
       <details data-m><summary>Par quoi je commence ?</summary><p>Par le quiz. Il prend deux minutes et te dit où tu en es. Ensuite, le cours du mercredi midi si c'est pour toi, ou le scan offert si c'est pour ton entreprise.</p></details>
       <details data-m><summary>Je n'y connais vraiment rien, c'est grave ?</summary><p>Au contraire. Le cours du mercredi midi est fait pour toi : on part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet.</p></details>
       <details data-m><summary>Combien ça coûte ?</summary><p>Le cours du mercredi midi coûte 20&nbsp;€ la séance. Pour le parcours dirigeant et l'atelier d'équipe, on en parle d'abord ensemble, en privé.</p></details>
-      <details data-m><summary>Je dirige une petite entreprise, par où je commence ?</summary><p>Par un message. Écris-nous en privé sur Instagram, raconte-nous ce qui te pèse dans ta semaine, et on voit ensemble quelle formule te va.</p></details>
+      <details data-m><summary>Je dirige une petite entreprise, par où je commence ?</summary><p>Par le scan offert : 15 minutes sur ta journée. Pour le réserver, écris-nous en privé sur Instagram et raconte-nous ce qui te pèse dans ta semaine.</p></details>
       <details data-m><summary>C'est pour mes parents, ça marche ?</summary><p>Oui. La carte cadeau et la checklist voix clonée sont faites pour ça. La carte leur offre une heure en visio, à leur rythme. La checklist est gratuite, tu peux la leur envoyer dès maintenant.</p></details>
       <details data-m><summary>Qui a écrit le manifeste ?</summary><p>Une IA, Claude. Renaud et Karim l'ont relu et signé. C'est la règle 8 : on dit quand on se sert de l'IA.</p></details>
     </div>
