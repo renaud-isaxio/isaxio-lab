@@ -35,7 +35,8 @@ a{color:inherit;text-underline-offset:.18em}
 ::selection{background:var(--red);color:#fff}
 .page{max-width:1240px;margin:0 auto;padding:14px clamp(18px,4.4vw,64px) 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .page::before{content:"";grid-column:1/-1;height:15px;border-top:7px solid var(--ink);border-bottom:2px solid var(--ink);margin-bottom:-6px}
-.lab{font-weight:800;font-stretch:88%;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lab{font-weight:800;font-stretch:88%;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--red2)}
 
 /* colonne gauche */
 .haut-l{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -50,7 +51,7 @@ h1{margin-top:26px;font-weight:880;font-stretch:76%;text-transform:uppercase;fon
 h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;text-transform:none;letter-spacing:-.01em;color:var(--red);font-size:.86em;line-height:1;margin-top:.06em}
 .sous{margin-top:22px;font-size:clamp(19px,1.7vw,22px);line-height:1.42;font-weight:520;max-width:32ch}
 .sous b{color:var(--red);font-weight:800}
-.cta-mob{display:none;margin-top:24px;text-align:center;text-decoration:none;background:var(--red);color:#fff;border:3px solid var(--red);border-radius:10px;font-weight:800;font-stretch:88%;letter-spacing:.06em;font-size:18px;text-transform:uppercase;padding:15px 14px}
+.cta-mob{display:none;margin-top:24px;text-align:center;text-decoration:none;background:var(--red2);color:#fff;border:3px solid var(--red2);border-radius:10px;font-weight:800;font-stretch:88%;letter-spacing:.06em;font-size:18px;text-transform:uppercase;padding:15px 14px}
 .cta-mob small{display:block;font-weight:600;font-stretch:100%;letter-spacing:0;font-size:14px;text-transform:none;margin-top:2px}
 .prog{margin-top:44px;border-top:2px solid var(--ink);padding-top:14px}
 .prog ol{list-style:none;padding:0;margin-top:14px;counter-reset:n}
@@ -286,9 +287,8 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
       }
       var b=document.createElement('button');b.type='button';b.className='date';
       var id=iso(x), ferme=DATES_FERMEES.indexOf(id)>-1;
-      b.innerHTML='<b>'+x.getDate()+'</b><span>'+MOIS_COURT[x.getMonth()]+'</span>';
-      b.setAttribute('aria-label','Mercredi '+x.getDate()+' '+MOIS[x.getMonth()]+(ferme?', pas de cours':''));
-      b.setAttribute('aria-pressed',choix===id?'true':'false');
+      b.innerHTML='<span class="vh">Mercredi </span><b>'+x.getDate()+'</b> <span>'+MOIS_COURT[x.getMonth()]+'</span>'+(ferme?'<span class="vh">, pas de cours</span>':'');
+            b.setAttribute('aria-pressed',choix===id?'true':'false');
       if(ferme)b.disabled=true;
       b.addEventListener('click',function(){choix=id;dessiner();maj()});
       grille.appendChild(b);
