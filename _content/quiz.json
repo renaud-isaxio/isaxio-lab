@@ -1,93 +1,314 @@
 {
-  "_lisez_moi": "Quiz de la fiche R2. Questions 1 à 7 : un point pour le profil de la réponse (I, C, D, A). Le profil qui a le plus de points gagne. En cas d'égalité, la réponse à la question 1 tranche. La question 8 fixe le couloir (toi ou entreprise).",
+  "_lisez_moi": "Quiz de la fiche R2. Questions 1 à 7 : un point pour le profil de la réponse (I, C, D, A). Le profil qui a le plus de points gagne. En cas d'égalité, la réponse à la question 1 tranche. La question 8 fixe le couloir (toi ou entreprise). Le champ semaine (5 petits pas) n'apparaît que dans la fiche PDF du profil, envoyée sur demande.",
   "titre": "Quel est ton profil face à l'IA ?",
   "sous_titre": "8 questions, 2 minutes, aucun piège.",
   "questions": [
-    { "q": "Quand tu entends « intelligence artificielle », tu penses d'abord :", "r": [
-      ["« Ça va finir par me remplacer »", "I"],
-      ["« J'aimerais bien comprendre comment ça marche »", "C"],
-      ["« Encore un truc à apprendre, et je n'ai pas le temps »", "D"],
-      ["« Je m'en sers déjà tous les jours »", "A"] ] },
-    { "q": "Tu as déjà utilisé ChatGPT, Claude ou Gemini ?", "r": [
-      ["Jamais, et ça m'inquiète un peu", "I"],
-      ["Une ou deux fois, pour voir", "C"],
-      ["J'ai essayé, puis j'ai laissé tomber", "D"],
-      ["Plusieurs fois par semaine", "A"] ] },
-    { "q": "Ce qui te gêne le plus avec l'IA :", "r": [
-      ["Mes données, je ne sais pas où elles vont", "I"],
-      ["Je ne sais pas quoi lui demander", "C"],
-      ["Le temps qu'il faut pour s'y mettre", "D"],
-      ["Elle se trompe, et je ne le vois pas toujours", "A"] ] },
-    { "q": "Si l'IA pouvait faire une chose à ta place demain :", "r": [
-      ["Rien, je préfère garder la main", "I"],
-      ["M'expliquer un sujet auquel je ne comprends rien", "C"],
-      ["Mes papiers, mes mails, ma paperasse", "D"],
-      ["Des tâches entières de mon travail", "A"] ] },
-    { "q": "Autour de toi, l'IA c'est surtout :", "r": [
-      ["Un sujet qui inquiète (les enfants, les parents, le travail)", "I"],
-      ["Un sujet dont tout le monde parle sans trop savoir", "C"],
-      ["Un truc que les autres ont l'air de maîtriser, pas toi", "D"],
-      ["Ton terrain, on vient te poser des questions", "A"] ] },
-    { "q": "Une réponse donnée par l'IA, tu lui fais confiance :", "r": [
-      ["Jamais", "I"],
-      ["Je ne sais pas comment vérifier", "C"],
-      ["Quand je suis pressé, je la prends telle quelle", "D"],
-      ["Je vérifie quand c'est important", "A"] ] },
-    { "q": "Pour apprendre, tu préfères :", "r": [
-      ["Quelqu'un qui me rassure, à mon rythme", "I"],
-      ["Un petit groupe où je peux poser mes questions", "C"],
-      ["Une heure, pas plus, sur du concret", "D"],
-      ["Aller plus loin, sur mes propres dossiers", "A"] ] },
-    { "q": "Tu veux surtout l'IA :", "couloir": true, "r": [
-      ["Pour ta vie perso", "toi"],
-      ["Pour ton travail de salarié", "toi"],
-      ["Pour ton entreprise, tu diriges ou tu es à ton compte", "entreprise"],
-      ["Pour ton équipe", "equipe"] ] }
+    {
+      "q": "Quand tu entends « intelligence artificielle », tu penses d'abord :",
+      "r": [
+        [
+          "« Ça va finir par me remplacer »",
+          "I"
+        ],
+        [
+          "« J'aimerais bien comprendre comment ça marche »",
+          "C"
+        ],
+        [
+          "« Encore un truc à apprendre, et je n'ai pas le temps »",
+          "D"
+        ],
+        [
+          "« Je m'en sers déjà tous les jours »",
+          "A"
+        ]
+      ]
+    },
+    {
+      "q": "Tu as déjà utilisé ChatGPT, Claude ou Gemini ?",
+      "r": [
+        [
+          "Jamais, et ça m'inquiète un peu",
+          "I"
+        ],
+        [
+          "Une ou deux fois, pour voir",
+          "C"
+        ],
+        [
+          "J'ai essayé, puis j'ai laissé tomber",
+          "D"
+        ],
+        [
+          "Plusieurs fois par semaine",
+          "A"
+        ]
+      ]
+    },
+    {
+      "q": "Ce qui te gêne le plus avec l'IA :",
+      "r": [
+        [
+          "Mes données, je ne sais pas où elles vont",
+          "I"
+        ],
+        [
+          "Je ne sais pas quoi lui demander",
+          "C"
+        ],
+        [
+          "Le temps qu'il faut pour s'y mettre",
+          "D"
+        ],
+        [
+          "Elle se trompe, et je ne le vois pas toujours",
+          "A"
+        ]
+      ]
+    },
+    {
+      "q": "Si l'IA pouvait faire une chose à ta place demain :",
+      "r": [
+        [
+          "Rien, je préfère garder la main",
+          "I"
+        ],
+        [
+          "M'expliquer un sujet auquel je ne comprends rien",
+          "C"
+        ],
+        [
+          "Mes papiers, mes mails, ma paperasse",
+          "D"
+        ],
+        [
+          "Des tâches entières de mon travail",
+          "A"
+        ]
+      ]
+    },
+    {
+      "q": "Autour de toi, l'IA c'est surtout :",
+      "r": [
+        [
+          "Un sujet qui inquiète (les enfants, les parents, le travail)",
+          "I"
+        ],
+        [
+          "Un sujet dont tout le monde parle sans trop savoir",
+          "C"
+        ],
+        [
+          "Un truc que les autres ont l'air de maîtriser, pas toi",
+          "D"
+        ],
+        [
+          "Ton terrain, on vient te poser des questions",
+          "A"
+        ]
+      ]
+    },
+    {
+      "q": "Une réponse donnée par l'IA, tu lui fais confiance :",
+      "r": [
+        [
+          "Jamais",
+          "I"
+        ],
+        [
+          "Je ne sais pas comment vérifier",
+          "C"
+        ],
+        [
+          "Quand je suis pressé, je la prends telle quelle",
+          "D"
+        ],
+        [
+          "Je vérifie quand c'est important",
+          "A"
+        ]
+      ]
+    },
+    {
+      "q": "Pour apprendre, tu préfères :",
+      "r": [
+        [
+          "Quelqu'un qui me rassure, à mon rythme",
+          "I"
+        ],
+        [
+          "Un petit groupe où je peux poser mes questions",
+          "C"
+        ],
+        [
+          "Une heure, pas plus, sur du concret",
+          "D"
+        ],
+        [
+          "Aller plus loin, sur mes propres dossiers",
+          "A"
+        ]
+      ]
+    },
+    {
+      "q": "Tu veux surtout l'IA :",
+      "couloir": true,
+      "r": [
+        [
+          "Pour ta vie perso",
+          "toi"
+        ],
+        [
+          "Pour ton travail de salarié",
+          "toi"
+        ],
+        [
+          "Pour ton entreprise, tu diriges ou tu es à ton compte",
+          "entreprise"
+        ],
+        [
+          "Pour ton équipe",
+          "equipe"
+        ]
+      ]
+    }
   ],
   "profils": {
     "I": {
-      "cle": "inquiet", "nom": "L'inquiet",
+      "cle": "inquiet",
+      "nom": "L'inquiet",
       "texte": "Tu te poses des questions, et tu as raison. L'IA arrive partout sans demander la permission. Bonne nouvelle : personne n'est en retard, et on peut s'en servir sans tout lui confier.",
       "conseils_titre": "Trois choses pour commencer",
       "conseils": [
         "Essaie sur un sujet sans risque : une recette, un itinéraire, une question de culture générale.",
         "Ne colle jamais tes papiers, ta santé ou tes mots de passe dans une IA.",
-        "Rappelle-toi que c'est toi qui décides. Rien ne part sans toi." ],
-      "regles": [1, 5],
-      "offres": { "toi": ["seance", "cours-mercredi"], "entreprise": ["scan"], "equipe": ["scan"] }
+        "Rappelle-toi que c'est toi qui décides. Rien ne part sans toi."
+      ],
+      "regles": [
+        1,
+        5
+      ],
+      "offres": {
+        "toi": [
+          "seance",
+          "cours-mercredi"
+        ],
+        "entreprise": [
+          "scan"
+        ],
+        "equipe": [
+          "scan"
+        ]
+      },
+      "semaine": [
+        "Choisis un seul assistant gratuit : ChatGPT, Claude ou Gemini. Un seul, pas trois.",
+        "Ouvre ses réglages et cherche la partie confidentialité. Regarde si tes conversations servent à entraîner l'outil, et décide.",
+        "Demande-lui de résumer en trois lignes un article que tu as lu aujourd'hui. Compare avec ce que toi, tu en as retenu.",
+        "Demande-lui comment reconnaître un faux SMS de livraison de colis. Compare ses conseils avec la checklist de la voix clonée.",
+        "Montre ce que tu as appris à un proche. Et envoie-lui la checklist, elle est gratuite sur lab.isaxio.com/gratuit."
+      ]
     },
     "C": {
-      "cle": "curieux", "nom": "Le curieux",
+      "cle": "curieux",
+      "nom": "Le curieux",
       "texte": "Tu as envie de comprendre, et c'est la meilleure porte d'entrée. Il te manque juste une méthode pour poser les bonnes questions.",
       "conseils_titre": "Trois choses pour commencer",
       "conseils": [
         "Réfléchis d'abord à ce que tu veux, puis demande. Une question précise donne une réponse utile.",
         "Donne du contexte : qui tu es, pour qui c'est, quel ton tu veux.",
-        "Demande-lui de t'expliquer comme à un enfant de 10 ans, puis comme à un expert. Compare." ],
-      "regles": [2, 6],
-      "offres": { "toi": ["cours-mercredi", "cohorte"], "entreprise": ["scan"], "equipe": ["scan"] }
+        "Demande-lui de t'expliquer comme à un enfant de 10 ans, puis comme à un expert. Compare."
+      ],
+      "regles": [
+        2,
+        6
+      ],
+      "offres": {
+        "toi": [
+          "cours-mercredi",
+          "cohorte"
+        ],
+        "entreprise": [
+          "scan"
+        ],
+        "equipe": [
+          "scan"
+        ]
+      },
+      "semaine": [
+        "Note trois questions que tu te poses vraiment cette semaine. De vraies questions, pas des tests.",
+        "Pose la première, et ajoute à la fin : « Pose-moi d'abord trois questions pour mieux m'aider. » Réponds-lui, puis lis ce qu'elle propose.",
+        "Demande-lui de comparer deux choix sous forme de tableau : deux forfaits, deux recettes, deux trajets.",
+        "Demande-lui d'où vient une information qu'elle t'a donnée. Puis vérifie que la source existe vraiment. Parfois, elle l'invente.",
+        "Copie la demande qui a le mieux marché dans une note de ton téléphone. C'est le début de ta méthode."
+      ]
     },
     "D": {
-      "cle": "deborde", "nom": "Le débordé",
+      "cle": "deborde",
+      "nom": "Le débordé",
       "texte": "Tu n'as pas le temps, et c'est justement pour ça que l'IA peut t'aider. Pas en apprenant un nouvel outil chaque semaine. En réglant une ou deux corvées précises.",
       "conseils_titre": "Trois choses pour commencer",
       "conseils": [
         "Note les trois tâches de ta semaine que tu détestes le plus.",
         "Prends la plus simple et demande à l'IA de te préparer un premier jet.",
-        "Garde un seul outil. Un usage qui tient vaut mieux qu'un abonnement de plus." ],
-      "regles": [7, 9],
-      "offres": { "toi": ["cours-mercredi"], "entreprise": ["scan"], "equipe": ["scan"] }
+        "Garde un seul outil. Un usage qui tient vaut mieux qu'un abonnement de plus."
+      ],
+      "regles": [
+        7,
+        9
+      ],
+      "offres": {
+        "toi": [
+          "cours-mercredi"
+        ],
+        "entreprise": [
+          "scan"
+        ],
+        "equipe": [
+          "scan"
+        ]
+      },
+      "semaine": [
+        "Garde une note ouverte toute la journée. Chaque fois qu'une tâche t'agace, écris-la.",
+        "Dicte au lieu de taper : parle à l'assistant avec le micro de ton téléphone, comme tu laisserais un message vocal.",
+        "Le soir, donne-lui tes notes en vrac et demande-lui d'en faire une liste de tâches pour demain, de la plus courte à la plus longue.",
+        "Garde la demande qui a marché dans une note. La semaine prochaine, tu la réutilises telle quelle.",
+        "Bloque 10 minutes fixes dans ton agenda, le même jour chaque semaine, pour ta corvée confiée à l'IA."
+      ]
     },
     "A": {
-      "cle": "accro", "nom": "Le déjà accro",
+      "cle": "accro",
+      "nom": "Le déjà accro",
       "texte": "Tu t'en sers déjà beaucoup. Le risque maintenant, c'est de lui faire trop confiance ou de passer à côté de ce qu'elle fait vraiment bien.",
       "conseils_titre": "Trois choses pour aller plus loin",
       "conseils": [
         "Vérifie systématiquement les chiffres, les dates et les noms.",
         "Dis quand tu t'en sers, au travail comme ailleurs.",
-        "Passe d'une question à une méthode : garde tes meilleures demandes et réutilise-les." ],
-      "regles": [4, 8],
-      "offres": { "toi": ["seance"], "entreprise": ["parcours-dirigeant", "atelier-equipe"], "equipe": ["atelier-equipe", "parcours-dirigeant"] }
+        "Passe d'une question à une méthode : garde tes meilleures demandes et réutilise-les."
+      ],
+      "regles": [
+        4,
+        8
+      ],
+      "offres": {
+        "toi": [
+          "seance"
+        ],
+        "entreprise": [
+          "parcours-dirigeant",
+          "atelier-equipe"
+        ],
+        "equipe": [
+          "atelier-equipe",
+          "parcours-dirigeant"
+        ]
+      },
+      "semaine": [
+        "Pose la même question importante à deux assistants différents. Là où leurs réponses divergent, c'est là qu'il faut vérifier.",
+        "Repère une tâche où tu lui fais confiance sans relire. Cette fois, relis tout, ligne par ligne.",
+        "Avant un dossier compliqué, demande-lui de te poser trois questions avant de répondre.",
+        "Écris la liste de ce que tu ne colles plus jamais dans une IA : santé, mots de passe, infos sur tes clients ou tes collègues.",
+        "Après une réponse longue, demande : « Qu'est-ce qui pourrait être faux dans ta réponse ? » Ça ne remplace pas ta vérification, mais ça t'aide à savoir où regarder."
+      ]
     }
   }
 }

@@ -163,5 +163,58 @@ for lettre, p in QUIZ['profils'].items():
     ecris('quiz-profil-' + p['cle'], f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{PROFIL}</head><body>{doc}</body></html>')
     travaux.append(dict(html='quiz-profil-' + p['cle'], out=f'quiz-profil-{p["cle"]}.png', type='png', w=1080, h=1350))
 
+# ── fiche complète de chaque profil du quiz (A4, envoyée sur demande avec les 10 règles)
+FICHE = '''<style>
+.fp h1{font-size:31pt;margin-top:5mm}
+.fp .intro{font-size:12pt;margin-top:3mm}
+.fp .rub2{margin-top:4.2mm}
+.fp ol{margin-top:2mm}
+.fp ol li{grid-template-columns:11mm 1fr;padding:1.9mm 0;align-items:baseline}
+.fp ol .gros{font-size:19pt;padding:0}
+.fp ol p{margin:0;font-size:11pt;line-height:1.32;font-weight:520}
+.fp .jours li{grid-template-columns:19mm 1fr}
+.fp .jours .j{font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.07em;font-size:9.5pt;color:var(--red2)}
+.fp .deux{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.fp .regle{border-top:.6mm solid var(--ink);padding-top:2.4mm;margin-top:2mm;display:grid;grid-template-columns:12mm 1fr;align-items:baseline}
+.fp .regle .gros{font-size:22pt}
+.fp .regle b{font-weight:820;font-stretch:88%;font-size:12.5pt;line-height:1.2}
+.fp .off{border-top:.6mm solid var(--ink);padding-top:2mm;margin-top:1.6mm;font-size:10.5pt;line-height:1.3}
+.fp .off b{display:block;font-weight:820;font-stretch:88%;font-size:12.5pt}
+.fp .off span{color:var(--g1);font-weight:600}
+</style>'''
+NOMS_OFFRES = {o['id']: o for o in OFFRES}
+
+def ligne_offre(i):
+    o = NOMS_OFFRES[i]
+    url = 'lab.isaxio.com' + o['page'].split('#')[0]
+    tag = 'Pour ton entreprise' if o['couloir'] == 'entreprise' else 'Pour toi'
+    return f'<div class="off"><b>{T(o["nom_carte"])}</b>{T(o["promesse"])} <span>{url}</span></div>'
+
+for lettre, p in QUIZ['profils'].items():
+    conseils = ''.join(f'<li><span class="gros">{k}</span><p>{T(c)}</p></li>' for k, c in enumerate(p['conseils'], 1))
+    jours = ''.join(f'<li><span class="j">Jour {k}</span><p>{T(c)}</p></li>' for k, c in enumerate(p['semaine'], 1))
+    regles = ''.join(f'<div class="regle"><span class="gros">{n:02d}</span><b>{T(REGLES[n - 1])}</b></div>' for n in p['regles'])
+    ids = [i for i in p['offres']['toi'] if NOMS_OFFRES[i]['statut'] == 'live'][:2]
+    ids.append('scan' if 'scan' in p['offres']['entreprise'] else p['offres']['entreprise'][0])
+    corps = (f'<div class="fp"><h1>Ta fiche complète<em>{T(p["nom"])} face à l\'IA</em></h1>'
+             f'<p class="intro">{T(p["texte"])}</p>'
+             f'<p class="rub2">{T(p["conseils_titre"])}</p><ol>{conseils}</ol>'
+             f'<p class="rub2">Ta première semaine, dix minutes par jour</p><ol class="jours">{jours}</ol>'
+             f'<div class="deux"><div><p class="rub2">Les règles qui te parlent</p>{regles}</div>'
+             f'<div><p class="rub2">Pour continuer</p>{"".join(ligne_offre(i) for i in ids)}</div></div></div>'
+             f'<div class="bas"><span>Une question{K.NBSP}? Écris-moi en privé sur Instagram, @isaxio.lab</span><img src="{LOGO}" alt="Isaxio"></div>')
+    ecris('fiche-profil-' + p['cle'], page_a4(f"Ta fiche complète · {p['nom']} face à l'IA", FICHE + corps))
+    travaux.append(dict(html='fiche-profil-' + p['cle'], out=f'fiche-profil-{p["cle"]}.pdf', type='pdf'))
+    travaux.append(dict(html='fiche-profil-' + p['cle'], out=f'fiche-profil-{p["cle"]}-apercu.png', type='png', w=794, h=1123))
+
+# ── modèle de charte IA d'équipe (R9, en brouillon : fichier prêt, non lié)
+cm = NOMS_OFFRES['charte-modele']
+CHARTE = '<style>.ch ol li{padding:3mm 0}.ch .ecrire{height:15mm;margin-top:2mm;background:repeating-linear-gradient(transparent 0 6.6mm,#c9c2b6 6.6mm 6.9mm)}.ch .gros{font-size:26pt}.ch b{font-size:14.5pt}</style>'
+cases = ''.join(f'<li><span class="gros">{k}</span><div><b>{T(m)}</b><div class="ecrire"></div></div></li>' for k, m in enumerate(cm['modele'], 1))
+ecris('charte-ia-equipe-modele', page_a4("Modèle de charte IA d'équipe", CHARTE
+    + f'<div class="ch"><h1>Notre charte IA<em>À remplir ensemble, en équipe</em></h1><p class="intro">{T(cm["promesse"])} Six réponses, à relire tous les six mois.</p><ol>{cases}</ol></div>'
+    + f'<div class="bas"><span>Modèle offert par Isaxio Lab · lab.isaxio.com</span><img src="{LOGO}" alt="Isaxio"></div>'))
+travaux.append(dict(html='charte-ia-equipe-modele', out='charte-ia-equipe-modele.pdf', type='pdf'))
+
 json.dump(travaux, open(R + '/_fabrique/travaux.json', 'w'), indent=1)
 print(len(travaux), 'travaux prêts dans _fabrique/')
