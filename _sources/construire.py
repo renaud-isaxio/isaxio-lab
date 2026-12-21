@@ -40,6 +40,9 @@ PREFS = re.findall(r'<li><b>(.*?)</b>, (.*?)</li>', PREF_SEC)
 FIN = re.findall(r'<p>(.*?)</p>', sec("Le mot de la fin"), re.S)
 SIG = re.findall(r'<p>(.*?)</p>', sec("Signatures"), re.S)
 assert len(POURQUOI) == 4 and len(PREFS) == 4 and len(FIN) == 1 and len(SIG) == 3
+# le contact passe par l'email (demande de Renaud du 21/12) : seul le lien de contact change, le texte du manifeste reste celui de la source
+SIG[2] = re.sub(r'Écris-nous en privé sur Instagram, <a href="https://www\.instagram\.com/isaxio\.lab/"[^>]*>@isaxio\.lab</a>',
+                lambda m: f'Écris-nous en privé, à <a href="{K.ecrire(CFG, "Le manifeste")}" data-umami-event="manifeste-email-texte">{CFG["EMAIL"]}</a>', SIG[2])
 
 def coupe(titre):
     if ", " in titre:
@@ -168,7 +171,7 @@ tete("../", [("#prefere", "Ce qu'on préfère"), ("#regles", "Les dix règles"),
       <p class="sig" data-m>{SIG[0]}</p>
       <p class="sig" data-m>{SIG[1]}</p>
       <p class="ecris" data-m>Écris-nous</p>
-      <a class="tampon" data-t href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="manifeste-instagram">En privé</a>
+      <a class="tampon" data-t href="{K.ecrire(CFG, "Le manifeste")}" data-umami-event="manifeste-email" aria-label="En privé, par email">En privé</a>
       <p class="sig" data-m style="margin-top:clamp(30px,4vw,48px)">{SIG[2]}</p>
       <div class="suite" style="justify-content:flex-start"><a class="btn" href="../ia-au-quotidien/" data-umami-event="manifeste-cours">Le cours débutant du mercredi midi {FL}</a><a class="btn clair" href="../" data-umami-event="manifeste-accueil">Toutes les formules</a></div>
     </div>
@@ -391,22 +394,22 @@ tete("", K.menu(""), "./") + f'''
       <details data-m><summary>Par quoi je commence ?</summary><p>Par le quiz. Il prend deux minutes et te dit où tu en es. Ensuite, le cours du mercredi midi si c'est pour toi, ou le scan offert si c'est pour ton entreprise.</p></details>
       <details data-m><summary>Je n'y connais vraiment rien, c'est grave ?</summary><p>Au contraire. Le cours du mercredi midi est fait pour toi : on part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet.</p></details>
       <details data-m><summary>Combien ça coûte ?</summary><p>Le cours du mercredi midi coûte 20&nbsp;€ la séance. Pour le parcours dirigeant et l'atelier d'équipe, on en parle d'abord ensemble, en privé.</p></details>
-      <details data-m><summary>Je dirige une petite entreprise, par où je commence ?</summary><p>Par le scan offert : 15 minutes sur ta journée. Pour le réserver, écris-nous en privé sur Instagram et raconte-nous ce qui te pèse dans ta semaine.</p></details>
+      <details data-m><summary>Je dirige une petite entreprise, par où je commence ?</summary><p>Par le scan offert : 15 minutes sur ta journée. Pour le réserver, écris-nous en privé à <a href="{K.ecrire(CFG, 'Le scan offert')}">{CFG["EMAIL"]}</a> et raconte-nous ce qui te pèse dans ta semaine.</p></details>
       <details data-m><summary>C'est pour mes parents, ça marche ?</summary><p>Oui. La carte cadeau et la checklist voix clonée sont faites pour ça. La carte leur offre une heure en visio, à leur rythme. La checklist est gratuite, tu peux la leur envoyer dès maintenant.</p></details>
       <details data-m><summary>Qui a écrit le manifeste ?</summary><p>Une IA, Claude. Renaud et Karim l'ont relu et signé. C'est la règle 8 : on dit quand on se sert de l'IA.</p></details>
     </div>
   </section>
 
   <section class="page bloc" id="contact" data-bloc>
-    <div class="entete" data-m><p class="rub">Nous écrire</p><span>@isaxio.lab</span></div>
+    <div class="entete" data-m><p class="rub">Nous écrire</p><span>{CFG["EMAIL"]}</span></div>
     <div class="contact">
       <div>
         <h2 class="ecris" data-m>Écris-nous</h2>
-        <a class="tampon" data-t href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="accueil-instagram" aria-label="En privé, sur Instagram">En privé</a>
+        <a class="tampon" data-t href="{K.ecrire(CFG, "Une question")}" data-umami-event="accueil-email" aria-label="En privé, par email">En privé</a>
       </div>
       <div>
         <p class="phrase" data-m>Une question sur l'IA ? <i>On te répond.</i></p>
-        <ol class="etapes" style="margin-top:22px"><li data-m>Tu nous écris en privé sur Instagram, à @isaxio.lab.</li><li data-m>On échange sur ce que tu veux faire avec l'IA.</li><li data-m>Tu choisis la formule qui te va, ou aucune.</li></ol>
+        <ol class="etapes" style="margin-top:22px"><li data-m>Tu nous écris en privé, à {CFG["EMAIL"]}.</li><li data-m>On échange sur ce que tu veux faire avec l'IA.</li><li data-m>Tu choisis la formule qui te va, ou aucune.</li></ol>
       </div>
     </div>
   </section>

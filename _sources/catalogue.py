@@ -98,14 +98,22 @@ def carte_ressource(o, racine, FL, evt="accueil"):
         </a>'''
 
 
+def ecrire(CFG, sujet=""):
+    """Lien « Écris-moi en privé » : un email à Renaud, avec un objet qui dit d'où vient la personne."""
+    from urllib.parse import quote
+    sujet = {"gratuit-donnees": "La checklist données", "gratuit-jouet": "La checklist jouet", "gratuit-voix": "La checklist voix clonée",
+             "kits": "Les kits", "quiz": "Le quiz", "regles": "Les 10 règles", "manifeste": "Le manifeste"}.get(sujet, sujet)
+    return f'mailto:{CFG["EMAIL"]}' + (f'?subject={quote("Isaxio Lab · " + sujet)}' if sujet else "")
+
+
 def formulaire(CFG, racine, FL, source, bouton, merci, sans="", discret=False, caches=(), choix=None):
     """Le formulaire commun. Sans adresse d'envoi (FORM_ENDPOINT vide), il laisse la place au message privé."""
-    insta = A(CFG["INSTAGRAM"])
+    insta = A(ecrire(CFG, source))
     if not CFG.get("FORM_ENDPOINT"):
         if discret:
-            return f'<p class="fx-sans">{T(sans)} <a href="{insta}" target="_blank" rel="noopener" data-umami-event="{source}-instagram">Écris-moi en privé sur Instagram</a>.</p>'
+            return f'<p class="fx-sans">{T(sans)} <a href="{insta}" data-umami-event="{source}-email">Écris-moi en privé</a>.</p>'
         intro = f"<p>{T(sans)}</p>" if sans else ""
-        return f'<div class="fx-sans">{intro}<a class="btn rouge" href="{insta}" target="_blank" rel="noopener" data-umami-event="{source}-instagram">Écris-moi en privé sur Instagram {FL}</a></div>'
+        return f'<div class="fx-sans">{intro}<a class="btn rouge" href="{insta}" data-umami-event="{source}-email">Écris-moi en privé {FL}</a></div>'
     i = "f-" + source
     champs_caches = f'<input type="hidden" name="source" value="{A(source)}">' + "".join(f'<input type="hidden" name="{c}" value="">' for c in caches)
     bloc_choix = ""
@@ -120,7 +128,7 @@ def formulaire(CFG, racine, FL, source, bouton, merci, sans="", discret=False, c
         <label for="{i}-e">Email <input type="email" id="{i}-e" name="email" autocomplete="email" required></label>
         <label class="coche" for="{i}-n"><input type="checkbox" id="{i}-n" name="nouvelles" value="oui"> <span>{T(CASE)}</span></label>
         <button class="btn rouge" type="submit">{T(bouton)} {FL}</button>
-        <p class="erreur" role="alert" hidden>Ça n'a pas marché. Réessaie, ou <a href="{insta}" target="_blank" rel="noopener">écris-moi en privé sur Instagram</a>.</p>
+        <p class="erreur" role="alert" hidden>Ça n'a pas marché. Réessaie, ou <a href="{insta}">écris-moi en privé</a>.</p>
         <p class="note">{T(MENTION)}<a href="{racine}ia-au-quotidien/mentions-legales/">mentions légales</a>.</p>
       </form>
       <p class="fx-merci" role="status" tabindex="-1" hidden></p>'''
@@ -173,6 +181,8 @@ def bouton(o, racine, FL, PRIX, CFG, classe="btn rouge"):
     if r and CFG.get(r["config"]):
         return f'<a class="{classe}" href="{A(CFG[r["config"]])}" target="_blank" rel="noopener" data-umami-event="{o["id"]}-reservation">{T(r["label"])} {FL}</a>'
     c = o["cta"]
+    if c["url"].startswith("mailto:"):
+        return f'<a class="{classe}" href="{A(ecrire(CFG, o.get("nom_carte") or o["nom"]))}" data-umami-event="{o["id"]}-ecris">{T(c["label"])} {FL}</a>'
     return f'<a class="{classe}" href="{A(c["url"])}" target="_blank" rel="noopener" data-umami-event="{o["id"]}-ecris">{T(c["label"])} {FL}</a>'
 
 

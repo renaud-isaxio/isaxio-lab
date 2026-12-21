@@ -202,7 +202,7 @@ for lettre, p in QUIZ['profils'].items():
              f'<p class="rub2">Ta première semaine, dix minutes par jour</p><ol class="jours">{jours}</ol>'
              f'<div class="deux"><div><p class="rub2">Les règles qui te parlent</p>{regles}</div>'
              f'<div><p class="rub2">Pour continuer</p>{"".join(ligne_offre(i) for i in ids)}</div></div></div>'
-             f'<div class="bas"><span>Une question{K.NBSP}? Écris-moi en privé sur Instagram, @isaxio.lab</span><img src="{LOGO}" alt="Isaxio"></div>')
+             f'<div class="bas"><span>Une question{K.NBSP}? Écris-moi en privé{K.NBSP}: renaud@isaxio.com</span><img src="{LOGO}" alt="Isaxio"></div>')
     ecris('fiche-profil-' + p['cle'], page_a4(f"Ta fiche complète · {p['nom']} face à l'IA", FICHE + corps))
     travaux.append(dict(html='fiche-profil-' + p['cle'], out=f'fiche-profil-{p["cle"]}.pdf', type='pdf'))
     travaux.append(dict(html='fiche-profil-' + p['cle'], out=f'fiche-profil-{p["cle"]}-apercu.png', type='png', w=794, h=1123))
