@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fabrique l'accueil et les pages du catalogue de lab.isaxio.com dans la charte papier."""
-import re, sys, html as H
+import json, re, sys, html as H
 import catalogue as K
 import vente as V
 R = sys.argv[1]
@@ -167,17 +167,11 @@ main{overflow-x:clip}
 }
 @media (max-width:480px){.btn{width:100%;justify-content:space-between}.fiche dl div{grid-template-columns:1fr;gap:2px}.tete nav{gap:2px 14px}.tete .ligne{font-size:13px;letter-spacing:.06em}}
 '''
-VIDS = [("train", "T'as raté le train de l'IA ?", "Comment l'IA est arrivée dans ta poche, et pourquoi il n'est pas trop tard pour t'y mettre."),
-        ("virer", "Une IA peut-elle te virer ?", "Pourquoi une décision qui compte doit toujours passer par un humain."),
-        ("ado", "Ton ado se confie à ChatGPT ?", "Pourquoi ChatGPT peut se tromper sur un ton très sûr, et quoi en dire à ton ado."),
-        ("jouet", "Un jouet qui parle à ton enfant ?", "Où partent les conversations d'un jouet qui parle, et quoi vérifier avant de l'offrir."),
-        ("affiches", "Tu as vu les affiches du marché de Noël ?", "Comment repérer une affiche faite par l'IA, et pourquoi le dire change tout.")]
-ALT = {"train": "Dessin : une voyageuse seule sur un quai, devant un train à l'arrêt", "virer": "Dessin : une salariée inquiète devant son ordinateur, dans un bureau",
-       "ado": "Dessin : un père devant la porte fermée d'une chambre, la nuit", "jouet": "Dessin : un père emballe un ours en peluche au pied du sapin",
-       "affiches": "Dessin : une passante regarde une affiche sur un marché de Noël"}
+# une entrée par vidéo publiée, la plus récente en premier (complété par lab_videos.py du Radar, le soir de chaque publication)
+VIDS = sorted(json.load(open(R + '/_content/videos.json', encoding='utf-8')), key=lambda v: v["publie_le"], reverse=True)
 vids = "".join(f'''
-      <article class="vid" data-m><figure><img src="media/accueil/{f}.webp" alt="{ALT[f]}" width="800" height="1000" loading="lazy"></figure>
-        <h3>{K.T(q)}</h3><p>{K.T(apprend)}</p></article>''' for f, q, apprend in VIDS)
+      <article class="vid" data-m><figure><img src="media/accueil/{v["fichier"]}.webp" alt="{H.escape(v["alt"])}" width="800" height="1000" loading="lazy"></figure>
+        <h3>{K.T(v["titre"])}</h3><p>{K.T(v["apprend"])}</p></article>''' for v in VIDS)
 
 # les prix de la FAQ suivent la règle d'or : ceux des liens de paiement en place (offres.json)
 _P = {o["id"]: o for o in OFFRES}
@@ -301,7 +295,7 @@ tete("", K.menu(""), "./") + f'''
       <div class="fleches" data-m><button type="button" data-pas="-1" aria-label="Vidéos précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" data-pas="1" aria-label="Vidéos suivantes">{FL}</button></div>
     </div>
     <div class="avance" aria-hidden="true"><u></u></div>
-    <div class="defile" tabindex="0" role="region" aria-label="Cinq vidéos d'Isaxio Lab">{vids}
+    <div class="defile" tabindex="0" role="region" aria-label="{len(VIDS)} vidéos d'Isaxio Lab">{vids}
     </div>
     <a class="btn clair" data-m href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="accueil-instagram-videos">Voir toutes les vidéos sur Instagram {FL}</a>
   </section>

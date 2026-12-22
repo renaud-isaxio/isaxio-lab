@@ -1,0 +1,44 @@
+[
+ {
+  "fichier": "affiches",
+  "publie_le": "2026-12-21",
+  "titre": "Tu as vu les affiches du marché de Noël ?",
+  "apprend": "Comment repérer une affiche faite par l'IA, et pourquoi le dire change tout.",
+  "alt": "Dessin : une passante regarde une affiche sur un marché de Noël"
+ },
+ {
+  "fichier": "ado",
+  "publie_le": "2026-12-20",
+  "titre": "Ton ado se confie à ChatGPT ?",
+  "apprend": "Pourquoi ChatGPT peut se tromper sur un ton très sûr, et quoi en dire à ton ado.",
+  "alt": "Dessin : un père devant la porte fermée d'une chambre, la nuit"
+ },
+ {
+  "fichier": "virer",
+  "publie_le": "2026-12-19",
+  "titre": "Une IA peut-elle te virer ?",
+  "apprend": "Pourquoi une décision qui compte doit toujours passer par un humain.",
+  "alt": "Dessin : une salariée inquiète devant son ordinateur, dans un bureau"
+ },
+ {
+  "fichier": "jouet",
+  "publie_le": "2026-12-18",
+  "titre": "Un jouet qui parle à ton enfant ?",
+  "apprend": "Où partent les conversations d'un jouet qui parle, et quoi vérifier avant de l'offrir.",
+  "alt": "Dessin : un père emballe un ours en peluche au pied du sapin"
+ },
+ {
+  "fichier": "train",
+  "publie_le": "2026-12-17",
+  "titre": "T'as raté le train de l'IA ?",
+  "apprend": "Comment l'IA est arrivée dans ta poche, et pourquoi il n'est pas trop tard pour t'y mettre.",
+  "alt": "Dessin : une voyageuse seule sur un quai, devant un train à l'arrêt"
+ },
+ {
+  "fichier": "emploi",
+  "publie_le": "2026-12-13",
+  "titre": "L'IA va prendre ton travail ?",
+  "apprend": "Pourquoi l'IA prend des tâches plutôt qu'un métier entier, et ce que l'arrivée de l'ordinateur nous a déjà appris.",
+  "alt": "Dessin : une femme travaille sur son ordinateur, sous une vieille photo de salle de dactylos"
+ }
+]
