@@ -7,7 +7,7 @@
 
 const ORIGINE = 'https://lab.isaxio.com';
 const SITE = 'https://lab.isaxio.com/media/ressources/';
-const SOURCES = ['regles', 'quiz', 'kits', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte'];
+const SOURCES = ['quiz', 'kits', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte'];
 const PROFILS = { inquiet: "L'inquiet", curieux: 'Le curieux', deborde: 'Le débordé', accro: "L'accro" };
 const KITS = { papiers: "L'IA pour tes papiers", enfants: "L'IA et tes enfants", parents: 'Protéger tes parents', entretien: "Préparer un entretien avec l'IA" };
 const EVENEMENT = 'lab.inscription'; // nom de l'événement qui déclenche l'automatisation « Bienvenue » dans Resend
@@ -24,8 +24,7 @@ function tropDEnvois(ip) {
 // ce que l'email 1 envoie, selon la source
 function ressource(d) {
   switch (d.source) {
-    case 'regles': return { lien: SITE + '10-regles-isaxio-lab.pdf', nom: 'les 10 règles du manifeste' };
-    case 'quiz': return { lien: SITE + 'fiche-profil-' + d.profil + '.pdf', nom: 'ta fiche « ' + (PROFILS[d.profil] || 'profil') + ' » (et les 10 règles du manifeste : ' + SITE + '10-regles-isaxio-lab.pdf)', lien2: SITE + '10-regles-isaxio-lab.pdf' };
+    case 'quiz': return { lien: SITE + 'fiche-profil-' + d.profil + '.pdf', nom: 'ta fiche « ' + (PROFILS[d.profil] || 'profil') + ' »' };
     case 'gratuit-donnees': return { lien: SITE + 'checklist-donnees.pdf', nom: 'la checklist « tes données »' };
     case 'gratuit-voix': return { lien: SITE + 'checklist-voix.pdf', nom: 'les 5 réflexes contre la voix clonée' };
     case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
@@ -68,7 +67,6 @@ export async function traiter(req, env) {
     PRENOM: prenom, SOURCE: d.source, PROFIL: d.profil || '', COULOIR: d.couloir || '', KIT: d.kit || '',
     INSCRIPTION: new Date().toISOString().slice(0, 10), RESSOURCE_LIEN: res.lien, RESSOURCE_NOM: res.nom, RESSOURCE_LIEN_2: res.lien2 || '',
   };
-  if (d.source === 'regles') proprietes.SIGNE_MANIFESTE = 'oui';
   // un champ vide n'efface pas ce qu'un formulaire précédent a enregistré (kit choisi, profil du quiz)
   for (const k of ['PROFIL', 'COULOIR', 'KIT']) if (!proprietes[k]) delete proprietes[k]; // reste vrai même si la personne remplit ensuite un autre formulaire
   try {

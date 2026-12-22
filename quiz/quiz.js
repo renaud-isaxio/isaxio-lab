@@ -68,14 +68,7 @@
       var li = document.createElement('li'), s = document.createElement('span'), d = document.createElement('div');
       s.textContent = i + 1; d.textContent = c; li.appendChild(s); li.appendChild(d); ol.appendChild(li);
     });
-    var rg = $('r-regles'); rg.textContent = '';
-    P.regles.forEach(function (r) {
-      var a = document.createElement('a'); a.className = 'o-regle'; a.href = '../manifeste/#regle-' + r[0];
-      var g = document.createElement('span'); g.className = 'gros'; g.textContent = (r[0] < 10 ? '0' : '') + r[0];
-      var t = document.createElement('span'), sm = document.createElement('small'), b = document.createElement('b');
-      sm.textContent = 'Règle ' + r[0] + ' du manifeste'; b.textContent = r[1];
-      t.appendChild(sm); t.appendChild(b); a.appendChild(g); a.appendChild(t); rg.appendChild(a);
-    });
+    $('r-action').textContent = P.action;
     var ids = P.offres[couloir] || [];
     var o1 = $('r-offre'), o2 = $('r-offre2'); o1.textContent = ''; o2.textContent = '';
     if (ids[0]) o1.appendChild(carte(ids[0], L));

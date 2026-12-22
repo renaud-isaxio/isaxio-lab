@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700..900;1,6..96,600..800&display=swap">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="991af07d-b9c7-4dd4-945d-59c8b4f9254d"></script>
 <style>
-/* 18/12/2026 : charte « papier » (celle du carrousel du manifeste). Seul l'habillage change : ni le texte, ni la réservation. */
+/* 18/12/2026 : charte « papier » (celle des carrousels Instagram). Seul l'habillage change : ni le texte, ni la réservation. 22/12/2026 : badges et bloc retirés, remplacés par « Ce que tu sauras faire ». */
 @font-face{font-family:'Archivo';src:url('../media/Archivo-latin.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:'Archivo';src:url('../media/Archivo-latin-ext.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+100-2BA,U+1E00-1E9F,U+2000-206F}
 :root{color-scheme:light;--ink:#17130f;--red:#e0392d;--red2:#b82a20;--paper:#ebe7de;--card:#f6f3ec;--g1:#6b655e;--g2:#857e72;--g3:#d3cdc1;
@@ -59,27 +59,16 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
 .prog li:last-child{border-bottom:2px solid var(--ink)}
 .prog li::before{content:counter(n,decimal-leading-zero);flex:none;font-family:var(--serif);font-weight:800;font-size:38px;line-height:.8;color:var(--red);letter-spacing:-.02em;width:1.25em}
 .prog li .pt{flex:1;min-width:0}
-.regle{flex:none;align-self:center;display:inline-block;padding:5px 0 4px;font-weight:800;font-stretch:88%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink);background:var(--card);border:2.5px solid var(--red);border-radius:8px}
-.regle a{position:relative;display:inline-block;text-decoration:none}
-.regle a:first-child{padding-left:10px}
-.regle a:last-child{padding-right:10px}
-.regle a::after{content:attr(data-titre);position:absolute;right:0;bottom:calc(100% + 10px);z-index:5;width:max-content;max-width:min(240px,70vw);white-space:normal;text-transform:none;letter-spacing:0;font:650 15px/1.3 var(--sans);color:var(--paper);background:var(--ink);border-radius:10px;padding:9px 12px;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease,visibility .15s;pointer-events:none}
-.regle a:hover::after,.regle a:focus-visible::after,.regle a.ouvert::after{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.regle a:hover,.regle a:focus-visible,.regle a.ouvert{color:var(--red2);outline:none}
 .axio{display:flex;align-items:flex-end;gap:14px;margin-top:34px}
 .axio img{width:112px;height:auto;display:block}
 .bulle{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;border-bottom-left-radius:3px;padding:12px 15px;font-size:16px;font-weight:600;line-height:1.35;margin-bottom:22px;box-shadow:6px 6px 0 rgba(23,19,15,.16)}
-.mani,.prof{margin-top:44px;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 rgba(23,19,15,.16);padding:24px}
-.mani h2{margin-top:10px;font-weight:880;font-stretch:76%;text-transform:uppercase;font-size:clamp(30px,3.4vw,44px);line-height:.92;letter-spacing:-.01em}
-.mani .signe{margin-top:8px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;line-height:1.15;color:var(--red)}
-.mani .txt,.prof p.txt{margin-top:16px}
-.mani ul,.prof ul{list-style:none;padding:0;margin-top:14px}
-.mani li,.prof li{position:relative;padding:9px 0 9px 26px;border-top:2px solid var(--ink);font-size:17px;font-weight:560;line-height:1.3}
-.mani li:last-child,.prof li:last-child{border-bottom:2px solid var(--ink)}
-.mani li::before,.prof li::before{content:"";position:absolute;left:0;top:1.02em;width:14px;height:3px;background:var(--red)}
-.mani li b{font-weight:850;font-stretch:88%}
-.mani .lire{display:inline-block;margin-top:20px;text-decoration:none;font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.06em;font-size:16px;color:var(--paper);background:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:13px 18px 12px;transition:transform .14s ease,box-shadow .14s ease}
-.mani .lire:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--red)}
+.sauras-c,.prof{margin-top:44px;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 rgba(23,19,15,.16);padding:24px}
+.sauras-c h2{margin-top:10px;font-weight:880;font-stretch:76%;text-transform:uppercase;font-size:clamp(30px,3.4vw,44px);line-height:.92;letter-spacing:-.01em}
+.prof p.txt{margin-top:16px}
+.sauras-c ul,.prof ul{list-style:none;padding:0;margin-top:14px}
+.sauras-c li,.prof li{position:relative;padding:9px 0 9px 26px;border-top:2px solid var(--ink);font-size:17px;font-weight:560;line-height:1.3}
+.sauras-c li:last-child,.prof li:last-child{border-bottom:2px solid var(--ink)}
+.sauras-c li::before,.prof li::before{content:"";position:absolute;left:0;top:1.02em;width:14px;height:3px;background:var(--red)}
 .prof .tete{display:flex;align-items:center;gap:16px;margin-top:14px}
 .prof .tete img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);flex:none}
 .prof h2{font-weight:880;font-stretch:76%;text-transform:uppercase;font-size:34px;line-height:.95}
@@ -122,8 +111,10 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
 .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
 .btn[aria-disabled="true"]{background:var(--g3);border-color:var(--g3);color:var(--g1);box-shadow:none;cursor:not-allowed;transform:none}
 .sur{margin-top:14px;font-size:14px;color:var(--g1);text-align:center}
-.r1{margin-top:12px;font-size:15px;font-weight:700;color:var(--ink);text-align:center}
-.r1 a{color:var(--red2)}
+.garantie{margin-top:14px;display:flex;gap:10px;align-items:flex-start;border:2.5px solid var(--ink);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.4;font-weight:560}
+.garantie svg{flex:none;width:24px;height:24px;color:var(--red2)}
+.garantie b{font-weight:850}
+.cta-sauras{display:inline-block;margin-top:20px;font-weight:800;color:var(--red2)}
 .q{margin-top:22px;padding-top:16px;border-top:2px solid var(--ink);font-size:15px;color:var(--g1);font-weight:560;text-align:center}
 .q a{color:var(--red2);font-weight:800}
 
@@ -144,7 +135,7 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
 .legal{grid-column:1/-1;margin-top:8px;padding-top:18px;border-top:3px solid var(--g3);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:600;color:var(--g1)}
 .legal a{color:var(--g1)}
 @media (max-width:860px){.page{grid-template-columns:1fr}.resa{position:relative;top:0}.axio img{width:92px}.cta-mob{display:block}}
-@media (max-width:480px){.insta .go{display:none}.prog li{flex-wrap:wrap}.prog li .pt{flex:1 1 calc(100% - 70px)}.regle{margin-left:64px}.regle a::after{right:auto;left:0}}
+@media (max-width:480px){.insta .go{display:none}.prog li .pt{flex:1 1 calc(100% - 70px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 /* 21/12/2026 : bulles avant / après et barre fixe sur mobile (ajouts au-dessus de la réservation, la réservation ne change pas) */
 .ba{margin-top:34px;display:flex;flex-direction:column;gap:10px}
@@ -173,29 +164,31 @@ body.avec-barre{padding-bottom:84px}}
     <div class="prog">
       <p class="lab">Ce qu'on fait ensemble</p>
       <ol>
-        <li><span class="pt">Comprendre ce qu'est l'IA et ce qu'elle sait faire, simplement</span><span class="regle"><a href="../manifeste/#regle-1" data-titre="Personne n'est en retard" aria-label="Règle 1 du manifeste : Personne n'est en retard" data-umami-event="ia-quotidien-regle-1">Règle 1</a></span></li>
-        <li><span class="pt">Découvrir les principaux outils (ChatGPT, Claude, Gemini…) et lequel choisir</span><span class="regle"><a href="../manifeste/#regle-6" data-titre="Le problème d'abord, l'outil ensuite" aria-label="Règle 6 du manifeste : Le problème d'abord, l'outil ensuite" data-umami-event="ia-quotidien-regle-6">Règle 6</a></span></li>
-        <li><span class="pt">Savoir lui poser une question pour obtenir une réponse utile</span><span class="regle"><a href="../manifeste/#regle-2" data-titre="Tu réfléchis d'abord, je t'aide ensuite" aria-label="Règle 2 du manifeste : Tu réfléchis d'abord, je t'aide ensuite" data-umami-event="ia-quotidien-regle-2">Règle 2</a></span></li>
-        <li><span class="pt">Voir ce qu'elle peut faire pour toi au quotidien</span><span class="regle"><a href="../manifeste/#regle-10" data-titre="On apprend en faisant, sur ses vrais dossiers" aria-label="Règle 10 du manifeste : On apprend en faisant, sur ses vrais dossiers" data-umami-event="ia-quotidien-regle-10">Règle 10</a></span></li>
-        <li class="alerte"><span class="pt">Repérer ses erreurs et les arnaques, savoir quand ne pas lui faire confiance</span><span class="regle"><a href="../manifeste/#regle-4" data-titre="Je me trompe avec aplomb" aria-label="Règles 4 du manifeste : Je me trompe avec aplomb" data-umami-event="ia-quotidien-regle-4">Règles 4</a> <a href="../manifeste/#regle-5" data-titre="Tu sais où vont tes données" aria-label="et 5 du manifeste : Tu sais où vont tes données" data-umami-event="ia-quotidien-regle-5">et 5</a></span></li>
+        <li><span class="pt">Comprendre ce qu'est l'IA et ce qu'elle sait faire, simplement</span></li>
+        <li><span class="pt">Découvrir les principaux outils (ChatGPT, Claude, Gemini…) et lequel choisir</span></li>
+        <li><span class="pt">Savoir lui poser une question pour obtenir une réponse utile</span></li>
+        <li><span class="pt">Voir ce qu'elle peut faire pour toi au quotidien</span></li>
+        <li class="alerte"><span class="pt">Repérer ses erreurs et les arnaques, savoir quand ne pas lui faire confiance</span></li>
       </ol>
     </div>
     <div class="axio">
       <img src="../media/axio-telephone.webp" alt="" width="120" loading="lazy">
       <p class="bulle">Tu n'as jamais utilisé l'IA ? Parfait, ce cours est fait pour toi. On part de zéro, ensemble.</p>
     </div>
-    <div class="mani" id="manifeste">
-      <p class="lab">Le manifeste Isaxio Lab</p>
-      <h2>Dix règles pour vivre avec l'IA.</h2>
-      <p class="signe">Écrites par une IA, signées par deux humains.</p>
-      <p class="txt">On ne t'apprend pas une liste d'outils. On t'apprend une façon de t'en servir, qui tient en quatre préférences&nbsp;:</p>
+    <div class="sauras-c" id="sauras">
+      <p class="lab">Après ton premier cours</p>
+      <h2>Ce que tu sauras faire</h2>
       <ul>
-        <li><span><b>Comprendre</b>, plutôt que courir après chaque nouveauté</span></li>
-        <li><span><b>L'humain qui valide</b>, plutôt que l'IA qui décide seule</span></li>
-        <li><span><b>Tes usages à toi</b>, plutôt que les recettes des autres</span></li>
-        <li><span><b>La curiosité</b>, plutôt que la peur</span></li>
+        <li>Écrire un mail délicat en deux minutes, sans y passer ta soirée</li>
+        <li>Comprendre un courrier administratif compliqué</li>
+        <li>Résumer un long document avant une réunion</li>
+        <li>Préparer un rendez-vous important avec les bonnes questions</li>
+        <li>Repérer quand l'IA se trompe, et vérifier sa réponse</li>
+        <li>Savoir ce que tu ne lui donnes jamais</li>
+        <li>Repérer une arnaque à la voix clonée ou un faux SMS</li>
+        <li>Organiser ta semaine, tes repas, tes vacances</li>
       </ul>
-      <a class="lire" href="../manifeste/" data-umami-event="ia-quotidien-manifeste">Lire les dix règles <span aria-hidden="true">→</span></a>
+      <a class="cta-sauras" href="#resa" data-umami-event="ia-quotidien-sauras">Je choisis mon mercredi <span aria-hidden="true">→</span></a>
     </div>
     <div class="prof">
       <p class="lab">Ton coach</p>
@@ -229,6 +222,7 @@ body.avec-barre{padding-bottom:84px}}
     <p class="lab">Réserve ta place</p>
     <h2 id="resa-titre">Le mercredi, 12 h – 13 h</h2>
     <p class="info">Une heure en visio sur Google Meet. Le lien s'affiche juste après le paiement.</p>
+    <!--places--><!--/places-->
 
     <div class="etape"><p class="lab"><i>1</i>Choisis ton mercredi</p></div>
     <div id="calendrier"></div>
@@ -237,7 +231,7 @@ body.avec-barre{padding-bottom:84px}}
     <div class="total" aria-live="polite"><b>20&#8239;€</b><span>pour une séance</span></div>
     <a class="btn" id="reserver" href="#" aria-disabled="true" data-umami-event="ia-quotidien-reserver">Choisis d'abord un mercredi</a>
     <p class="sur">Paiement sécurisé par Stripe : carte bancaire ou Apple Pay. En réservant, tu acceptes les <a href="cgv/">conditions générales de vente</a>.</p>
-    <p class="r1">Personne n'est en retard. C'est <a href="../manifeste/#regle-1">la règle n°1 du manifeste</a>.</p>
+    <!--garantie--><!--/garantie-->
     <p class="q">Une question ? Écris-moi en privé : <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20cours%20du%20mercredi">renaud@isaxio.com</a></p>
   </aside>
   <section class="faq" aria-labelledby="faq-titre">
@@ -246,7 +240,7 @@ body.avec-barre{padding-bottom:84px}}
     <details><summary>Combien de personnes ?</summary><p>Un petit groupe, en visio. Tu peux garder ta caméra coupée et poser tes questions dans le chat, à tout moment.</p></details>
     <details><summary>Et si je ne peux plus venir ?</summary><p>Préviens-moi au moins 48 h avant, en privé sur Instagram ou par e-mail : je reporte ta place à un autre mercredi, ou je te rembourse. Après, la séance reste due.</p></details>
     <details><summary>Je n'y connais vraiment rien, c'est grave ?</summary><p>Au contraire, ce cours est fait pour toi. On part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet, rien à installer.</p></details>
-    <details><summary>Qui a écrit le manifeste ?</summary><p>Une IA, Claude. Renaud et Karim l'ont relu et signé. C'est la règle 8&nbsp;: on dit quand on se sert de l'IA.</p></details>
+    <!--faq-garantie--><!--/faq-garantie-->
   </section>
   <section class="pro" aria-labelledby="pro-titre">
     <h2 id="pro-titre">Tu diriges une petite entreprise ?</h2>
@@ -255,17 +249,6 @@ body.avec-barre{padding-bottom:84px}}
   <footer class="legal"><span>Bertrand Conseil</span><a href="cgv/">Conditions générales de vente</a><a href="mentions-legales/">Mentions légales et données personnelles</a></footer>
 </main>
 
-<script>
-(function(){
-  var tactile=window.matchMedia('(hover:none)').matches, liens=document.querySelectorAll('.regle a');
-  function fermer(sauf){liens.forEach(function(a){if(a!==sauf)a.classList.remove('ouvert')})}
-  liens.forEach(function(a){a.addEventListener('click',function(e){
-    if(!tactile)return;
-    if(!a.classList.contains('ouvert')){e.preventDefault();fermer(a);a.classList.add('ouvert')}
-  })});
-  document.addEventListener('click',function(e){if(!e.target.closest('.regle a'))fermer(null)});
-})();
-</script>
 <script>
 (function(){
   var LIEN_STRIPE='https://buy.stripe.com/8x23cxfF4eJL9mG8Pz7wA00';

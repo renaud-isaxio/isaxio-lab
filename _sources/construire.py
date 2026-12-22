@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fabrique l'accueil et la page manifeste de lab.isaxio.com dans la charte papier."""
+"""Fabrique l'accueil et les pages du catalogue de lab.isaxio.com dans la charte papier."""
 import re, sys, html as H
 import catalogue as K
 import vente as V
@@ -9,52 +9,7 @@ REGLES_DATES = V.regles_dates(R)
 DATES = V.mercredis(REGLES_DATES)
 K.DATES = DATES
 
-P = [
- '<circle cx="24" cy="24" r="17"/><path class="r" d="M24 13v11l8 5"/>',
- '<path d="M17 30c-4-3-6-7-6-11a13 13 0 0 1 26 0c0 4-2 8-6 11v5H17z"/><path class="r" d="M19 41h10M21 45h6"/>',
- '<rect x="5" y="12" width="38" height="26" rx="3"/><path d="M5 15l19 13 19-13"/><path class="r" d="M30 40l5 5 9-11"/>',
- '<path d="M24 6l20 35H4z"/><path class="r" d="M24 19v11M24 35v1"/>',
- '<rect x="9" y="21" width="30" height="22" rx="3"/><path d="M15 21v-6a9 9 0 0 1 18 0v6"/><path class="r" d="M24 29v7"/>',
- '<circle cx="20" cy="20" r="12"/><path d="M29 29l13 13"/><path class="r" d="M20 14v7M20 26v1"/>',
- '<rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 18h36M15 5v8M33 5v8"/><path class="r" d="M13 26h13M13 33h20"/>',
- '<path d="M6 8h36v25H22l-10 9v-9H6z"/><path class="r" d="M14 17h20M14 24h13"/>',
- '<rect x="4" y="8" width="26" height="17" rx="3"/><rect x="18" y="14" width="26" height="17" rx="3"/><rect class="r" x="10" y="24" width="28" height="18" rx="3"/>',
- '<path d="M11 5h18l8 8v30H11z"/><path d="M29 5v8h8"/><path class="r" d="M17 23h14M17 30h14M17 37h8"/>',
-]
-def picto(n):
-    corps = re.sub(r'<(circle|path|rect) ', r'<\1 pathLength="1" ', P[n - 1])
-    return f'<svg class="trait" viewBox="0 0 48 48" aria-hidden="true">{corps}</svg>'
 FL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
-
-# le texte du manifeste vient de la page existante : on ne retape rien
-ancien = open(R + '/manifeste/index.html', encoding='utf-8').read()
-if 'class="regle" id="regle-1"' not in ancien:
-    ancien = open(R + '/.manifeste-source.html', encoding='utf-8').read()
-else:
-    open(R + '/.manifeste-source.html', 'w', encoding='utf-8').write(ancien)
-REGLES = re.findall(r'id="regle-(\d+)">.*?<h3>(.*?)</h3><p>(.*?)</p>', ancien, re.S)
-assert len(REGLES) == 10, len(REGLES)
-def sec(titre):
-    m = re.search(r'<h2>' + re.escape(titre) + r'</h2>(.*?)</section>', ancien, re.S); assert m, titre
-    return m.group(1)
-POURQUOI = re.findall(r'<p>(.*?)</p>', sec("Pourquoi c'est une IA qui écrit"), re.S)
-PREF_SEC = sec("Ce qu'on préfère")
-PREF_INTRO, PREF_FIN = re.findall(r'<p>(.*?)</p>', PREF_SEC, re.S)
-PREFS = re.findall(r'<li><b>(.*?)</b>, (.*?)</li>', PREF_SEC)
-FIN = re.findall(r'<p>(.*?)</p>', sec("Le mot de la fin"), re.S)
-SIG = re.findall(r'<p>(.*?)</p>', sec("Signatures"), re.S)
-assert len(POURQUOI) == 4 and len(PREFS) == 4 and len(FIN) == 1 and len(SIG) == 3
-# le contact passe par l'email (demande de Renaud du 21/12) : seul le lien de contact change, le texte du manifeste reste celui de la source
-SIG[2] = re.sub(r'Écris-nous en privé sur Instagram, <a href="https://www\.instagram\.com/isaxio\.lab/"[^>]*>@isaxio\.lab</a>',
-                lambda m: f'Écris-nous en privé, à <a href="{K.ecrire(CFG, "Le manifeste")}" data-umami-event="manifeste-email-texte">{CFG["EMAIL"]}</a>', SIG[2])
-
-def coupe(titre):
-    if ", " in titre:
-        a, b = titre.split(", ", 1); return a + ",", b
-    mots = titre.split(); k = (len(mots) + 1) // 2
-    for cle in ("avant", "vaut"):
-        if cle in mots: k = mots.index(cle)
-    return " ".join(mots[:k]), " ".join(mots[k:])
 
 def tete(racine, menu, marque_lien):
     liens = "".join(f'<a href="{h}">{t}</a>' for h, t in menu)
@@ -68,7 +23,7 @@ def tete(racine, menu, marque_lien):
                f'<div class="page menu-bas"><a class="btn rouge" href="{racine}ia-au-quotidien/#resa" data-umami-event="menu-mobile-cours">Je choisis mon mercredi <span aria-hidden="true">→</span></a></div></div>')
     return V.bandeau(racine, DATES) + f'''<header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="{marque_lien}">Isaxio Lab</a><nav aria-label="Menu">{liens}</nav><button class="menu-b" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-p">{trois}</button></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header>{panneau}<script src="{racine}menu-mobile.js"></script>'''
 def pied(racine):
-    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine or './'}">Accueil</a><a href="{racine}gratuit/">Gratuit</a><a href="{racine}manifeste/">Le manifeste</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="{racine}ia-au-quotidien/cgv/">CGV</a></nav></div></footer>''' + V.script_dates(REGLES_DATES) + f'<script defer src="{racine}vente.js"></script>'
+    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine or './'}">Accueil</a><a href="{racine}gratuit/">Gratuit</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="{racine}ia-au-quotidien/cgv/">CGV</a></nav></div></footer>''' + V.script_dates(REGLES_DATES) + f'<script defer src="{racine}vente.js"></script>'
 def haut(racine, titre, desc, url, css, extra=""):
     return f'''<!doctype html>
 <html lang="fr">
@@ -82,6 +37,10 @@ def haut(racine, titre, desc, url, css, extra=""):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://lab.isaxio.com/media/partage-lab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{racine}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{racine}apple-touch-icon.png">
 <link rel="preload" href="{racine}media/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -95,103 +54,6 @@ def haut(racine, titre, desc, url, css, extra=""):
 </head>
 <body>
 '''
-
-# ───────────────────────── page du manifeste
-CSS_M = '''
-.couv{padding-top:clamp(40px,7vw,96px);text-align:center}
-.couv .titre{font-size:clamp(60px,12.5vw,190px)}
-.couv .pil{margin-top:clamp(22px,3vw,34px)}
-.col{max-width:760px;margin:0 auto}
-.lettre p{font-size:clamp(19px,1.8vw,23px);line-height:1.5;font-weight:520}
-.lettre p+p{margin-top:.9em}
-.lettre p:first-child{font-weight:800;font-stretch:88%;font-size:clamp(26px,3.2vw,40px);line-height:1.08;letter-spacing:-.015em}
-.centre{text-align:center}
-.prefs{margin:clamp(26px,4vw,48px) auto;max-width:980px}
-.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;align-items:baseline;padding:clamp(16px,2.2vw,26px) 0;border-top:2px solid var(--ink)}
-.pf:last-child{border-bottom:2px solid var(--ink)}
-.pf b{text-align:right;font-weight:850;font-stretch:84%;letter-spacing:-.015em;line-height:1;font-size:clamp(28px,4.4vw,60px)}
-.pf span{text-align:left;color:var(--g1);font-weight:560;font-size:clamp(17px,1.9vw,24px);line-height:1.2}
-.regles{display:grid}
-.rg{display:grid;grid-template-columns:clamp(96px,15vw,210px) 1fr clamp(64px,9vw,120px);gap:clamp(14px,3vw,44px);align-items:start;padding:clamp(26px,4vw,52px) 0;border-top:2px solid var(--ink);scroll-margin-top:96px}
-.rg:last-child{border-bottom:2px solid var(--ink)}
-.rg .gros{font-size:clamp(76px,12vw,170px);text-decoration:none;display:block;padding-bottom:.12em}
-.rg h3{font-weight:800;font-stretch:88%;letter-spacing:-.015em;line-height:1.06;font-size:clamp(26px,3.3vw,44px);text-wrap:balance}
-.rg h3 i{font-style:normal;color:var(--g2)}
-.rg p{margin-top:14px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;font-weight:520;max-width:36em}
-.rg svg{width:100%;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.rg svg .r{stroke:var(--red);stroke-width:2.4}
-.rg:target .gros{color:var(--ink)}
-.sig{font-size:clamp(18px,1.7vw,22px);line-height:1.5;font-weight:520}
-.sig b{font-weight:800}
-.ecris{font-weight:880;font-stretch:76%;font-size:clamp(54px,9vw,130px);line-height:.86;text-transform:uppercase;letter-spacing:-.02em;margin-top:clamp(30px,5vw,60px)}
-.fin .tampon{font-size:clamp(60px,11vw,170px);margin:clamp(14px,2vw,26px) 0 0 6px}
-.fin .tampon:hover{background:var(--red);color:var(--paper)}
-.suite{margin-top:clamp(40px,6vw,70px);display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-@media (max-width:640px){
- .pf{grid-template-columns:1fr;gap:4px}.pf b,.pf span{text-align:left}
- .rg{grid-template-columns:auto 1fr;gap:6px 16px}.rg svg{grid-column:2;grid-row:1;width:64px;justify-self:end;align-self:center}.rg .gros{grid-row:1}.rg>div{grid-column:1/-1}
-}
-'''
-regles = ""
-for n, titre, texte in REGLES:
-    n = int(n); a, b = coupe(H.unescape(titre))
-    regles += f'''
-    <article class="rg" id="regle-{n}" data-bloc>
-      <a class="gros" href="#regle-{n}" aria-label="Règle {n:02d}" data-m>{n:02d}</a>
-      <div><h3 data-m>{a} <i>{b}</i></h3><p data-m>{texte}</p></div>
-      {picto(n)}
-    </article>'''
-prefs = "".join(f'<div class="pf" data-m><b>{a}</b><span>{b}</span></div>' for a, b in PREFS)
-manifeste = haut("../", "Le manifeste Isaxio Lab · dix règles pour vivre avec l'IA",
-    "Dix règles pour vivre avec l'IA. Écrites par une IA, signées par deux humains.", "https://lab.isaxio.com/manifeste/", CSS_M) + \
-tete("../", [("#prefere", "Ce qu'on préfère"), ("#regles", "Les dix règles"), ("#signatures", "Signatures"), ("../", "Isaxio Lab")], "../") + f'''
-<main>
-  <section class="page couv" data-bloc>
-    <h1 class="titre" data-m>Le manifeste<em>Dix règles pour vivre avec l'IA.</em></h1>
-    <p class="pil" data-m>Écrites par une IA, signées par deux humains</p>
-  </section>
-
-  <section class="page bloc" data-bloc>
-    <div class="col">
-      <div class="entete" data-m><h2 class="rub">Pourquoi c'est une IA qui écrit</h2></div>
-      <div class="lettre">{"".join(f"<p data-m>{p}</p>" for p in POURQUOI)}</div>
-    </div>
-  </section>
-
-  <section class="page bloc centre" id="prefere" data-bloc>
-    <div class="col"><div class="entete" data-m style="justify-content:center"><h2 class="rub">Ce qu'on préfère</h2></div>
-    <p class="chapo" data-m style="margin:0 auto">{PREF_INTRO}</p></div>
-    <div class="prefs">{prefs}</div>
-    <p class="phrase" data-m>{PREF_FIN.replace(". Ce qui", ". <i>Ce qui", 1)}</i></p>
-  </section>
-
-  <section class="page bloc" id="regles">
-    <div class="entete"><h2 class="rub">Les dix règles</h2><span>10 règles</span></div>
-    <div class="regles">{regles}
-    </div>
-  </section>
-
-  <section class="page bloc" data-bloc>
-    <div class="col">
-      <div class="entete" data-m><h2 class="rub">Le mot de la fin</h2></div>
-      <div class="lettre"><p data-m style="font-size:clamp(22px,2.6vw,32px)">{FIN[0]}</p></div>
-    </div>
-  </section>
-
-  <section class="page bloc fin" id="signatures" data-bloc>
-    <div class="col">
-      <div class="entete" data-m><h2 class="rub">Signatures</h2></div>
-      <p class="sig" data-m>{SIG[0]}</p>
-      <p class="sig" data-m>{SIG[1]}</p>
-      <p class="ecris" data-m>Écris-nous</p>
-      <a class="tampon" data-t href="{K.ecrire(CFG, "Le manifeste")}" data-umami-event="manifeste-email" aria-label="En privé, par email">En privé</a>
-      <p class="sig" data-m style="margin-top:clamp(30px,4vw,48px)">{SIG[2]}</p>
-      <div class="suite" style="justify-content:flex-start"><a class="btn" href="../ia-au-quotidien/" data-umami-event="manifeste-cours">Le cours débutant du mercredi midi {FL}</a><a class="btn clair" href="../" data-umami-event="manifeste-accueil">Toutes les formules</a></div>
-    </div>
-  </section>
-</main>
-''' + pied("../") + '<script src="../lab.js"></script>\n</body>\n</html>\n'
-open(R + '/manifeste/index.html', 'w', encoding='utf-8').write(manifeste)
 
 # ───────────────────────── accueil
 CSS_A = '''
@@ -263,22 +125,6 @@ input[name=qui]{position:absolute;opacity:0;pointer-events:none}
 .vid p a{color:var(--red2);font-weight:800;text-decoration:none}
 .vid p a:hover{text-decoration:underline}
 
-.mani{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:start}
-.mani .colle{position:sticky;top:110px}
-.mani .colle .chapo{margin-top:18px}
-.mani .colle .btn{margin-top:26px}
-.liste{list-style:none;padding:0}
-.liste li{border-top:2px solid var(--ink)}
-.liste li:last-child{border-bottom:2px solid var(--ink)}
-.liste a{display:grid;grid-template-columns:clamp(54px,6vw,84px) 1fr 44px;gap:14px;align-items:center;padding:16px 0;text-decoration:none}
-.liste .gros{font-size:clamp(40px,4.6vw,62px);padding-bottom:.1em;transition:transform .25s var(--ease)}
-.liste b{font-weight:800;font-stretch:88%;font-size:clamp(20px,2.2vw,28px);line-height:1.08;letter-spacing:-.01em}
-.liste b i{font-style:normal;color:var(--g2);transition:color .2s}
-.liste svg{width:44px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.liste svg .r{stroke:var(--red);stroke-width:2.4}
-.liste a:hover .gros{transform:translateX(6px)}
-.liste a:hover b i{color:var(--ink)}
-
 .nous{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,80px);align-items:start}
 .lettre{padding:clamp(24px,3.4vw,44px);transform:rotate(-.6deg)}
 .lettre p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;font-weight:520}
@@ -314,72 +160,96 @@ main{overflow-x:clip}
 @media (max-width:860px){
  .hero .titre{font-size:clamp(40px,12.6vw,96px)}
  .hero .titre em{white-space:normal}
- .hero,.choix,.mani,.nous,.contact{grid-template-columns:1fr}
+ .hero,.choix,.nous,.contact{grid-template-columns:1fr}
  .hero .ecran{max-width:420px;transform:rotate(.8deg)}
  .rangs{grid-template-columns:1fr 1fr;row-gap:26px}
- .mani .colle{position:static}
  .lettre{transform:none}
 }
 @media (max-width:480px){.btn{width:100%;justify-content:space-between}.fiche dl div{grid-template-columns:1fr;gap:2px}.tete nav{gap:2px 14px}.tete .ligne{font-size:13px;letter-spacing:.06em}}
 '''
-RULE = {int(n): H.unescape(t) for n, t, _ in REGLES}
-VIDS = [("train", "T'as raté le train de l'IA ?", 1), ("virer", "Une IA peut-elle te virer ?", 3), ("ado", "Ton ado se confie à ChatGPT ?", 4),
-        ("jouet", "Un jouet qui parle à ton enfant ?", 5), ("affiches", "Tu as vu les affiches du marché de Noël ?", 8)]
+VIDS = [("train", "T'as raté le train de l'IA ?", "Comment l'IA est arrivée dans ta poche, et pourquoi il n'est pas trop tard pour t'y mettre."),
+        ("virer", "Une IA peut-elle te virer ?", "Pourquoi une décision qui compte doit toujours passer par un humain."),
+        ("ado", "Ton ado se confie à ChatGPT ?", "Pourquoi ChatGPT peut se tromper sur un ton très sûr, et quoi en dire à ton ado."),
+        ("jouet", "Un jouet qui parle à ton enfant ?", "Où partent les conversations d'un jouet qui parle, et quoi vérifier avant de l'offrir."),
+        ("affiches", "Tu as vu les affiches du marché de Noël ?", "Comment repérer une affiche faite par l'IA, et pourquoi le dire change tout.")]
 ALT = {"train": "Dessin : une voyageuse seule sur un quai, devant un train à l'arrêt", "virer": "Dessin : une salariée inquiète devant son ordinateur, dans un bureau",
        "ado": "Dessin : un père devant la porte fermée d'une chambre, la nuit", "jouet": "Dessin : un père emballe un ours en peluche au pied du sapin",
        "affiches": "Dessin : une passante regarde une affiche sur un marché de Noël"}
 vids = "".join(f'''
       <article class="vid" data-m><figure><img src="media/accueil/{f}.webp" alt="{ALT[f]}" width="800" height="1000" loading="lazy"></figure>
-        <h3>{q}</h3><p><a href="manifeste/#regle-{r}">Règle {r}.</a> {RULE[r]}.</p></article>''' for f, q, r in VIDS)
-liste = ""
-for n in range(1, 11):
-    a, b = coupe(RULE[n])
-    liste += f'<li data-m><a href="manifeste/#regle-{n}" data-umami-event="accueil-regle-{n}"><span class="gros">{n:02d}</span><b>{a} <i>{b}</i></b>{picto(n)}</a></li>'
+        <h3>{K.T(q)}</h3><p>{K.T(apprend)}</p></article>''' for f, q, apprend in VIDS)
 
 FAQ_ACC = [
     ("Par quoi je commence ?", "Par le diagnostic. Il prend deux minutes et te dit où tu en es. Ensuite, le cours du mercredi midi si c'est pour toi, ou le scan offert si c'est pour ton entreprise."),
     ("Je n'y connais vraiment rien, c'est grave ?", "Au contraire. Le cours du mercredi midi est fait pour toi : on part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet."),
+    ("Je suis vraiment nul en informatique, c'est pour moi ?", "Oui. Il te faut un téléphone ou un ordinateur avec internet. On part de zéro et on va à ton rythme."),
     ("Combien ça coûte ?", "Le cours du mercredi coûte 20 €. Une séance rien que pour toi, ou offerte en carte cadeau, coûte 59 €. Pour les dirigeants et les équipes, on en parle d'abord, et les 15 minutes de scan sont offertes."),
     ("Je dirige une petite entreprise, par où je commence ?", None),
     ("C'est pour mes parents, ça marche ?", "Oui. La carte cadeau et la checklist voix clonée sont faites pour ça. La carte leur offre une heure en visio, à leur rythme. La checklist est gratuite, tu peux la leur envoyer dès maintenant."),
-    ("Qui a écrit le manifeste ?", "Une IA, Claude. Renaud et Karim l'ont relu et signé. C'est la règle 8 : on dit quand on se sert de l'IA."),
-    ("Et mes données, dans tout ça ?", "C'est la règle n°5. On t'apprend ce qu'on ne donne jamais à une IA, et comment régler les outils pour garder la main."),
-    ("Je ne suis pas à l'aise avec l'informatique, je vais suivre ?", "Oui. Il te faut un téléphone ou un ordinateur avec internet, c'est tout. On va à ton rythme."),
+    ("Et mes données, dans tout ça ?", "On t'apprend ce qu'on ne donne jamais à une IA, et comment régler les outils pour garder la main."),
 ]
+if CFG.get("GARANTIE"):   # seulement après « garantie validée » (et la garantie écrite dans les CGV)
+    FAQ_ACC.append(("Et si le cours ne me plaît pas ?", "Satisfait ou remboursé. " + V.GARANTIE))
 SCAN_R = f"""Par le scan offert : 15 minutes sur ta journée. Pour le réserver, écris-nous en privé à <a href="{K.ecrire(CFG, 'Le scan offert')}">{CFG["EMAIL"]}</a> et raconte-nous ce qui te pèse dans ta semaine."""
 faq_acc = "".join(f'<details data-m><summary>{K.T(q)}</summary><p>{K.T(r) if r else SCAN_R}</p></details>' for q, r in FAQ_ACC)
-PAIRES = [("L'IA va finir par prendre mon travail.", "J'ai regardé ma journée. Elle me fait gagner une heure sur les mails, pas mon poste.", 7),
-          ("Je ne sais même pas quoi lui demander.", "Je lui donne du contexte, et ses réponses sont enfin utiles.", 2),
-          ("Ma mère a reçu un appel avec la voix de mon frère.", "On a un mot de passe familial. Elle raccroche et elle rappelle.", 3)]
-paires = "".join(f'<div class="boite">{V.bulles(K.typo(av), K.typo(ap), mention="", regle=(n, K.typo(RULE[n])))}</div>' for av, ap, n in PAIRES)
-DEFILE = ["comprends l'IA en une heure", "vérifie ce qu'elle te répond", "protège tes parents des arnaques", "gagne du temps sur tes papiers",
-          "garde la main sur tes données", "pose enfin les bonnes questions"]
-AIG = [("debute", "Je débute", "/ia-au-quotidien/"), ("seul", "Je veux avancer seul, à mon rythme", "/seance/"),
-       ("parents", "C'est pour mes parents", "/cadeau/"), ("dirigeant", "Je dirige une entreprise", "/dirigeants/")]
+PAIRES = [("L'IA va finir par prendre mon travail.", "J'ai regardé ma journée. Elle me fait gagner une heure sur les mails, pas mon poste."),
+          ("Je ne sais même pas quoi lui demander.", "Je lui donne du contexte, et ses réponses sont enfin utiles."),
+          ("Ma mère a reçu un appel avec la voix de mon frère.", "On a un mot de passe familial. Elle raccroche et elle rappelle.")]
+paires = "".join(f'<div class="boite">{V.bulles(K.typo(av), K.typo(ap), mention="")}</div>' for av, ap in PAIRES)
+DEFILE = ["ne passe pas à côté", "n'aie plus peur", "prends-la en main", "comprends en une heure", "gagne du temps chaque jour",
+          "vérifie ce qu'elle te répond", "protège tes proches des arnaques", "brille au travail"]
+PORTES = [
+    ("Ne passe pas à côté", "Tu sens que ça bouge sans toi ? En une heure, tu rattrapes tout.", ("/ia-au-quotidien/", "cours"),
+     [("Le cours du mercredi midi", "/ia-au-quotidien/", "cours")]),
+    ("N'en aie plus peur", "Tes données, les arnaques, tes enfants : tu sais enfin ce qui est risqué et ce qui ne l'est pas.", ("/gratuit/", "gratuit"),
+     [("Les checklists gratuites", "/gratuit/", "gratuit"), ("La séance rien que pour toi", "/seance/", "seance")]),
+    ("Prends-la en main", "Au quotidien comme au travail, tu passes de spectateur à celui qu'on vient voir.", ("/seance/", "seance"),
+     [("La séance rien que pour toi", "/seance/", "seance"), ("Pour les dirigeants", "/dirigeants/", "dirigeants")]),
+]
+PORTES = [(K.typo(t), K.typo(p), pr, au) for t, p, pr, au in PORTES]
 PROCHAIN = f"{DATES[0].day} {V.MOIS[DATES[0].month - 1]}" if DATES else ""
-BTN_COURS = f'<a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="{{}}-cours">Je choisis mon mercredi {FL}</a>'
-BTN_QUIZ = '<a class="btn clair" href="quiz/" data-umami-event="{}-quiz">Je fais le diagnostic (2&nbsp;min)</a>'
+BTN_COURS = f'<a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="{{}}-cours">{K.T("Je réserve mon cours · 20 €")} {FL}</a>'
+BTN_COURS_COURT = f'<a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="{{}}-cours">Je réserve mon cours {FL}</a>'
+BTN_QUIZ = '<a class="btn clair" href="quiz/" data-umami-event="{}-quiz">Je fais le diagnostic gratuit</a>'
 
-accueil = haut("", "Isaxio Lab · coaching en IA, sans peur ni jargon",
-    "L'IA entre dans ta vie. Apprends à t'en servir en une heure : le cours débutant du mercredi midi, des séances rien que pour toi, un accompagnement pour les dirigeants.", "https://lab.isaxio.com/", CSS_A, '<link rel="stylesheet" href="catalogue.css">\n') + \
+accueil = haut("", "Isaxio Lab · Prends l'IA en main, sans peur ni jargon",
+    "Cours d'une heure en visio le mercredi midi, séances individuelles, kits et accompagnement des dirigeants. Pour ne pas passer à côté de l'IA et t'en servir au quotidien comme au travail.",
+    "https://lab.isaxio.com/", CSS_A, '<link rel="stylesheet" href="catalogue.css">\n') + \
 tete("", K.menu(""), "./") + f'''
 <main>
   <section class="page" data-bloc>
     <div class="hero-s sombre">
       <div>
-        {V.etiquette("Coaching IA · sans peur ni jargon")}
-        <h1 data-m>L'IA entre dans ta vie. Apprends à t'en servir <mark class="sl">en une heure</mark>.</h1>
-        <p class="chapo" data-m>Un cours débutant le mercredi midi, des séances rien que pour toi, et un accompagnement pour les dirigeants. Avec une règle d'or{K.NBSP}: rien ne part sans toi.</p>
+        {V.etiquette("Coaching IA · cours, séances et kits")}
+        <h1 data-m>Ne passe pas à côté de l'IA. <mark class="sl">Prends-la en main.</mark></h1>
+        <p class="chapo" data-m>{K.T("Plus de peur, plus de jargon. En une heure, tu comprends comment ça marche. Ensuite, tu t'en sers tous les jours, pour toi, ta famille et ton travail.")}</p>
         <div class="actions" data-m>{BTN_COURS.format("hero")}{BTN_QUIZ.format("hero")}</div>
         <p class="preuve" data-m>{K.T(V.PREUVE)}</p>
       </div>
       <figure class="hero-fig" data-m>
         <div class="ecran"><video data-boucle muted loop playsinline preload="none" poster="media/accueil/train-poster.webp" width="540" height="972" aria-label="Extrait animé d'une vidéo d'Isaxio Lab : une voyageuse attend sur un quai, devant un train à l'arrêt"><source src="media/accueil/train.mp4" type="video/mp4"></video></div>
-        {V.bulles(K.typo("Je n'ose pas y toucher. J'ai peur pour mes données."), K.typo("Je m'en sers pour mes papiers. Et je sais ce que je ne lui donne jamais."), mention="")}
+        {V.bulles(K.typo("Tout le monde en parle, et moi je n'y comprends rien."), K.typo("Je m'en sers tous les jours. Mails, papiers, réunions : je gagne un temps fou."), mention="")}
       </figure>
     </div>
     {V.defilant(DEFILE)}
-    {V.aiguillage("", AIG, FL)}
+  </section>
+
+  <section class="page bloc" id="question" data-bloc>
+    {V.etiquette("La vraie question")}
+    <div class="question">
+      <h2 class="t2" data-m>{V.surligne(K.typo("Tu vas la [subir], ou la [maîtriser] ?"))}</h2>
+      <div>
+        <p class="chapo" data-m>{K.T("L'IA est déjà dans ton téléphone, ta boîte mail, les devoirs de tes enfants et les outils de ton entreprise. Elle ne va pas repartir. La question n'est plus de savoir si tu vas t'en servir. C'est de savoir si tu la subis, ou si tu la maîtrises.")}</p>
+        <div class="actions" data-m><a class="btn rouge" href="#formules" data-umami-event="question-formules">Je prends les choses en main {FL}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page bloc" id="portes" data-bloc>
+    {V.etiquette("Ton point de départ")}
+    <h2 class="t2" data-m>{V.surligne(K.typo("Par où tu veux [commencer] ?"))}</h2>
+    {V.portes("", PORTES, FL)}
+    <p class="sous-portes" data-m><a href="dirigeants/" data-umami-event="portes-dirigeants">{K.T("Tu diriges une entreprise ?")}</a><a href="cadeau/" data-umami-event="portes-cadeau">{K.T("C'est pour tes parents ?")}</a></p>
   </section>
 
   <section class="page bloc" id="change" data-bloc>
@@ -389,6 +259,13 @@ tete("", K.menu(""), "./") + f'''
     <p class="bu-note" data-m style="margin-top:16px">Situations types, pas des témoignages.</p>
   </section>
 
+  <section class="page bloc" id="sauras" data-bloc>
+    {V.etiquette("Après ton premier cours")}
+    <h2 class="t2" data-m>{V.surligne("Ce que tu sauras [faire]")}</h2>
+    {V.sauras([(i, K.typo(t)) for i, t in V.SAURAS_COURS])}
+    <div class="actions sauras-bas" data-m>{BTN_COURS.format("sauras")}</div>
+  </section>
+
   <section class="page bloc" id="calcul" data-bloc>
     {V.etiquette("Calcule")}
     <h2 class="t2" data-m>Le temps que l'IA peut <mark class="sl">te rendre</mark></h2>
@@ -396,61 +273,59 @@ tete("", K.menu(""), "./") + f'''
   </section>
 {K.accueil_formules(OFFRES, FL, PRIX, CFG)}{K.accueil_gratuit(OFFRES, FL)}
   <section class="page bloc" id="nous" data-bloc>
-    {V.etiquette("Qui nous sommes")}
+    {V.etiquette("Qui on est")}
     <div class="pourquoi">
-      <div><h2 class="t2" data-m>Pourquoi on <mark class="sl">fait ça</mark></h2>
+      <div><h2 class="t2" data-m>Pourquoi <mark class="sl">on fait ça</mark></h2>
       <p class="phrase" data-m style="margin-top:26px">On sait où l'IA aide. <i>Et où elle se trompe.</i></p></div>
       <div class="boite lettre" data-m>
         <p>Pendant quinze ans, on a mené de grands projets digitaux pour de très grandes entreprises. On a vu l'IA y arriver avec des budgets énormes et des équipes entières pour l'accompagner.</p>
         <p>Et autour de nous, on voyait l'inverse. Des gens qui n'osaient pas y toucher. Des dirigeants de petites entreprises qui se sentaient en retard. Des parents inquiets pour leurs enfants, des enfants inquiets pour leurs parents.</p>
-        <p>Alors on a fait simple{K.NBSP}: expliquer l'IA comme on l'explique à un ami, sur ses vrais dossiers, avec des règles claires. On les a écrites dans un manifeste. C'est une IA qui l'a rédigé, et on le dit.</p>
+        <p>Alors on a décidé de faire simple{K.NBSP}: expliquer l'IA comme on l'explique à un ami, sur ses vrais dossiers, pour que chacun la prenne en main. Pas dans six mois. Maintenant.</p>
         <div class="signe"><img src="media/renaud-160.jpg" alt="Renaud Bertrand" width="64" height="64" loading="lazy"><img src="media/karim-160.jpg" alt="Karim Brixi" width="64" height="64" loading="lazy"><span><b>Renaud et Karim</b><small>Fondateurs d'Isaxio · <a href="https://www.linkedin.com/in/renaud-bertrand-directeur-de-projet-digital/" target="_blank" rel="noopener" data-umami-event="accueil-linkedin">le parcours de Renaud</a> et <a href="https://www.linkedin.com/in/karimbrixi/" target="_blank" rel="noopener" data-umami-event="accueil-linkedin-karim">celui de Karim</a> sur LinkedIn</small></span></div>
       </div>
     </div>
   </section>
-{V.temoignages(K.TEMOINS)}
+
   <section class="page bloc" id="videos" data-bloc>
     {V.etiquette("Les vidéos · sur Instagram")}
     <div class="haut-defile">
-      <div><h2 class="t2" data-m>Une peur, <mark class="sl">une règle</mark></h2>
-      <p class="chapo" data-m style="margin-top:18px">Chaque vidéo part d'une question que l'IA réveille, remonte le temps pour y répondre, et finit sur une règle du manifeste.</p></div>
+      <div><h2 class="t2" data-m>L'IA expliquée <mark class="sl">en une minute</mark></h2>
+      <p class="chapo" data-m style="margin-top:18px">Chaque vidéo part d'une question que tout le monde se pose, et y répond simplement, sans jargon.</p></div>
       <div class="fleches" data-m><button type="button" data-pas="-1" aria-label="Vidéos précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" data-pas="1" aria-label="Vidéos suivantes">{FL}</button></div>
     </div>
     <div class="avance" aria-hidden="true"><u></u></div>
     <div class="defile" tabindex="0" role="region" aria-label="Cinq vidéos d'Isaxio Lab">{vids}
     </div>
-    <a class="btn clair" data-m href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="accueil-instagram-videos">Voir les vidéos sur Instagram {FL}</a>
+    <a class="btn clair" data-m href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="accueil-instagram-videos">Voir toutes les vidéos sur Instagram {FL}</a>
   </section>
-
-  <section class="page bloc" id="manifeste" data-bloc>
-    {V.etiquette("Le manifeste · 10 règles")}
-    <div class="mani">
-      <div class="colle">
-        <h2 class="t2" data-m>Dix règles<em>pour vivre avec l'IA.</em></h2>
-        <p class="chapo" data-m>Écrites par une IA, signées par deux humains. Tout ce qu'on fait avec toi en découle.</p>
-        <div class="actions" data-m><a class="btn" href="manifeste/" data-umami-event="accueil-manifeste">Lire le manifeste {FL}</a><a class="btn clair" href="regles/#signer" data-umami-event="accueil-signer">Je signe le manifeste</a></div>
-      </div>
-      <ol class="liste">{liste}</ol>
-    </div>
-  </section>
-
+{V.temoignages(K.TEMOINS)}
   <section class="page bloc" id="questions" data-bloc>
     {V.etiquette("Tes questions")}
     <h2 class="t2" data-m style="margin-bottom:clamp(20px,3vw,36px)">Avant de <mark class="sl">te lancer</mark></h2>
     <div class="faq">{faq_acc}</div>
   </section>
-{V.cloture("Prêt à [apprivoiser l'IA] ?", f'Prochain cours{K.NBSP}: mercredi <span data-prochain>{PROCHAIN}</span>, 12{K.NBSP}h, en visio.', BTN_COURS.format("cloture") + BTN_QUIZ.format("cloture"), ident="contact",
+{V.cloture("Dans un an, tu seras content [d'avoir commencé aujourd'hui].", f'Prochain cours{K.NBSP}: mercredi <span data-prochain>{PROCHAIN}</span>, 12{K.NBSP}h, en visio. Une heure, 20{K.NBSP}€.', BTN_COURS_COURT.format("cloture") + BTN_QUIZ.format("cloture"), ident="contact",
     plus=f'<p class="petit" data-m>Une question{K.NBSP}? Écris-nous en privé à <a href="{K.ecrire(CFG, "Une question")}" data-umami-event="accueil-email">{CFG["EMAIL"]}</a>.</p>')}
 </main>
 {V.barre_mobile(f'Prochain cours{K.NBSP}: <span data-prochain-court>{V.court(DATES[0]) if DATES else ""}</span>', "ia-au-quotidien/#resa", "Réserver", "accueil-barre")}
 ''' + pied("") + '<script src="lab.js"></script>\n</body>\n</html>\n'
 open(R + '/index.html', 'w', encoding='utf-8').write(accueil)
-for nom, s in (("accueil", accueil), ("manifeste", manifeste)):
-    corps = re.sub(r'<style>.*?</style>|<script.*?</script>', '', s, flags=re.S)
-    print(nom, len(s), 'tiret long:', corps.count('—'), 'point-virgule:', len(re.findall(r';(?![^<]*>)', re.sub(r'&[a-z#0-9]+;', '', corps))))
+corps = re.sub(r'<style>.*?</style>|<script.*?</script>', '', accueil, flags=re.S)
+print('accueil', len(accueil), 'tiret long:', corps.count('—'), 'point-virgule:', len(re.findall(r';(?![^<]*>)', re.sub(r'&[a-z#0-9]+;', '', corps))))
 
-# ───────────────────────── pages du catalogue (offres, gratuit, règles, quiz, kits)
-PAGES, PUBLIEES = K.fabrique(R, dict(haut=haut, tete=tete, pied=pied, picto=picto, FL=FL, RULE=RULE, PREFS=PREFS))
+# ───────────────────────── page du cours (écrite à la main) : seuls les emplacements de la garantie et des places sont remplis ici
+def emplacement(doc, nom, contenu):
+    return re.sub(r'<!--' + nom + r'-->.*?<!--/' + nom + r'-->', lambda m: f'<!--{nom}-->{contenu}<!--/{nom}-->', doc, flags=re.S)
+ICO_G = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + V.LUCIDE["shield-check"] + '</svg>'
+cours = open(R + '/ia-au-quotidien/index.html', encoding='utf-8').read()
+G = V.GARANTIE.replace(" €", "&#8239;€")
+cours = emplacement(cours, "garantie", f'<p class="garantie">{ICO_G}<span><b>Satisfait ou remboursé.</b> {G}</span></p>' if CFG.get("GARANTIE") else "")
+cours = emplacement(cours, "faq-garantie", f'<details><summary>Et si le cours ne me plaît pas ?</summary><p>Satisfait ou remboursé. {G}</p></details>' if CFG.get("GARANTIE") else "")
+cours = emplacement(cours, "places", f'<p class="info"><b>{int(CFG["PLACES_PAR_MERCREDI"])} places par mercredi</b></p>' if CFG.get("PLACES_PAR_MERCREDI") else "")
+open(R + '/ia-au-quotidien/index.html', 'w', encoding='utf-8').write(cours)
+
+# ───────────────────────── pages du catalogue (offres, gratuit, quiz, kits, anciennes adresses)
+PAGES, PUBLIEES = K.fabrique(R, dict(haut=haut, tete=tete, pied=pied, FL=FL))
 for nom, s in PAGES.items():
     corps = re.sub(r'<style>.*?</style>|<script.*?</script>', '', s, flags=re.S)
     print(nom, len(s), 'tiret long:', corps.count('—'), 'point-virgule:', len(re.findall(r';(?![^<]*>)', re.sub(r'&[a-z#0-9]+;', '', corps))))

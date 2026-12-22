@@ -6,12 +6,6 @@ import catalogue as K
 R = sys.argv[1]
 OFFRES, CFG, QUIZ, PRIX = K.charge(R)
 T = K.T
-src = open(R + '/.manifeste-source.html', encoding='utf-8').read() if os.path.exists(R + '/.manifeste-source.html') else open(R + '/manifeste/index.html', encoding='utf-8').read()
-man = open(R + '/manifeste/index.html', encoding='utf-8').read()
-REGLES = [H.unescape(re.sub('<.*?>', '', t)).strip() for _, t in re.findall(r'id="regle-(\d+)".*?<h3[^>]*>(.*?)</h3>', man, re.S)]
-REGLES = [re.sub(r'\s+', ' ', r) for r in REGLES]
-PREFS = re.findall(r'<div class="pf" data-m><b>(.*?)</b><span>(.*?)</span>', man)
-assert len(REGLES) == 10 and len(PREFS) == 4
 os.makedirs(R + '/_fabrique', exist_ok=True)
 os.makedirs(R + '/media/ressources', exist_ok=True)
 LOGO = '../media/isaxio-logo-fonce-fond-clair.svg'
@@ -60,38 +54,6 @@ travaux = []
 def ecris(nom, doc):
     open(f'{R}/_fabrique/{nom}.html', 'w', encoding='utf-8').write(doc)
 
-# ── les 10 règles : A4 + carré 1080
-prefs = ''.join(f'<p><b>{T(a)}</b>, {T(b)}</p>' for a, b in PREFS)
-dix = ''.join(f'<li><span class="gros">{n:02d}</span><b>{T(r)}</b></li>' for n, r in enumerate(REGLES, 1))
-SIGNE = "Écrit par une IA, signé par deux humains · Renaud Bertrand et Karim Brixi · lab.isaxio.com"
-ecris('10-regles', page_a4("Le manifeste Isaxio Lab · 10 règles pour vivre avec l'IA", f'''
-<h1>Le manifeste Isaxio Lab<em>10 règles pour vivre avec l'IA</em></h1>
-<p class="rub2">Ce qu'on préfère</p><div class="prefs">{prefs}</div>
-<p class="rub2">Les dix règles</p><ol class="dix">{dix}</ol>
-<div class="bas"><span>{T(SIGNE)}</span><img src="{LOGO}" alt="Isaxio"></div>'''))
-travaux += [dict(html='10-regles', out='10-regles-isaxio-lab.pdf', type='pdf'),
-            dict(html='10-regles', out='10-regles-isaxio-lab-apercu.png', type='png', w=794, h=1123, echelle=1.5617)]
-CARRE = '''<style>
-html,body{width:1080px;height:1080px}
-.c{width:1080px;height:1080px;background:var(--paper);padding:54px 64px 48px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.c::before{content:"";position:absolute;inset:0;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.c>*{position:relative}
-.haut{border-top:9px solid var(--ink);padding-top:7px}
-.haut div{border-top:3px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.09em;font-size:22px}
-.haut b{color:var(--red)}
-h1{font-weight:880;font-stretch:76%;text-transform:uppercase;line-height:.88;letter-spacing:-.02em;font-size:92px;margin-top:30px}
-h1 em{display:inline;font-family:var(--serif);font-style:italic;font-weight:700;color:var(--red);text-transform:none;letter-spacing:-.01em;font-size:.62em;margin-left:.2em}
-ol{list-style:none;padding:0;margin-top:26px}
-ol li{display:grid;grid-template-columns:86px 1fr;align-items:center;padding:14px 0 11px;border-top:3px solid var(--ink)}
-ol li:last-child{border-bottom:3px solid var(--ink)}
-ol .gros{font-size:46px;padding-bottom:6px}
-ol b{font-weight:800;font-stretch:88%;font-size:35px;line-height:1.05;letter-spacing:-.01em}
-.bas{margin-top:auto;font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.bas img{height:26px}
-</style>'''
-ecris('10-regles-1080', f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{CARRE}</head><body><div class="c"><div class="haut"><div><b>Isaxio Lab</b><span>Le manifeste</span></div></div><h1>10 règles<em>pour vivre avec l\'IA</em></h1><ol>{dix}</ol><div class="bas"><span>Écrit par une IA, signé par deux humains · lab.isaxio.com</span><img src="{LOGO}" alt="Isaxio"></div></div></body></html>')
-travaux.append(dict(html='10-regles-1080', out='10-regles-isaxio-lab-1080.png', type='png', w=1080, h=1080))
-
 # ── les trois checklists : A4 + carrousel de 5 images 1080 × 1350
 DIAPO = '''<style>
 html,body{width:1080px}
@@ -116,7 +78,7 @@ html,body{width:1080px}
 .bas i{font-style:normal;color:var(--red);font-weight:850;font-stretch:88%;text-transform:uppercase;letter-spacing:.08em}
 .fin{margin:auto 0}
 .fin .petit{font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.09em;font-size:30px;color:var(--red)}
-.fin .regle{font-weight:880;font-stretch:76%;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;font-size:132px;margin-top:22px;text-wrap:balance}
+.fin .gros-t{font-weight:880;font-stretch:76%;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;font-size:132px;margin-top:22px;text-wrap:balance}
 .fin .apres{font-size:42px;line-height:1.28;font-weight:620;margin-bottom:54px;padding-bottom:50px;border-bottom:3px solid var(--ink)}
 .fin .ou{font-size:38px;font-weight:620;line-height:1.3;margin-top:44px}
 .fin .ou b{font-weight:850}
@@ -128,7 +90,6 @@ def diapo(k, total, corps, cls=''):
 for o in OFFRES:
     c = o.get('checklist')
     if not c: continue
-    n = o['regles'][0]
     pts = ''.join(f'<li><span class="gros">{k}</span><div><b>{T(p["t"])}</b><p>{T(p["d"])}</p></div></li>' for k, p in enumerate(c['points'], 1))
     intro = f'<p class="intro">{T(c["intro"])}</p>' if c['intro'] else ''
     apres = f'<p class="apres">{T(c["apres"])}</p>' if c['apres'] else ''
@@ -141,9 +102,8 @@ for o in OFFRES:
     d = [diapo(1, 5, f'<h2 class="titre{" long" if len(c["titre"]) > 46 else ""}">{T(c["titre"])}</h2>{intro}', 'couv')]
     for i, g in enumerate(groupes, 2):
         d.append(diapo(i, 5, '<div class="corps">' + ''.join(pt(k) for k in g) + '</div>', 'seul' if len(g) == 1 else ''))
-    regle = REGLES[n - 1]
     fin_apres = f'<p class="apres">{T(c["apres"])}</p>' if c['apres'] else ''
-    d.append(diapo(5, 5, f'<div class="fin">{fin_apres}<p class="petit">Règle n°{n} du manifeste Isaxio Lab</p><p class="regle">{T(regle)}</p><p class="ou">La fiche à imprimer{K.NBSP}: <b>lab.isaxio.com/gratuit</b></p></div>'))
+    d.append(diapo(5, 5, f'<div class="fin">{fin_apres}<p class="petit">À retenir</p><p class="gros-t">{T(c["retenir"])}</p><p class="ou">La fiche à imprimer{K.NBSP}: <b>lab.isaxio.com/gratuit</b></p></div>'))
     ecris(o['fichier'] + '-carrousel', f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{DIAPO}</head><body>{"".join(d)}</body></html>')
     travaux.append(dict(html=o['fichier'] + '-carrousel', out=o['fichier'] + '-carrousel-{n}.png', type='elements', selecteur='.d', w=1080, h=1350, copie=True))
 
@@ -163,7 +123,7 @@ for lettre, p in QUIZ['profils'].items():
     ecris('quiz-profil-' + p['cle'], f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{PROFIL}</head><body>{doc}</body></html>')
     travaux.append(dict(html='quiz-profil-' + p['cle'], out=f'quiz-profil-{p["cle"]}.png', type='png', w=1080, h=1350))
 
-# ── fiche complète de chaque profil du quiz (A4, envoyée sur demande avec les 10 règles)
+# ── fiche complète de chaque profil du quiz (A4, envoyée sur demande)
 FICHE = '''<style>
 .fp h1{font-size:31pt;margin-top:5mm}
 .fp .intro{font-size:12pt;margin-top:3mm}
@@ -175,9 +135,7 @@ FICHE = '''<style>
 .fp .jours li{grid-template-columns:19mm 1fr}
 .fp .jours .j{font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.07em;font-size:9.5pt;color:var(--red2)}
 .fp .deux{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
-.fp .regle{border-top:.6mm solid var(--ink);padding-top:2.4mm;margin-top:2mm;display:grid;grid-template-columns:12mm 1fr;align-items:baseline}
-.fp .regle .gros{font-size:22pt}
-.fp .regle b{font-weight:820;font-stretch:88%;font-size:12.5pt;line-height:1.2}
+.fp .action{border-top:.6mm solid var(--ink);border-bottom:.6mm solid var(--ink);padding:2.6mm 0;margin-top:2mm;font-weight:700;font-size:12pt;line-height:1.35}
 .fp .off{border-top:.6mm solid var(--ink);padding-top:2mm;margin-top:1.6mm;font-size:10.5pt;line-height:1.3}
 .fp .off b{display:block;font-weight:820;font-stretch:88%;font-size:12.5pt}
 .fp .off span{color:var(--g1);font-weight:600}
@@ -193,14 +151,13 @@ def ligne_offre(i):
 for lettre, p in QUIZ['profils'].items():
     conseils = ''.join(f'<li><span class="gros">{k}</span><p>{T(c)}</p></li>' for k, c in enumerate(p['conseils'], 1))
     jours = ''.join(f'<li><span class="j">Jour {k}</span><p>{T(c)}</p></li>' for k, c in enumerate(p['semaine'], 1))
-    regles = ''.join(f'<div class="regle"><span class="gros">{n:02d}</span><b>{T(REGLES[n - 1])}</b></div>' for n in p['regles'])
     ids = [i for i in p['offres']['toi'] if NOMS_OFFRES[i]['statut'] == 'live'][:2]
     ids.append('scan' if 'scan' in p['offres']['entreprise'] else p['offres']['entreprise'][0])
     corps = (f'<div class="fp"><h1>Ta fiche complète<em>{T(p["nom"])} face à l\'IA</em></h1>'
              f'<p class="intro">{T(p["texte"])}</p>'
              f'<p class="rub2">{T(p["conseils_titre"])}</p><ol>{conseils}</ol>'
              f'<p class="rub2">Ta première semaine, dix minutes par jour</p><ol class="jours">{jours}</ol>'
-             f'<div class="deux"><div><p class="rub2">Les règles qui te parlent</p>{regles}</div>'
+             f'<div class="deux"><div><p class="rub2">Ta première action cette semaine</p><p class="action">{T(p["action"])}</p></div>'
              f'<div><p class="rub2">Pour continuer</p>{"".join(ligne_offre(i) for i in ids)}</div></div></div>'
              f'<div class="bas"><span>Une question{K.NBSP}? Écris-moi en privé{K.NBSP}: renaud@isaxio.com</span><img src="{LOGO}" alt="Isaxio"></div>')
     ecris('fiche-profil-' + p['cle'], page_a4(f"Ta fiche complète · {p['nom']} face à l'IA", FICHE + corps))
@@ -215,6 +172,19 @@ ecris('charte-ia-equipe-modele', page_a4("Modèle de charte IA d'équipe", CHART
     + f'<div class="ch"><h1>Notre charte IA<em>À remplir ensemble, en équipe</em></h1><p class="intro">{T(cm["promesse"])} Six réponses, à relire tous les six mois.</p><ol>{cases}</ol></div>'
     + f'<div class="bas"><span>Modèle offert par Isaxio Lab · lab.isaxio.com</span><img src="{LOGO}" alt="Isaxio"></div>'))
 travaux.append(dict(html='charte-ia-equipe-modele', out='charte-ia-equipe-modele.pdf', type='pdf'))
+
+# ── image de partage de l'accueil (1200 × 630), le titre du hero aux couleurs du site
+PARTAGE = '''<style>
+html,body{width:1200px;height:630px}
+.p{width:1200px;height:630px;background:var(--ink);color:var(--paper);padding:58px 72px 50px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.etq{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:21px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff9d91}
+h1{font-weight:880;font-stretch:76%;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;font-size:98px;margin-top:30px}
+mark{white-space:nowrap;background:linear-gradient(transparent 8%,#f2b7aa 8%,#f2b7aa 92%,transparent 92%);color:var(--ink);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bas{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:26px;font-weight:700;border-top:3px solid var(--paper);padding-top:18px}
+.bas b{font-family:var(--serif);font-style:italic;font-weight:700;color:#ff9d91;font-size:34px}
+</style>'''
+ecris('partage-lab', f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{PARTAGE}</head><body><div class="p"><p class="etq">Coaching IA · cours, séances et kits</p><h1>Ne passe pas à côté de l\'IA. <mark>Prends-la en main.</mark></h1><div class="bas"><span>Sans peur ni jargon · le mercredi midi, en visio</span><b>Isaxio Lab · lab.isaxio.com</b></div></div></body></html>')
+travaux.append(dict(html='partage-lab', out='../partage-lab.jpg', type='jpg', w=1200, h=630))
 
 json.dump(travaux, open(R + '/_fabrique/travaux.json', 'w'), indent=1)
 print(len(travaux), 'travaux prêts dans _fabrique/')

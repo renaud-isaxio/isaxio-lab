@@ -44,15 +44,9 @@ button.btn{cursor:pointer;font-family:var(--sans)}
 .o-qui .non{background:transparent;box-shadow:none;border-style:dashed}
 .o-qui.seul{grid-template-columns:minmax(0,640px)}
 
-/* règle du manifeste */
-.o-regles{display:grid;gap:12px}
-.o-regle{display:grid;grid-template-columns:auto 1fr 44px;gap:16px;align-items:center;text-decoration:none;border:3px solid var(--ink);border-radius:12px;padding:14px 18px 12px;background:var(--card);transition:transform .14s var(--ease),box-shadow .14s var(--ease)}
-.o-regle .gros{font-size:clamp(40px,4.4vw,58px);padding-bottom:.1em}
-.o-regle b{display:block;font-weight:800;font-stretch:88%;font-size:clamp(19px,2vw,26px);line-height:1.1;letter-spacing:-.01em}
-.o-regle small{display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--g1);margin-bottom:3px}
-.o-regle svg{width:44px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.o-regle svg .r{stroke:var(--red);stroke-width:2.4}
-.o-regle:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--red)}
+/* quiz : ta première action cette semaine */
+.q-action{border:3px solid var(--ink);border-radius:12px;padding:16px 18px 14px;background:var(--card);display:flex;gap:14px;align-items:flex-start;font-size:clamp(17px,1.6vw,20px);line-height:1.4;font-weight:620}
+.q-action svg{flex:none;width:30px;height:30px;fill:none;stroke:var(--red2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 
 /* questions */
 .faq details{border-top:2px solid var(--ink)}
@@ -181,7 +175,7 @@ p.fx-sans a{color:var(--ink);font-weight:700}
  .fx .btn{justify-self:stretch}
  .o-pas li{grid-template-columns:1fr;gap:2px}
  .o-pas.num li{grid-template-columns:44px 1fr;gap:14px}
- .o-regle{grid-template-columns:auto 1fr}.o-regle svg{display:none}
+
  .tete nav{gap:2px 14px}.tete .ligne{font-size:13px;letter-spacing:.06em}
  .onglets label{flex:1 1 100%}
 }

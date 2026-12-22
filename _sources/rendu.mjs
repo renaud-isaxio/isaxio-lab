@@ -14,7 +14,7 @@ for (const t of travaux) {
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(250);
   if (t.type === 'pdf') await p.pdf({ path: sortie + t.out, format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
-  else if (t.type === 'png') await p.screenshot({ path: sortie + t.out, clip: { x: 0, y: 0, width: t.w, height: t.h } });
+  else if (t.type === 'png' || t.type === 'jpg') await p.screenshot({ path: sortie + t.out, clip: { x: 0, y: 0, width: t.w, height: t.h }, ...(t.type === 'jpg' ? { type: 'jpeg', quality: 88 } : {}) });
   else {
     const els = await p.$$(t.selecteur);
     for (let i = 0; i < els.length; i++) {
@@ -23,7 +23,7 @@ for (const t of travaux) {
       if (copie && t.copie) { fs.mkdirSync(copie, { recursive: true }); fs.copyFileSync(sortie + nom, path.join(copie, nom)); }
     }
   }
-  const debord = await p.evaluate(() => [...document.querySelectorAll('.feuille,.d,.c')].filter(e => e.scrollHeight > e.clientHeight + 1).length);
+  const debord = await p.evaluate(() => [...document.querySelectorAll('.feuille,.d,.c,.p')].filter(e => e.scrollHeight > e.clientHeight + 1).length);
   console.log(t.out, debord ? '⚠ déborde (' + debord + ')' : 'ok');
   await p.close();
 }

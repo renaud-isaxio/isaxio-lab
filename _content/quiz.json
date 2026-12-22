@@ -177,16 +177,12 @@
     "I": {
       "cle": "inquiet",
       "nom": "L'inquiet",
-      "texte": "Tu te poses des questions, et tu as raison. L'IA arrive partout sans demander la permission. Bonne nouvelle : personne n'est en retard, et on peut s'en servir sans tout lui confier.",
+      "texte": "Tu te poses des questions, et tu as raison. L'IA arrive partout sans demander la permission. Bonne nouvelle : tu n'es pas en retard, et on peut s'en servir sans tout lui confier.",
       "conseils_titre": "Trois choses pour commencer",
       "conseils": [
         "Essaie sur un sujet sans risque : une recette, un itinéraire, une question de culture générale.",
         "Ne colle jamais tes papiers, ta santé ou tes mots de passe dans une IA.",
-        "Rappelle-toi que c'est toi qui décides. Rien ne part sans toi."
-      ],
-      "regles": [
-        1,
-        5
+        "Rappelle-toi que c'est toi qui décides de ce que tu lui confies."
       ],
       "offres": {
         "toi": [
@@ -206,7 +202,8 @@
         "Demande-lui de résumer en trois lignes un article que tu as lu aujourd'hui. Compare avec ce que toi, tu en as retenu.",
         "Demande-lui comment reconnaître un faux SMS de livraison de colis. Compare ses conseils avec la checklist de la voix clonée.",
         "Montre ce que tu as appris à un proche. Et envoie-lui la checklist, elle est gratuite sur lab.isaxio.com/gratuit."
-      ]
+      ],
+      "action": "Ce soir, demande à l'IA une recette avec ce qu'il reste dans ton frigo. Zéro risque, et tu vois comment elle répond."
     },
     "C": {
       "cle": "curieux",
@@ -214,13 +211,9 @@
       "texte": "Tu as envie de comprendre, et c'est la meilleure porte d'entrée. Il te manque juste une méthode pour poser les bonnes questions.",
       "conseils_titre": "Trois choses pour commencer",
       "conseils": [
-        "Réfléchis d'abord à ce que tu veux, puis demande. Une question précise donne une réponse utile.",
+        "Avant de demander, sache ce que tu veux. Une question précise donne une réponse utile.",
         "Donne du contexte : qui tu es, pour qui c'est, quel ton tu veux.",
         "Demande-lui de t'expliquer comme à un enfant de 10 ans, puis comme à un expert. Compare."
-      ],
-      "regles": [
-        2,
-        6
       ],
       "offres": {
         "toi": [
@@ -240,7 +233,8 @@
         "Demande-lui de comparer deux choix sous forme de tableau : deux forfaits, deux recettes, deux trajets.",
         "Demande-lui d'où vient une information qu'elle t'a donnée. Puis vérifie que la source existe vraiment. Parfois, elle l'invente.",
         "Copie la demande qui a le mieux marché dans une note de ton téléphone. C'est le début de ta méthode."
-      ]
+      ],
+      "action": "Demande-lui de t'expliquer un mot lu dans le journal, comme à un enfant de 10 ans, puis comme à un expert."
     },
     "D": {
       "cle": "deborde",
@@ -250,11 +244,7 @@
       "conseils": [
         "Note les trois tâches de ta semaine que tu détestes le plus.",
         "Prends la plus simple et demande à l'IA de te préparer un premier jet.",
-        "Garde un seul outil. Un usage qui tient vaut mieux qu'un abonnement de plus."
-      ],
-      "regles": [
-        7,
-        9
+        "Garde un seul outil et deviens bon avec, plutôt que d'en essayer dix."
       ],
       "offres": {
         "toi": [
@@ -273,7 +263,8 @@
         "Le soir, donne-lui tes notes en vrac et demande-lui d'en faire une liste de tâches pour demain, de la plus courte à la plus longue.",
         "Garde la demande qui a marché dans une note. La semaine prochaine, tu la réutilises telle quelle.",
         "Bloque 10 minutes fixes dans ton agenda, le même jour chaque semaine, pour ta corvée confiée à l'IA."
-      ]
+      ],
+      "action": "Prends le mail qui t'attend depuis le plus longtemps et demande-lui un premier jet. Tu corriges, tu envoies."
     },
     "A": {
       "cle": "accro",
@@ -282,12 +273,8 @@
       "conseils_titre": "Trois choses pour aller plus loin",
       "conseils": [
         "Vérifie systématiquement les chiffres, les dates et les noms.",
-        "Dis quand tu t'en sers, au travail comme ailleurs.",
+        "Garde la main : relis toujours avant d'envoyer.",
         "Passe d'une question à une méthode : garde tes meilleures demandes et réutilise-les."
-      ],
-      "regles": [
-        4,
-        8
       ],
       "offres": {
         "toi": [
@@ -308,7 +295,8 @@
         "Avant un dossier compliqué, demande-lui de te poser trois questions avant de répondre.",
         "Écris la liste de ce que tu ne colles plus jamais dans une IA : santé, mots de passe, infos sur tes clients ou tes collègues.",
         "Après une réponse longue, demande : « Qu'est-ce qui pourrait être faux dans ta réponse ? » Ça ne remplace pas ta vérification, mais ça t'aide à savoir où regarder."
-      ]
+      ],
+      "action": "Prends ta meilleure demande de la semaine et transforme-la en modèle que tu réutilises."
     }
   }
 }

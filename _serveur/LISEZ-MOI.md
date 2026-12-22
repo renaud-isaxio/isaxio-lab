@@ -4,7 +4,7 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 
 - `formulaires.js` : la fonction serveur. Elle reçoit les formulaires, vérifie l'origine (lab.isaxio.com), le champ piège, l'email, le consentement et la limite par adresse IP, puis crée le contact dans Resend avec ses propriétés (PRENOM, SOURCE, PROFIL, COULOIR, KIT, INSCRIPTION, RESSOURCE_NOM, RESSOURCE_LIEN, RESSOURCE_LIEN_2) et envoie l'événement `lab.inscription`.
 - `sequence-bienvenue.md` : les 3 emails à poser dans l'automatisation « Bienvenue » de Resend (déclencheur : événement `lab.inscription`, puis attente 2 jours, puis attente 3 jours).
-- `compter-signatures.mjs` : compte les signataires du manifeste (SOURCE = regles).
+- `sequence-sans-manifeste.mjs` : met à jour et republie les 3 modèles de la séquence (version du 22/12/2026), ou envoie un essai des 3 emails à une adresse. Le compteur de signatures est rangé dans `_archives/manifeste/serveur/`.
 
 ## État (21/12/2026) : branché et en ligne
 
@@ -35,4 +35,4 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 
 ## Paragraphe prévu pour les mentions légales (à ajouter seulement au branchement)
 
-> **Les emails d'Isaxio Lab.** Quand tu laisses ton prénom et ton email sur lab.isaxio.com (signature du manifeste, fiche du quiz, liste d'attente des kits, ressources gratuites), ils sont gérés avec Resend, notre outil d'envoi d'emails. Ils servent à t'envoyer ce que tu as demandé, puis quelques emails d'Isaxio Lab, avec ton accord (case à cocher). On les garde jusqu'à ta désinscription. Pour te désinscrire, clique sur le lien en bas de n'importe quel email, ou écris à renaud@isaxio.com.
+> **Les emails d'Isaxio Lab.** Quand tu laisses ton prénom et ton email sur lab.isaxio.com (fiche du quiz, liste d'attente des kits, ressources gratuites), ils sont gérés avec Resend, notre outil d'envoi d'emails. Ils servent à t'envoyer ce que tu as demandé, puis quelques emails d'Isaxio Lab, avec ton accord (case à cocher). On les garde jusqu'à ta désinscription. Pour te désinscrire, clique sur le lien en bas de n'importe quel email, ou écris à renaud@isaxio.com.

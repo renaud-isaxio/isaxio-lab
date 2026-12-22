@@ -1,5 +1,6 @@
 // Installe dans Resend les propriétés de contact, les 3 modèles d'email et l'automatisation « Bienvenue Isaxio Lab ».
-// Usage : RESEND_API_KEY=re_... node _serveur/installer-resend.mjs   (à ne lancer qu'une fois)
+// Usage : RESEND_API_KEY=re_... node _serveur/installer-resend.mjs   (à ne lancer qu'une fois, déjà fait le 21/12/2026)
+// Les textes ci-dessous sont ceux du 21/12. Les textes en service depuis le 22/12 sont dans sequence-sans-manifeste.mjs.
 const cle = process.env.RESEND_API_KEY;
 if (!cle) { console.error('Il manque RESEND_API_KEY.'); process.exit(1); }
 const api = async (methode, chemin, corps) => {

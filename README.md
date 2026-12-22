@@ -5,23 +5,24 @@ Tout push sur `main` publie le site en une minute : travailler sur une branche. 
 
 ## Les pages
 
-- `/` accueil, `/manifeste/` (ancres `#regle-1` à `#regle-10`), `/ia-au-quotidien/` (cours du mercredi, Stripe, CGV, mentions légales, merci) : la page du cours et ses pages légales sont écrites à la main, on n'y touche pas.
-- Catalogue, fabriqué à partir de `_content/offres.json` : `/gratuit/`, `/regles/`, `/quiz/`, `/kits/`, `/seance/`, `/cadeau/`, `/dirigeants/` (scan en haut, `#scan`), `/equipes/`.
-- Brouillons, construits mais liés nulle part et hors `sitemap.xml` : `/cohorte/`, `/soiree/`.
+- `/` accueil, `/ia-au-quotidien/` (cours du mercredi, Stripe, CGV, mentions légales, merci) : la page du cours et ses pages légales sont écrites à la main. Le générateur n'y remplit que deux emplacements (`<!--garantie-->`, `<!--places-->`).
+- Catalogue, fabriqué à partir de `_content/offres.json` : `/gratuit/`, `/quiz/`, `/kits/`, `/seance/`, `/cadeau/`, `/dirigeants/` (scan en haut, `#scan`), `/equipes/`.
+- Brouillons, construits mais liés nulle part et hors `sitemap.xml` : `/cohorte/`, `/soiree/`, `/boutique/`.
+- Anciennes adresses : une page minimale `noindex` renvoie vers l'accueil (`redirection()` dans `_sources/catalogue.py`). Le contenu retiré le 22/12/2026 est rangé dans `_archives/` (voir son `LISEZ-MOI.md`).
 
 ## La source de données
 
 - `_content/offres.json` : une entrée par offre ou ressource. `statut` vaut `live`, `waitlist` ou `draft`. Les cartes de l'accueil et les pages en sortent.
 - `_content/quiz.json` : questions, profils, offres recommandées par couloir.
-- `_content/config.json` : `FORM_ENDPOINT` (adresse qui reçoit les formulaires, vide = « Écris-moi en privé sur Instagram » à la place), `SCAN_URL` (page de réservation du scan, vide = « Écris-moi en privé »), `SIGNATURES` et `SEUIL_SIGNATURES` (le compteur ne s'affiche qu'à partir du seuil).
+- `_content/config.json` : `FORM_ENDPOINT` (adresse qui reçoit les formulaires, vide = « Écris-moi en privé sur Instagram » à la place), `SCAN_URL` (page de réservation du scan, vide = « Écris-moi en privé »), `GARANTIE` (satisfait ou remboursé, faux tant que Renaud ne l'a pas validée), `PLACES_PAR_MERCREDI` (vide tant qu'aucun plafond n'est fixé), `BOUTIQUE_OUVERTE`.
 - `_content/prix-internes.json` : jamais dans le dépôt (il est public). Un prix ne s'affiche que si `afficher_prix` vaut `true` **et** que `cta_paiement.url` est rempli dans `offres.json`.
 
 Les dossiers qui commencent par `_` ne sont pas servis par GitHub Pages.
 
 ## Fabriquer
 
-    python3 _sources/construire.py .          # accueil, manifeste, catalogue, sitemap.xml
-    cd _sources && python3 ressources.py ..   # gabarits des PDF, carrousels, images du quiz (dans _fabrique/)
+    python3 _sources/construire.py .          # accueil, catalogue, anciennes adresses, sitemap.xml
+    cd _sources && python3 ressources.py ..   # gabarits des PDF, carrousels, images du quiz, image de partage (dans _fabrique/)
     PW=<chemin de playwright> node _sources/rendu.mjs . "<dossier de copie des carrousels>"   # rendu dans media/ressources/
 
 ## Contrôler avant de publier
@@ -39,5 +40,5 @@ Le formulaire commun (`catalogue.js`) envoie en JSON vers `FORM_ENDPOINT` : `sou
 - Dates des cours : une seule source, la page du cours (`DATES_FERMEES` et `LIMITE_JOUR_MEME` dans `ia-au-quotidien/index.html`). Le générateur les lit, le navigateur refait le même calcul : bandeau et pastilles restent à jour. Après avoir fermé un mercredi, relancer `construire.py`.
 - Champs de vente dans `offres.json` : `badge`, `recois_carte`, `etiquette`, `titre_surligne`, `bulles`.
 - Témoignages : `_content/temoignages.json`. Rien ne s'affiche avant 3 vrais témoignages (avec accord écrit).
-- Emails : `_serveur/` (fonction serveur Resend, séquence, comptage des signatures). Voir `_serveur/LISEZ-MOI.md`.
+- Emails : `_serveur/` (fonction serveur Resend, séquence de bienvenue, boutique). Voir `_serveur/LISEZ-MOI.md`.
 - Le modèle de carte cadeau est sorti du site : `_modeles/carte-cadeau-modele.html`.

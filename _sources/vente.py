@@ -7,7 +7,8 @@ import datetime as dt, json, re, html as H
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 MOIS_COURT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
 NBSP = " "
-PREUVE = "15 ans de projets digitaux chez Accenture, Groupe M6, Canal+ et BPCE · Un manifeste écrit par une IA, signé par deux humains"
+PREUVE = "15 ans de projets digitaux chez Accenture, Groupe M6, Canal+ et BPCE · Cours en petit groupe, en visio, le mercredi midi"
+GARANTIE = "Si à la fin de l'heure tu estimes n'avoir rien appris d'utile, écris-nous dans les 24 heures et on te rembourse les 20 €. Sans justification."
 MENTION_BULLE = "Situation type, pas un témoignage."
 ESTIMATION = "Estimation à partir de tes chiffres. Ça ne garantit aucun résultat."
 
@@ -101,15 +102,11 @@ def etiquette(t, cls=""):
     return f'<p class="etq{(" " + cls) if cls else ""}" data-m>{esc(t)}</p>'
 
 
-def bulles(avant, apres, mention=MENTION_BULLE, regle=None, racine=""):
-    r = ""
-    if regle:
-        n, txt = regle
-        r = f'<p class="bu-regle"><a href="{racine}manifeste/#regle-{n}">Règle {n}</a> · {esc(txt)}</p>'
+def bulles(avant, apres, mention=MENTION_BULLE):
     m = f'<p class="bu-note">{esc(mention)}</p>' if mention else ""
     return f'''<div class="bulles" data-m>
         <p class="bu av"><small>Avant</small>{esc(avant)}</p>
-        <p class="bu ap"><small>Après</small>{esc(apres)}</p>{r}{m}
+        <p class="bu ap"><small>Après</small>{esc(apres)}</p>{m}
       </div>'''
 
 
@@ -118,6 +115,68 @@ def defilant(items):
     return f'''<div class="defilant" data-defilant>
     <ul class="piste">{lis}</ul><ul class="piste" aria-hidden="true">{lis}</ul>
   </div>'''
+
+
+# icônes Lucide (au trait, 24 × 24)
+LUCIDE = {
+    "mail": '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    "file-text": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    "scan-text": '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/>',
+    "calendar-check": '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    "search-check": '<path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    "lock": '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    "shield-alert": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+    "list-todo": '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+    "circle-check": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    "shield-check": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+}
+
+
+def icone(nom):
+    return f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{LUCIDE[nom]}</svg>'
+
+
+# les 8 choses que tu sauras faire après le premier cours (accueil et page du cours)
+SAURAS_COURS = [
+    ("mail", "Écrire un mail délicat en deux minutes, sans y passer ta soirée"),
+    ("file-text", "Comprendre un courrier administratif compliqué"),
+    ("scan-text", "Résumer un long document avant une réunion"),
+    ("calendar-check", "Préparer un rendez-vous important avec les bonnes questions"),
+    ("search-check", "Repérer quand l'IA se trompe, et vérifier sa réponse"),
+    ("lock", "Savoir ce que tu ne lui donnes jamais"),
+    ("shield-alert", "Repérer une arnaque à la voix clonée ou un faux SMS"),
+    ("list-todo", "Organiser ta semaine, tes repas, tes vacances"),
+]
+
+
+def sauras(items):
+    """Grille « Ce que tu sauras faire » : (icône, texte) ou texte seul (coche)."""
+    cartes = "".join(f'<li class="sv" data-m>{icone(x[0] if isinstance(x, tuple) else "circle-check")}<span>{esc(x[1] if isinstance(x, tuple) else x)}</span></li>' for x in items)
+    return f'<ul class="sauras{" s8" if len(items) == 8 else ""}">{cartes}</ul>'
+
+
+def garantie(cfg, cls=""):
+    """Le bloc « Satisfait ou remboursé », seulement si Renaud a écrit « garantie validée » (GARANTIE vaut true)."""
+    if not cfg.get("GARANTIE"):
+        return ""
+    return f'<p class="garantie{(" " + cls) if cls else ""}" data-m>{icone("shield-check")}<span><b>Satisfait ou remboursé.</b> {esc(GARANTIE)}</span></p>'
+
+
+def places(cfg):
+    n = cfg.get("PLACES_PAR_MERCREDI")
+    return f'<p class="places" data-m>{int(n)} places par mercredi</p>' if n else ""
+
+
+def portes(racine, liste, FL):
+    """Les trois grandes cartes cliquables de l'accueil : titre (lien principal sur toute la carte), phrase, liens secondaires."""
+    cartes = ""
+    for k, (titre, phrase, principal, autres) in enumerate(liste, 1):
+        p_lien, p_evt = principal
+        sec = "".join(f'<a class="porte-s" href="{racine}{u.lstrip("/")}" data-umami-event="porte-{k}-{e}">{esc(t)} {FL}</a>' for t, u, e in autres)
+        cartes += (f'<article class="boite porte" data-m><span class="porte-n">0{k}</span>'
+                   f'<h3><a class="porte-a" href="{racine}{p_lien.lstrip("/")}" data-umami-event="porte-{k}-{p_evt}">{esc(titre)}</a></h3>'
+                   f'<p>{esc(phrase)}</p><div class="porte-l">{sec}</div></article>')
+    return f'<div class="portes">{cartes}</div>'
 
 
 def aiguillage(racine, choix, FL):

@@ -8,7 +8,7 @@ NBSP = " "
 
 
 def fabrique(R, o_, K, offres, CFG, PRIX, SITE):
-    haut, tete, pied, picto, FL, RULE = (o_[k] for k in ("haut", "tete", "pied", "picto", "FL", "RULE"))
+    haut, tete, pied, FL = (o_[k] for k in ("haut", "tete", "pied", "FL"))
     T, A, typo = K.T, K.A, K.typo
     par_id = {o["id"]: o for o in offres}
     faq_b = json.load(open(R + "/_content/offres.json", encoding="utf-8"))["faq_boutique"]
@@ -42,15 +42,14 @@ def fabrique(R, o_, K, offres, CFG, PRIX, SITE):
   <section class="page o-couv" data-bloc>
     {V.etiquette("La boutique")}
     <h1 class="titre" data-m>{V.surligne("Des outils pour [avancer seul]")}</h1>
-    <p class="chapo" data-m>{T("Pas de liste de prompts à copier. Des guides faits pour des situations de la vraie vie, avec ce que tu demandes, ce que tu vérifies, et quand tu ne t'en sers pas.")}</p>
+    <p class="chapo" data-m>{T("Pas de liste de prompts à copier. Des guides faits pour des situations de la vraie vie, avec ce que tu demandes, ce que tu vérifies, et le piège à éviter.")}</p>
   </section>
   <section class="page bloc" data-bloc>
     {K.entete("Trois produits", "")}
     <h2 class="vh">Les produits</h2>
     <div class="cartes">{cartes}</div>
-  </section>''' + K.section("Notre parti pris", "Règle n°4", "Pourquoi on ne vend pas de prompts",
-        f'<p class="o-avant" data-m>{T("Des listes de prompts, il y en a partout, et souvent gratuitement. Ce qui manque, c'est de savoir quoi vérifier et quand ne pas faire confiance. C'est la règle n°4 : l'IA se trompe avec aplomb. Nos guides partent de là.")}</p>'
-        f'<p data-m style="margin-top:14px"><a href="{rc}manifeste/#regle-4">Lire la règle n°4</a></p>') + f'''
+  </section>''' + K.section("Notre parti pris", "", V.surligne("Pourquoi nos kits [marchent]"),
+        f'<p class="o-avant" data-m>{T("Des listes de prompts, il y en a partout, souvent gratuites. Ce qui manque, c'est de savoir quoi vérifier, et quand ne pas lui faire confiance. Nos kits partent de tes vraies situations, pas d'une liste à copier.")}</p>') + f'''
   <section class="page bloc" data-bloc>
     {K.entete("Tes questions", "")}
     <h2 class="t3" data-m style="margin-bottom:clamp(20px,3vw,36px)">Avant d'acheter</h2>
@@ -68,7 +67,7 @@ def fabrique(R, o_, K, offres, CFG, PRIX, SITE):
 
     def page_produit(o, avant_prix, bouton_final, barre, suite):
         o2 = dict(o, cta_paiement=dict(o["cta_paiement"], url="#reserver"))   # tous les boutons de la page mènent au bloc d'achat
-        s = K.couverture(o2, **kw, second=suite[0]) + K.corps_offre(o2, RULE=RULE, picto=picto, **kw, suite=suite[1])
+        s = K.couverture(o2, **kw, second=suite[0]) + K.corps_offre(o2, **kw, suite=suite[1])
         bp = K.bloc_prix(o2, rc, FL, PRIX, CFG)
         assert bp in s
         s = s.replace(bp, avant_prix + bouton_final).replace(f'href="{rc}#reserver"', 'href="#reserver"')

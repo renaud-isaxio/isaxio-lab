@@ -12,7 +12,7 @@ const api = async (methode, chemin, corps) => {
   return d;
 };
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-for (const key of ['ACHAT', 'ACHAT_DATE', 'KIT_PARENTS', 'SIGNE_MANIFESTE']) {
+for (const key of ['ACHAT', 'ACHAT_DATE', 'KIT_PARENTS']) {
   try { await api('POST', '/contact-properties', { key, type: 'string', fallback_value: '' }); console.log('propriété créée', key); }
   catch (e) { console.log('propriété', key, /already|exist|409|422/i.test(e.message) ? 'déjà là' : e.message.slice(0, 160)); }
   await pause(300);

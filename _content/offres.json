@@ -2,35 +2,6 @@
   "_lisez_moi": "Source unique des offres et des ressources de lab.isaxio.com. Les pages et les cartes de l'accueil sont fabriquées à partir de ce fichier par _sources/construire.py. Statuts : live (publié et lié), waitlist (publié avec formulaire), draft (page construite, non liée, hors sitemap). Les prix internes ne sont pas ici : ils sont dans _content/prix-internes.json, qui reste sur l'ordinateur de Renaud. Un prix ne s'affiche que si afficher_prix vaut true ET que cta_paiement.url est rempli.",
   "offres": [
     {
-      "id": "regles",
-      "fiche": "R1",
-      "type": "ressource",
-      "couloir": "commun",
-      "statut": "live",
-      "page": "/regles/",
-      "nom": "10 règles pour vivre avec l'IA",
-      "nom_carte": "Les 10 règles",
-      "promesse": "Les dix règles pour vivre avec l'IA, à afficher sur ton frigo ou dans ton bureau.",
-      "sous_titre": "Une page à imprimer. Et si tu es d'accord, signe-la avec nous.",
-      "format": "Une page à imprimer",
-      "pour_qui": [
-        "Tout le monde"
-      ],
-      "pas_pour_qui": [],
-      "regles": [],
-      "afficher_prix": false,
-      "cta": {
-        "type": "page",
-        "label": "Voir les 10 règles",
-        "url": "/regles/"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "faq": []
-    },
-    {
       "id": "quiz",
       "fiche": "R2",
       "type": "ressource",
@@ -46,7 +17,6 @@
         "Tout le monde"
       ],
       "pas_pour_qui": [],
-      "regles": [],
       "afficher_prix": false,
       "cta": {
         "type": "page",
@@ -72,9 +42,6 @@
       "nom_carte": "La checklist données",
       "promesse": "Trois questions à te poser avant de confier une info à une IA.",
       "format": "Une page à imprimer",
-      "regles": [
-        5
-      ],
       "afficher_prix": false,
       "cta": {
         "type": "page",
@@ -103,7 +70,8 @@
           }
         ],
         "apres": "Au travail, une question de plus : qu'est-ce qui est autorisé chez nous ? Si personne ne sait, c'est le moment d'écrire une charte.",
-        "pied": "Règle n°5 du manifeste Isaxio Lab · Tu sais où vont tes données · lab.isaxio.com"
+        "pied": "Isaxio Lab · lab.isaxio.com",
+        "retenir": "Dans le doute, tu ne le colles pas."
       },
       "faq": []
     },
@@ -120,9 +88,6 @@
       "nom_carte": "La checklist voix clonée",
       "promesse": "Cinq réflexes contre l'arnaque à la voix clonée. À envoyer à tes parents.",
       "format": "Une page à imprimer",
-      "regles": [
-        3
-      ],
       "afficher_prix": false,
       "cta": {
         "type": "page",
@@ -159,7 +124,8 @@
           }
         ],
         "apres": "",
-        "pied": "Règle n°3 du manifeste Isaxio Lab · Rien ne part sans toi · lab.isaxio.com"
+        "pied": "Isaxio Lab · lab.isaxio.com",
+        "retenir": "On raccroche, et on rappelle."
       },
       "faq": []
     },
@@ -176,9 +142,6 @@
       "nom_carte": "La checklist jouet",
       "promesse": "Cinq questions à poser avant d'offrir un jouet qui parle à ton enfant.",
       "format": "Une page à imprimer",
-      "regles": [
-        5
-      ],
       "afficher_prix": false,
       "cta": {
         "type": "page",
@@ -215,7 +178,8 @@
           }
         ],
         "apres": "",
-        "pied": "Règle n°5 du manifeste Isaxio Lab · Tu sais où vont tes données · lab.isaxio.com"
+        "pied": "Isaxio Lab · lab.isaxio.com",
+        "retenir": "Tu le testes avant de l'offrir."
       },
       "faq": []
     },
@@ -229,9 +193,8 @@
       "nom": "Des kits pour des situations de la vraie vie",
       "nom_carte": "Les kits, bientôt",
       "promesse": "Quatre kits en préparation. Dis-nous lequel tu veux en premier.",
-      "sous_titre": "Pas une liste de prompts. Pour chaque situation : ce que tu demandes, ce que tu vérifies, et quand tu ne t'en sers pas.",
+      "sous_titre": "Des kits pour des situations de la vraie vie. Pour chacune : ce que tu demandes, ce que tu vérifies, et le piège à éviter.",
       "format": "Liste d'attente",
-      "regles": [],
       "afficher_prix": false,
       "cta": {
         "type": "page",
@@ -303,7 +266,6 @@
         "Savoir poser une question utile",
         "Repérer les erreurs et les arnaques"
       ],
-      "regles": [],
       "prix_interne": 20,
       "prix_unite": "la séance",
       "afficher_prix": true,
@@ -368,7 +330,7 @@
       ],
       "avant": "Avant la séance, tu réponds à trois questions : ce que tu veux faire avec l'IA, ce qui t'inquiète, et l'appareil que tu utilises.",
       "recois": [
-        "Ta fiche « Ton IA à toi » par email sous 24 h : tes trois usages, tes demandes types, tes trois règles perso.",
+        "Ta fiche « Ton IA à toi » par email sous 24 h : tes trois usages, tes demandes types, tes trois repères perso.",
         "Une question par email possible pendant 7 jours."
       ],
       "pour_qui": [
@@ -378,10 +340,6 @@
       "pas_pour_qui": [
         "Tu veux un cours théorique. Le cours du mercredi midi est fait pour ça.",
         "Tu cherches une installation technique à domicile."
-      ],
-      "regles": [
-        2,
-        10
       ],
       "afficher_prix": true,
       "cta": {
@@ -421,6 +379,12 @@
       "bulles": [
         "En groupe, je n'ose pas poser mes questions.",
         "On a passé une heure sur mes vrais papiers. J'ai ma fiche sur le frigo."
+      ],
+      "sauras": [
+        "Te servir de l'IA sur tes vrais papiers et tes vrais mails",
+        "Avoir 3 usages installés sur ton téléphone ou ton ordinateur",
+        "Savoir quoi vérifier avant de lui faire confiance",
+        "Repartir avec ta fiche perso, à garder sous la main"
       ]
     },
     {
@@ -473,10 +437,6 @@
       "pas_pour_qui": [
         "Tu cherches une installation technique à domicile."
       ],
-      "regles": [
-        1,
-        3
-      ],
       "afficher_prix": true,
       "cta": {
         "type": "dm",
@@ -517,6 +477,12 @@
       "bulles": [
         "Mon père clique sur tous les liens qu'on lui envoie.",
         "Il raccroche, il rappelle, et il me pose ses questions sur l'IA."
+      ],
+      "sauras": [
+        "Pour eux : comprendre ce qu'est l'IA, sans jargon",
+        "Repérer une voix clonée ou un faux SMS",
+        "Utiliser la dictée vocale et un assistant simple",
+        "Savoir qui appeler si c'est arrivé"
       ]
     },
     {
@@ -573,9 +539,6 @@
       ],
       "pas_pour_qui": [
         "Tu es dans une grande entreprise qui passe par un appel d'offres."
-      ],
-      "regles": [
-        7
       ],
       "afficher_prix": false,
       "cta": {
@@ -658,10 +621,6 @@
       "pas_pour_qui": [
         "Tu es dans une grande entreprise qui passe par un appel d'offres."
       ],
-      "regles": [
-        6,
-        10
-      ],
       "afficher_prix": false,
       "cta": {
         "type": "dm",
@@ -689,7 +648,14 @@
         }
       ],
       "badge": "Sur 1 mois",
-      "recois_carte": "Ta carte des usages, ta mini-charte, ton plan à 90 jours."
+      "recois_carte": "Ta carte des usages, ta mini-charte, ton plan à 90 jours.",
+      "sauras": [
+        "Savoir où l'IA te fait gagner du temps dans ta journée",
+        "Installer deux usages concrets sur tes vrais dossiers",
+        "Fixer des règles claires pour ton équipe",
+        "Avoir un plan à 90 jours que tu peux tenir",
+        "Briller auprès de tes clients avec des réponses plus rapides"
+      ]
     },
     {
       "id": "atelier-equipe",
@@ -749,10 +715,6 @@
       "pas_pour_qui": [
         "Tu es dans une grande entreprise qui passe par un appel d'offres."
       ],
-      "regles": [
-        3,
-        8
-      ],
       "afficher_prix": false,
       "cta": {
         "type": "dm",
@@ -782,6 +744,12 @@
       "bulles": [
         "La moitié de l'équipe en a peur, l'autre moitié en abuse.",
         "On a écrit notre charte ensemble. Elle est affichée dans le bureau."
+      ],
+      "sauras": [
+        "Mettre toute l'équipe au même niveau",
+        "Arrêter les usages en douce",
+        "Écrire ensemble les règles de l'équipe",
+        "Gagner du temps sur les tâches répétitives, dès la semaine suivante"
       ]
     },
     {
@@ -831,16 +799,6 @@
       "pas_pour_qui": [
         "Tu cherches une formation pour ton métier ou ta carrière. Ici, on reste sur la vie de tous les jours."
       ],
-      "regles": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        9,
-        10
-      ],
       "afficher_prix": false,
       "cta": {
         "type": "dm",
@@ -866,7 +824,7 @@
       "nom_carte": "La soirée L'IA sans peur",
       "rubrique": "Pour une structure",
       "promesse": "Une soirée pour parler de l'IA sans peur, avec une démonstration en direct et du temps pour les questions.",
-      "sous_titre": "1 h 30 pour ton association, ton CSE, ton club ou ta commune. Les trois peurs, une démonstration, les dix règles et tes questions.",
+      "sous_titre": "1 h 30 pour ton association, ton CSE, ton club ou ta commune. Les trois peurs, une démonstration, les bons réflexes et tes questions.",
       "format": "1 h 30",
       "benefices": [
         "Pour un public qui débute",
@@ -885,7 +843,7 @@
         },
         {
           "duree": "3",
-          "t": "Les dix règles du manifeste."
+          "t": "Les bons réflexes pour s'en servir sans se faire avoir."
         },
         {
           "duree": "4",
@@ -899,7 +857,6 @@
         "Tu organises des rencontres pour une association de parents d'élèves, un CSE, un club seniors, une mairie ou une médiathèque."
       ],
       "pas_pour_qui": [],
-      "regles": [],
       "afficher_prix": false,
       "cta": {
         "type": "dm",
@@ -928,7 +885,6 @@
       "nom_carte": "Le modèle de charte",
       "promesse": "Une page à remplir pour écrire les règles de ton équipe avec l'IA.",
       "format": "Une page à remplir",
-      "regles": [],
       "afficher_prix": false,
       "cta": {
         "type": "page",
@@ -1070,7 +1026,7 @@
       "couloir": "entreprise",
       "statut": "draft",
       "page": "",
-      "nom": "Le kit « Le manifeste en entreprise »",
+      "nom": "Le kit « L'IA en entreprise »",
       "afficher_prix": false,
       "cta": {
         "type": "dm",
@@ -1152,10 +1108,6 @@
       "pas_pour_qui": [
         "Tu t'en sers déjà tous les jours. Le parcours dirigeant te conviendra mieux."
       ],
-      "regles": [
-        3,
-        6
-      ],
       "faq": [
         {
           "q": "Comment je reçois mon achat ?",
@@ -1223,7 +1175,7 @@
       ],
       "deroule_rub": "Le contenu",
       "deroule_titre": "Les 10 situations",
-      "avant": "Pour chaque situation : ce qu'il faut savoir, ce qu'on fait, ce qu'on vérifie, et la règle du manifeste.",
+      "avant": "Pour chaque situation : ce qu'il faut savoir, ce que tu demandes, ce que tu vérifies, et le piège à éviter.",
       "deroule": [
         {
           "duree": "1",
@@ -1279,10 +1231,6 @@
       ],
       "pas_pour_qui": [
         "Tu cherches une installation à domicile."
-      ],
-      "regles": [
-        1,
-        4
       ],
       "faq": [
         {
