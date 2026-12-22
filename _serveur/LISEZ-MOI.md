@@ -36,3 +36,13 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 ## Paragraphe prévu pour les mentions légales (à ajouter seulement au branchement)
 
 > **Les emails d'Isaxio Lab.** Quand tu laisses ton prénom et ton email sur lab.isaxio.com (fiche du quiz, liste d'attente des kits, ressources gratuites), ils sont gérés avec Resend, notre outil d'envoi d'emails. Ils servent à t'envoyer ce que tu as demandé, puis quelques emails d'Isaxio Lab, avec ton accord (case à cocher). On les garde jusqu'à ta désinscription. Pour te désinscrire, clique sur le lien en bas de n'importe quel email, ou écris à renaud@isaxio.com.
+
+## Formules et tunnel (22/12/2026) : emails après achat
+
+- `achats.js` : emails après le paiement du cours, du programme, d'un coaching, du pack et du passage au pack (confirmation, lien Meet, questionnaire, lien de rendez-vous). Suivis programmés dans Resend : récap le lendemain du cours (9 h 30), rappel du bonus à J+3 (s'il est encore valable), rappel la veille de chaque live du programme (18 h). Un client qui a acheté le programme ne reçoit plus les relances du programme (elles sont annulées).
+- Resend programme 30 jours au plus : la tâche planifiée du Worker (chaque matin à 7 h UTC, `[triggers]` dans wrangler.toml) rattrape les suivis plus lointains. Propriétés de contact : ACHATS, COURS_DATE, PROMO_IDS, PLANIFIES, FORMULE.
+- Reconnaissance du produit : par l'identifiant du lien Stripe (LIEN_COURS, LIEN_PROGRAMME, LIEN_COACHING, LIEN_PACK, LIEN_PASSAGE dans wrangler.toml), sinon par la date du mercredi (`client_reference_id`), sinon par le montant (99 € avec prénom du bénéficiaire = carte cadeau, sans = coaching).
+- Liens à donner : LIEN_MEET, LIEN_GROUPE, LIEN_RDV, LIEN_FICHE_COURS. Vides = l'email dit « je t'envoie le lien » et Renaud est prévenu.
+- Après un coaching : envoyer la fiche perso, puis `RESEND_API_KEY=… node _serveur/apres-coaching.mjs adresse@client.fr` (offre du pack, seulement si son lien Stripe existe).
+- Le Cercle : formulaire `source=cercle` avec FORMULE (essentiel ou pro). Compter : `RESEND_API_KEY=… node _serveur/compter-cercle.mjs`.
+- Banc d'essai sans rien envoyer : `node _serveur/test-paiements.mjs` (8 paiements simulés et signés, plus la tâche du matin).

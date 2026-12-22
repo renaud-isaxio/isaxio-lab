@@ -14,18 +14,21 @@ async function joue(p, rep, clavier) {
   }
   await p.waitForSelector('#q-res:not([hidden])');
   return p.evaluate(() => ({ nom: document.getElementById('r-nom').textContent, profil: document.getElementById('q-res').dataset.profil,
-    offre: document.querySelector('#r-offre h3')?.textContent, second: document.getElementById('r-second').hidden ? null : document.querySelector('#r-offre2 h3')?.textContent,
+    offre: document.querySelector('#r-offre .nom-o')?.textContent.replace(/\u00a0/g, ' '), cartes: document.querySelectorAll('#q-res .carte').length, toutes: !!document.querySelector('.r-toutes a[href$="#formules"]'), rouges: document.querySelectorAll('#q-res .btn.rouge').length,
     acc: document.querySelector('#r-offre .acc')?.textContent, img: document.getElementById('r-img').getAttribute('src'), prix: document.getElementById('q-res').innerText.match(/\d+\s?€/g) }));
 }
 const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
 // la mesure d'audience est interceptée : rien ne part vraiment pendant le test
 await ctx.route(/umami\.is\/api/, r => r.fulfill({ status: 200, body: '{}' }));
-const att = { 0: ['inquiet', 'La séance individuelle', 'Le cours du mercredi midi'], 1: ['curieux', 'Le cours du mercredi midi', null], 2: ['deborde', 'Le cours du mercredi midi', null], 3: ['accro', 'La séance individuelle', null] };
-for (const k of [0, 1, 2, 3]) { const r = await joue(p, [k, k, k, k, k, k, k, 0]); dis(r.profil === att[k][0] && r.offre === att[k][1] && r.second === att[k][2], `tout ${'ICDA'[k]}, pour toi → ${r.nom} · ${r.offre}${r.second ? ' + ' + r.second : ''} · « ${r.acc || ''} » · prix visibles : ${r.prix}`); }
-let r = await joue(p, [0, 0, 0, 0, 0, 0, 0, 2]); dis(r.offre === 'Le scan IA de ta journée', 'tout I, entreprise → ' + r.offre);
-r = await joue(p, [3, 3, 3, 3, 3, 3, 3, 2]); dis(r.offre === 'Le parcours dirigeant' && r.second === "L'atelier d'équipe", 'tout A, entreprise → ' + r.offre + ' + ' + r.second);
-r = await joue(p, [3, 3, 3, 3, 3, 3, 3, 3]); dis(r.offre === "L'atelier d'équipe" && r.second === 'Le parcours dirigeant', 'tout A, équipe → ' + r.offre + ' + ' + r.second);
-r = await joue(p, [1, 0, 0, 0, 1, 1, 2, 0]); dis(r.profil === 'curieux', 'égalité I 3, C 3, question 1 = C → ' + r.nom);
+// une seule offre recommandée sur les 8 combinaisons profil × couloir (brief du 22/12/2026, §2.3), lien « Voir toutes les formules », un seul bouton principal
+const att = { toi: ['Le coaching individuel', 'Le cours du mercredi midi', 'Le cours du mercredi midi', 'Le programme « Prends l\'IA en main »'],
+              entreprise: ['Le scan IA de ta journée', 'Le scan IA de ta journée', 'Le scan IA de ta journée', 'Le parcours dirigeant'] };
+for (const [c, i8] of [['toi', 0], ['entreprise', 2], ['equipe', 3]]) for (const k of [0, 1, 2, 3]) {
+  const r = await joue(p, [k, k, k, k, k, k, k, i8]); const voulu = att[c === 'toi' ? 'toi' : 'entreprise'][k];
+  dis(r.profil === ['inquiet', 'curieux', 'deborde', 'accro'][k] && r.offre === voulu && r.cartes === 1 && r.toutes && r.rouges === 1,
+      `${r.nom}, ${c} → ${r.offre} (${r.cartes} carte, ${r.rouges} bouton principal) · « ${r.acc || ''} » · prix visibles : ${r.prix}`);
+}
+let r = await joue(p, [1, 0, 0, 0, 1, 1, 2, 0]); dis(r.profil === 'curieux', 'égalité I 3, C 3, question 1 = C → ' + r.nom);
 r = await joue(p, [0, 1, 1, 1, 0, 0, 2, 0]); dis(r.profil === 'inquiet', 'égalité I 3, C 3, question 1 = I → ' + r.nom);
 r = await joue(p, [2, 0, 0, 0, 1, 1, 1, 0]); dis(r.profil === 'inquiet', 'égalité I 3, C 3, question 1 = D (hors égalité) → ' + r.nom + ' (premier profil à égalité rencontré)');
 r = await joue(p, [1, 1, 1, 1, 1, 1, 1, 1], true); dis(r.profil === 'curieux', 'au clavier seulement (flèches, Entrée) → ' + r.nom);

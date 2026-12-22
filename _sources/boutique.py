@@ -56,7 +56,7 @@ def fabrique(R, o_, K, offres, CFG, PRIX, SITE):
     {faq(faq_b)}
   </section>
   <section class="page bloc" data-bloc>
-    <div class="o-suite" data-m><a class="btn clair" href="{rc}seance/" data-umami-event="boutique-seance">{T("Tu préfères qu'on le fasse ensemble ? Une séance rien que pour toi, 59 €.")} {FL}</a></div>
+    <div class="o-suite" data-m><a class="btn clair" href="{rc}coaching/" data-umami-event="boutique-coaching">{T("Tu préfères qu'on le fasse ensemble ? Un coaching rien que pour toi, 59 €.")} {FL}</a></div>
   </section>'''
     ecris("/boutique/", rc, "La boutique · des guides pour avancer seul avec l'IA · Isaxio Lab",
           "Un guide pour les pros, un kit pour protéger tes parents, une carte cadeau. Des guides faits pour la vraie vie.", corps)

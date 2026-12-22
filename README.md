@@ -42,3 +42,11 @@ Le formulaire commun (`catalogue.js`) envoie en JSON vers `FORM_ENDPOINT` : `sou
 - Témoignages : `_content/temoignages.json`. Rien ne s'affiche avant 3 vrais témoignages (avec accord écrit).
 - Emails : `_serveur/` (fonction serveur Resend, séquence de bienvenue, boutique). Voir `_serveur/LISEZ-MOI.md`.
 - Le modèle de carte cadeau est sorti du site : `_modeles/carte-cadeau-modele.html`.
+
+## Formules et tunnel de vente (22/12/2026)
+
+- Règle d'or des prix : un prix n'apparaît que s'il correspond au lien Stripe en place. Dans `_content/offres.json`, chaque offre a `prix` (la nouvelle grille), `prix_actuel_affiche` (le prix du lien actuel) et `lien_stripe`. Tant que `lien_stripe` est vide, le site affiche `prix_actuel_affiche` (cours 20 €, coaching 59 €, carte cadeau 59 €) ou, sans lien du tout, « Écris-moi en privé pour réserver ». Basculer une offre = coller son lien dans `lien_stripe`, puis `python3 _sources/construire.py .`.
+- Nouvelles pages : `/programme/` (4 semaines), `/coaching/` (ex-`/seance/`, qui y renvoie), `/cercle/` (liste d'attente, hors menu), pages merci `/merci/cours|programme|coaching|cadeau/` (noindex, hors plan du site). Fabriquées par `_sources/tunnel.py` et `catalogue.py`.
+- Dates du programme : `programme.session.dates_validees` à true pour les afficher (et produire le fichier .ics). Bonus : `programme.bonus.date_limite` (AAAA-MM-JJ), le bonus disparaît tout seul après cette date.
+- `programme/infos.json` est lu par le Worker (dates, bonus, lien du passage au pack).
+- Contrôles : `controles.py` vérifie aussi la règle d'or, un seul bouton principal par page, les redirections et les pages merci. `test-quiz.mjs` joue les 8 combinaisons profil × couloir (une seule offre recommandée).

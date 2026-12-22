@@ -69,11 +69,9 @@
       s.textContent = i + 1; d.textContent = c; li.appendChild(s); li.appendChild(d); ol.appendChild(li);
     });
     $('r-action').textContent = P.action;
-    var ids = P.offres[couloir] || [];
-    var o1 = $('r-offre'), o2 = $('r-offre2'); o1.textContent = ''; o2.textContent = '';
+    var ids = P.offres[couloir] || [];   // une seule offre recommandée (brief du 22/12/2026)
+    var o1 = $('r-offre'); o1.textContent = '';
     if (ids[0]) o1.appendChild(carte(ids[0], L));
-    $('r-second').hidden = !ids[1];
-    if (ids[1]) o2.appendChild(carte(ids[1], L));
     var img = '../media/ressources/quiz-profil-' + P.cle + '.png';
     $('r-fiche').href = '../media/ressources/fiche-profil-' + P.cle + '.pdf'; $('r-fiche-nom').textContent = '« ' + P.nom + ' »';
     $('r-img').src = img; $('r-img').alt = 'Image de partage : je suis ' + P.nom + ' face à l\'IA';

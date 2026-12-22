@@ -101,3 +101,8 @@
     maj();
   });
 })();
+// bonus du programme : disparaît tout seul après sa date limite (data-fin = dernier jour valable, AAAA-MM-JJ)
+(function () {
+  var t = new Date(), auj = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  document.querySelectorAll('[data-fin]').forEach(function (e) { if (auj > e.getAttribute('data-fin')) e.remove(); });
+})();

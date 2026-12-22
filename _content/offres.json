@@ -1,1297 +1,1668 @@
 {
-  "_lisez_moi": "Source unique des offres et des ressources de lab.isaxio.com. Les pages et les cartes de l'accueil sont fabriquées à partir de ce fichier par _sources/construire.py. Statuts : live (publié et lié), waitlist (publié avec formulaire), draft (page construite, non liée, hors sitemap). Les prix internes ne sont pas ici : ils sont dans _content/prix-internes.json, qui reste sur l'ordinateur de Renaud. Un prix ne s'affiche que si afficher_prix vaut true ET que cta_paiement.url est rempli.",
-  "offres": [
+ "_lisez_moi": "Source unique des offres et des ressources de lab.isaxio.com. Les pages et les cartes de l'accueil sont fabriquées à partir de ce fichier par _sources/construire.py. Statuts : live (publié et lié), waitlist (publié avec formulaire), draft (page construite, non liée, hors sitemap). Les prix internes ne sont pas ici : ils sont dans _content/prix-internes.json, qui reste sur l'ordinateur de Renaud. Un prix ne s'affiche que si afficher_prix vaut true ET que cta_paiement.url est rempli.",
+ "offres": [
+  {
+   "id": "quiz",
+   "fiche": "R2",
+   "type": "ressource",
+   "couloir": "commun",
+   "statut": "live",
+   "page": "/quiz/",
+   "nom": "Quel est ton profil face à l'IA ?",
+   "nom_carte": "Le quiz",
+   "promesse": "En 2 minutes, savoir où tu en es avec l'IA et par quoi commencer.",
+   "sous_titre": "8 questions, 2 minutes, aucun piège.",
+   "format": "8 questions, 2 minutes",
+   "pour_qui": [
+    "Tout le monde"
+   ],
+   "pas_pour_qui": [],
+   "afficher_prix": false,
+   "cta": {
+    "type": "page",
+    "label": "Faire le quiz",
+    "url": "/quiz/"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "faq": []
+  },
+  {
+   "id": "checklist-donnees",
+   "fiche": "R3",
+   "type": "ressource",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/gratuit/#donnees",
+   "ancre": "donnees",
+   "fichier": "checklist-donnees",
+   "nom": "3 questions avant de confier quelque chose à une IA",
+   "nom_carte": "La checklist données",
+   "promesse": "Trois questions à te poser avant de confier une info à une IA.",
+   "format": "Une page à imprimer",
+   "afficher_prix": false,
+   "cta": {
+    "type": "page",
+    "label": "Lire la checklist",
+    "url": "/gratuit/#donnees"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "checklist": {
+    "titre": "3 questions avant de confier quelque chose à une IA",
+    "intro": "",
+    "points": [
+     {
+      "t": "Est-ce que je le donnerais à un inconnu ?",
+      "d": "Santé, argent, mots de passe, papiers d'identité, infos sur un client ou un collègue : tu ne les colles pas tels quels."
+     },
+     {
+      "t": "Est-ce que je peux enlever les noms ?",
+      "d": "Remplace les noms, adresses et numéros par « Monsieur X », « l'entreprise », « le montant ». La réponse sera tout aussi bonne."
+     },
+     {
+      "t": "Est-ce que l'outil garde mes conversations ?",
+      "d": "La plupart des assistants grand public ont un réglage de confidentialité qui dit si tes échanges servent à améliorer le modèle. Va le voir une fois, et décide."
+     }
+    ],
+    "apres": "Au travail, une question de plus : qu'est-ce qui est autorisé chez nous ? Si personne ne sait, c'est le moment d'écrire une charte.",
+    "pied": "Isaxio Lab · lab.isaxio.com",
+    "retenir": "Dans le doute, tu ne le colles pas."
+   },
+   "faq": []
+  },
+  {
+   "id": "checklist-voix",
+   "fiche": "R4",
+   "type": "ressource",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/gratuit/#voix",
+   "ancre": "voix",
+   "fichier": "checklist-voix",
+   "nom": "La voix d'un proche au téléphone ? 5 réflexes",
+   "nom_carte": "La checklist voix clonée",
+   "promesse": "Cinq réflexes contre l'arnaque à la voix clonée. À envoyer à tes parents.",
+   "format": "Une page à imprimer",
+   "afficher_prix": false,
+   "cta": {
+    "type": "page",
+    "label": "Lire les 5 réflexes",
+    "url": "/gratuit/#voix"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "checklist": {
+    "titre": "La voix d'un proche au téléphone ? 5 réflexes",
+    "intro": "Aujourd'hui, quelques secondes d'enregistrement suffisent pour imiter une voix. L'arnaque au « proche en détresse » existe depuis longtemps. L'IA la rend juste plus crédible.",
+    "points": [
+     {
+      "t": "Urgence + argent = stop.",
+      "d": "Un proche qui pleure, une caution, un accident, un virement « tout de suite » : c'est le scénario classique."
+     },
+     {
+      "t": "Raccroche et rappelle.",
+      "d": "Appelle la personne sur le numéro enregistré dans ton téléphone, pas sur celui qui vient de t'appeler."
+     },
+     {
+      "t": "Choisis un mot de passe familial avec tes proches.",
+      "d": "Un mot que vous êtes seuls à connaître. Si la voix ne le connaît pas, ce n'est pas ton proche."
+     },
+     {
+      "t": "Ne donne jamais un code reçu par SMS.",
+      "d": "Même à quelqu'un qui dit appeler de ta banque."
+     },
+     {
+      "t": "Signale.",
+      "d": "Un SMS frauduleux se transfère gratuitement au 33700. Pour un diagnostic et de l'aide : la plateforme 17Cyber (cybermalveillance.gouv.fr). Si de l'argent est parti, appelle ta banque tout de suite et porte plainte."
+     }
+    ],
+    "apres": "",
+    "pied": "Isaxio Lab · lab.isaxio.com",
+    "retenir": "On raccroche, et on rappelle."
+   },
+   "faq": []
+  },
+  {
+   "id": "checklist-jouet",
+   "fiche": "R5",
+   "type": "ressource",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/gratuit/#jouet",
+   "ancre": "jouet",
+   "fichier": "checklist-jouet",
+   "nom": "Un jouet qui parle avec l'IA ? 5 questions avant d'acheter",
+   "nom_carte": "La checklist jouet",
+   "promesse": "Cinq questions à poser avant d'offrir un jouet qui parle à ton enfant.",
+   "format": "Une page à imprimer",
+   "afficher_prix": false,
+   "cta": {
+    "type": "page",
+    "label": "Lire les 5 questions",
+    "url": "/gratuit/#jouet"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "checklist": {
+    "titre": "Un jouet qui parle avec l'IA ? 5 questions avant d'acheter",
+    "intro": "",
+    "points": [
+     {
+      "t": "Quand est-ce que le micro écoute ?",
+      "d": "Seulement quand on appuie sur un bouton, ou tout le temps ?"
+     },
+     {
+      "t": "Où vont les conversations de ton enfant ?",
+      "d": "Cherche les mots « données » ou « enregistrements » dans la notice ou l'appli. Peux-tu les supprimer ?"
+     },
+     {
+      "t": "Y a-t-il un espace parent ?",
+      "d": "Pour voir ce qui a été dit et fixer des limites."
+     },
+     {
+      "t": "Est-ce qu'il marche sans internet ?",
+      "d": "Un jouet qui fonctionne hors connexion envoie moins de choses ailleurs."
+     },
+     {
+      "t": "Que répond-il à une question d'adulte ?",
+      "d": "Teste-le toi-même avant de l'offrir. Pose-lui les questions que ton enfant posera."
+     }
+    ],
+    "apres": "",
+    "pied": "Isaxio Lab · lab.isaxio.com",
+    "retenir": "Tu le testes avant de l'offrir."
+   },
+   "faq": []
+  },
+  {
+   "id": "kits",
+   "fiche": "R6, P5 à P8",
+   "type": "ressource",
+   "couloir": "toi",
+   "statut": "waitlist",
+   "page": "/kits/",
+   "nom": "Des kits pour des situations de la vraie vie",
+   "nom_carte": "Les kits, bientôt",
+   "promesse": "Quatre kits en préparation. Dis-nous lequel tu veux en premier.",
+   "sous_titre": "Des kits pour des situations de la vraie vie. Pour chacune : ce que tu demandes, ce que tu vérifies, et le piège à éviter.",
+   "format": "Liste d'attente",
+   "afficher_prix": false,
+   "cta": {
+    "type": "page",
+    "label": "Choisir mon kit",
+    "url": "/kits/"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "kits": [
     {
-      "id": "quiz",
-      "fiche": "R2",
-      "type": "ressource",
-      "couloir": "commun",
-      "statut": "live",
-      "page": "/quiz/",
-      "nom": "Quel est ton profil face à l'IA ?",
-      "nom_carte": "Le quiz",
-      "promesse": "En 2 minutes, savoir où tu en es avec l'IA et par quoi commencer.",
-      "sous_titre": "8 questions, 2 minutes, aucun piège.",
-      "format": "8 questions, 2 minutes",
-      "pour_qui": [
-        "Tout le monde"
-      ],
-      "pas_pour_qui": [],
-      "afficher_prix": false,
-      "cta": {
-        "type": "page",
-        "label": "Faire le quiz",
-        "url": "/quiz/"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "faq": []
+     "id": "papiers",
+     "nom": "L'IA pour tes papiers",
+     "exemples": [
+      "Comprendre un courrier administratif",
+      "Comparer deux devis",
+      "Contester une facture"
+     ]
     },
     {
-      "id": "checklist-donnees",
-      "fiche": "R3",
-      "type": "ressource",
-      "couloir": "toi",
-      "statut": "live",
-      "page": "/gratuit/#donnees",
-      "ancre": "donnees",
-      "fichier": "checklist-donnees",
-      "nom": "3 questions avant de confier quelque chose à une IA",
-      "nom_carte": "La checklist données",
-      "promesse": "Trois questions à te poser avant de confier une info à une IA.",
-      "format": "Une page à imprimer",
-      "afficher_prix": false,
-      "cta": {
-        "type": "page",
-        "label": "Lire la checklist",
-        "url": "/gratuit/#donnees"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "checklist": {
-        "titre": "3 questions avant de confier quelque chose à une IA",
-        "intro": "",
-        "points": [
-          {
-            "t": "Est-ce que je le donnerais à un inconnu ?",
-            "d": "Santé, argent, mots de passe, papiers d'identité, infos sur un client ou un collègue : tu ne les colles pas tels quels."
-          },
-          {
-            "t": "Est-ce que je peux enlever les noms ?",
-            "d": "Remplace les noms, adresses et numéros par « Monsieur X », « l'entreprise », « le montant ». La réponse sera tout aussi bonne."
-          },
-          {
-            "t": "Est-ce que l'outil garde mes conversations ?",
-            "d": "La plupart des assistants grand public ont un réglage de confidentialité qui dit si tes échanges servent à améliorer le modèle. Va le voir une fois, et décide."
-          }
-        ],
-        "apres": "Au travail, une question de plus : qu'est-ce qui est autorisé chez nous ? Si personne ne sait, c'est le moment d'écrire une charte.",
-        "pied": "Isaxio Lab · lab.isaxio.com",
-        "retenir": "Dans le doute, tu ne le colles pas."
-      },
-      "faq": []
+     "id": "enfants",
+     "nom": "L'IA et tes enfants",
+     "exemples": [
+      "Aider aux devoirs sans faire à la place",
+      "Parler des compagnons IA avec un ado",
+      "Choisir un jouet qui parle"
+     ]
     },
     {
-      "id": "checklist-voix",
-      "fiche": "R4",
-      "type": "ressource",
-      "couloir": "toi",
-      "statut": "live",
-      "page": "/gratuit/#voix",
-      "ancre": "voix",
-      "fichier": "checklist-voix",
-      "nom": "La voix d'un proche au téléphone ? 5 réflexes",
-      "nom_carte": "La checklist voix clonée",
-      "promesse": "Cinq réflexes contre l'arnaque à la voix clonée. À envoyer à tes parents.",
-      "format": "Une page à imprimer",
-      "afficher_prix": false,
-      "cta": {
-        "type": "page",
-        "label": "Lire les 5 réflexes",
-        "url": "/gratuit/#voix"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "checklist": {
-        "titre": "La voix d'un proche au téléphone ? 5 réflexes",
-        "intro": "Aujourd'hui, quelques secondes d'enregistrement suffisent pour imiter une voix. L'arnaque au « proche en détresse » existe depuis longtemps. L'IA la rend juste plus crédible.",
-        "points": [
-          {
-            "t": "Urgence + argent = stop.",
-            "d": "Un proche qui pleure, une caution, un accident, un virement « tout de suite » : c'est le scénario classique."
-          },
-          {
-            "t": "Raccroche et rappelle.",
-            "d": "Appelle la personne sur le numéro enregistré dans ton téléphone, pas sur celui qui vient de t'appeler."
-          },
-          {
-            "t": "Choisis un mot de passe familial avec tes proches.",
-            "d": "Un mot que vous êtes seuls à connaître. Si la voix ne le connaît pas, ce n'est pas ton proche."
-          },
-          {
-            "t": "Ne donne jamais un code reçu par SMS.",
-            "d": "Même à quelqu'un qui dit appeler de ta banque."
-          },
-          {
-            "t": "Signale.",
-            "d": "Un SMS frauduleux se transfère gratuitement au 33700. Pour un diagnostic et de l'aide : la plateforme 17Cyber (cybermalveillance.gouv.fr). Si de l'argent est parti, appelle ta banque tout de suite et porte plainte."
-          }
-        ],
-        "apres": "",
-        "pied": "Isaxio Lab · lab.isaxio.com",
-        "retenir": "On raccroche, et on rappelle."
-      },
-      "faq": []
+     "id": "parents",
+     "nom": "Protéger tes parents",
+     "exemples": [
+      "La voix clonée au téléphone",
+      "Les faux SMS : colis, amende, compte bloqué",
+      "La conversation à avoir avec eux, sans les vexer"
+     ]
     },
     {
-      "id": "checklist-jouet",
-      "fiche": "R5",
-      "type": "ressource",
-      "couloir": "toi",
-      "statut": "live",
-      "page": "/gratuit/#jouet",
-      "ancre": "jouet",
-      "fichier": "checklist-jouet",
-      "nom": "Un jouet qui parle avec l'IA ? 5 questions avant d'acheter",
-      "nom_carte": "La checklist jouet",
-      "promesse": "Cinq questions à poser avant d'offrir un jouet qui parle à ton enfant.",
-      "format": "Une page à imprimer",
-      "afficher_prix": false,
-      "cta": {
-        "type": "page",
-        "label": "Lire les 5 questions",
-        "url": "/gratuit/#jouet"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "checklist": {
-        "titre": "Un jouet qui parle avec l'IA ? 5 questions avant d'acheter",
-        "intro": "",
-        "points": [
-          {
-            "t": "Quand est-ce que le micro écoute ?",
-            "d": "Seulement quand on appuie sur un bouton, ou tout le temps ?"
-          },
-          {
-            "t": "Où vont les conversations de ton enfant ?",
-            "d": "Cherche les mots « données » ou « enregistrements » dans la notice ou l'appli. Peux-tu les supprimer ?"
-          },
-          {
-            "t": "Y a-t-il un espace parent ?",
-            "d": "Pour voir ce qui a été dit et fixer des limites."
-          },
-          {
-            "t": "Est-ce qu'il marche sans internet ?",
-            "d": "Un jouet qui fonctionne hors connexion envoie moins de choses ailleurs."
-          },
-          {
-            "t": "Que répond-il à une question d'adulte ?",
-            "d": "Teste-le toi-même avant de l'offrir. Pose-lui les questions que ton enfant posera."
-          }
-        ],
-        "apres": "",
-        "pied": "Isaxio Lab · lab.isaxio.com",
-        "retenir": "Tu le testes avant de l'offrir."
-      },
-      "faq": []
-    },
-    {
-      "id": "kits",
-      "fiche": "R6, P5 à P8",
-      "type": "ressource",
-      "couloir": "toi",
-      "statut": "waitlist",
-      "page": "/kits/",
-      "nom": "Des kits pour des situations de la vraie vie",
-      "nom_carte": "Les kits, bientôt",
-      "promesse": "Quatre kits en préparation. Dis-nous lequel tu veux en premier.",
-      "sous_titre": "Des kits pour des situations de la vraie vie. Pour chacune : ce que tu demandes, ce que tu vérifies, et le piège à éviter.",
-      "format": "Liste d'attente",
-      "afficher_prix": false,
-      "cta": {
-        "type": "page",
-        "label": "Choisir mon kit",
-        "url": "/kits/"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "kits": [
-        {
-          "id": "papiers",
-          "nom": "L'IA pour tes papiers",
-          "exemples": [
-            "Comprendre un courrier administratif",
-            "Comparer deux devis",
-            "Contester une facture"
-          ]
-        },
-        {
-          "id": "enfants",
-          "nom": "L'IA et tes enfants",
-          "exemples": [
-            "Aider aux devoirs sans faire à la place",
-            "Parler des compagnons IA avec un ado",
-            "Choisir un jouet qui parle"
-          ]
-        },
-        {
-          "id": "parents",
-          "nom": "Protéger tes parents",
-          "exemples": [
-            "La voix clonée au téléphone",
-            "Les faux SMS : colis, amende, compte bloqué",
-            "La conversation à avoir avec eux, sans les vexer"
-          ]
-        },
-        {
-          "id": "entretien",
-          "nom": "Préparer un entretien avec l'IA",
-          "exemples": [
-            "Décortiquer une offre d'emploi",
-            "Adapter son CV sans mentir",
-            "S'entraîner à l'oral avec la voix"
-          ]
-        }
-      ],
-      "question": "Lequel veux-tu en premier ?",
-      "bouton_formulaire": "Préviens-moi à la sortie",
-      "merci": "Merci. Le kit qui récolte le plus de demandes sort en premier. Tu seras prévenu.",
-      "faq": []
-    },
-    {
-      "id": "cours-mercredi",
-      "fiche": "P1",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "live",
-      "page": "/ia-au-quotidien/",
-      "page_existante": true,
-      "nom": "Le cours du mercredi midi",
-      "nom_carte": "Le cours du mercredi midi",
-      "rubrique": "En groupe",
-      "promesse": "Une heure en visio pour comprendre l'IA et s'en servir au quotidien, sans rien installer.",
-      "format": "1 h en visio, le mercredi de 12 h à 13 h",
-      "points_carte": [
-        "Pour débutants, on part de zéro",
-        "Savoir poser une question utile",
-        "Repérer les erreurs et les arnaques"
-      ],
-      "prix_interne": 20,
-      "prix_unite": "la séance",
-      "afficher_prix": true,
-      "cta": {
-        "type": "page",
-        "label": "Choisir mon mercredi",
-        "url": "/ia-au-quotidien/"
-      },
-      "cta_paiement": {
-        "label": "Choisir mon mercredi",
-        "url": "/ia-au-quotidien/"
-      },
-      "accroche_quiz": {
-        "D": "Une heure, pas plus."
-      },
-      "faq": [],
-      "badge": "Pour commencer",
-      "recois_carte": "Une heure en direct et tes questions dans le chat.",
-      "en_avant": true
-    },
-    {
-      "id": "seance",
-      "fiche": "P2",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "live",
-      "page": "/seance/",
-      "nom": "Une heure rien que pour toi",
-      "nom_carte": "La séance individuelle",
-      "rubrique": "En individuel",
-      "promesse": "Une heure rien que pour toi, sur ta vie, tes outils et tes questions.",
-      "sous_titre": "On part de ta vie, de tes outils et de tes questions. Tu repars avec trois usages qui marchent et une fiche pour t'en souvenir.",
-      "format": "1 h en visio",
-      "points_carte": [
-        "Tes questions, pas celles des autres",
-        "Sur ton téléphone ou ton ordinateur",
-        "Une fiche récap envoyée le lendemain"
-      ],
-      "benefices": [
-        "Tes questions, pas celles des autres",
-        "Sur ton téléphone ou ton ordinateur",
-        "Une fiche récap envoyée le lendemain"
-      ],
-      "deroule_titre": "Une heure, quatre temps",
-      "deroule": [
-        {
-          "duree": "10 min",
-          "t": "On regarde ta semaine type."
-        },
-        {
-          "duree": "30 min",
-          "t": "On installe ensemble trois usages sur tes vrais outils, en partage d'écran."
-        },
-        {
-          "duree": "15 min",
-          "t": "Ce qu'il faut vérifier, ce qu'on ne lui donne jamais, et tes questions."
-        },
-        {
-          "duree": "5 min",
-          "t": "On écrit ta fiche."
-        }
-      ],
-      "avant": "Avant la séance, tu réponds à trois questions : ce que tu veux faire avec l'IA, ce qui t'inquiète, et l'appareil que tu utilises.",
-      "recois": [
-        "Ta fiche « Ton IA à toi » par email sous 24 h : tes trois usages, tes demandes types, tes trois repères perso.",
-        "Une question par email possible pendant 7 jours."
-      ],
-      "pour_qui": [
-        "Tu veux avancer sur ta situation à toi, que tu sois particulier, salarié ou indépendant.",
-        "Tu n'oses pas poser tes questions en groupe."
-      ],
-      "pas_pour_qui": [
-        "Tu veux un cours théorique. Le cours du mercredi midi est fait pour ça.",
-        "Tu cherches une installation technique à domicile."
-      ],
-      "afficher_prix": true,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé pour réserver",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "Réserver ma séance",
-        "url": ""
-      },
-      "carte_bouton": "Voir la séance",
-      "accroche_quiz": {
-        "I": "À ton rythme, rien que toi et moi.",
-        "A": "On part de tes vrais dossiers."
-      },
-      "faq": [
-        {
-          "q": "Je ne suis pas à l'aise avec l'informatique ?",
-          "r": "C'est justement pour toi. On va à ton rythme."
-        },
-        {
-          "q": "Il faut un abonnement payant à une IA ?",
-          "r": "Non. On commence avec les versions gratuites."
-        },
-        {
-          "q": "Je peux venir à deux ?",
-          "r": "Oui, si vous êtes tous les deux devant le même écran."
-        }
-      ],
-      "prix_interne": 59,
-      "prix_unite": "la séance",
-      "badge": "Rien que pour toi",
-      "recois_carte": "Ta fiche « Ton IA à toi » par email sous 24 h.",
-      "etiquette": "En individuel · 1 h en visio",
-      "titre_surligne": "Une heure [rien que pour toi]",
-      "bulles": [
-        "En groupe, je n'ose pas poser mes questions.",
-        "On a passé une heure sur mes vrais papiers. J'ai ma fiche sur le frigo."
-      ],
-      "sauras": [
-        "Te servir de l'IA sur tes vrais papiers et tes vrais mails",
-        "Avoir 3 usages installés sur ton téléphone ou ton ordinateur",
-        "Savoir quoi vérifier avant de lui faire confiance",
-        "Repartir avec ta fiche perso, à garder sous la main"
-      ]
-    },
-    {
-      "id": "cadeau",
-      "fiche": "P3",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "live",
-      "page": "/cadeau/",
-      "nom": "Offre l'IA à tes parents",
-      "nom_carte": "La carte cadeau",
-      "rubrique": "À offrir",
-      "promesse": "Offre à tes parents une heure pour apprivoiser l'IA, et éviter les arnaques.",
-      "sous_titre": "Une heure en visio, à leur rythme, pour comprendre l'IA, s'en servir et ne pas se faire avoir par les arnaques.",
-      "format": "1 h en visio, à réserver dans les 12 mois",
-      "points_carte": [
-        "À leur rythme, sans jargon",
-        "Les bons réflexes contre la voix clonée et les faux SMS",
-        "Une fiche récap à garder près du téléphone"
-      ],
-      "benefices": [
-        "À leur rythme, sans jargon",
-        "Les bons réflexes contre la voix clonée et les faux SMS",
-        "Une fiche récap à garder près du téléphone"
-      ],
-      "deroule_titre": "Comment ça marche",
-      "deroule": [
-        {
-          "duree": "1",
-          "t": "Tu commandes."
-        },
-        {
-          "duree": "2",
-          "t": "Tu reçois la carte à offrir."
-        },
-        {
-          "duree": "3",
-          "t": "Ils réservent quand ils veulent dans les 12 mois."
-        }
-      ],
-      "recois": [
-        "Une carte en PDF au nom de la personne à qui tu l'offres, avec un code. Elle est valable 12 mois.",
-        "Pour eux, une heure en visio, où on prend plus de temps sur les arnaques.",
-        "Pour eux, la checklist voix clonée, à garder près du téléphone."
-      ],
-      "pour_qui": [
-        "Tu t'inquiètes pour tes parents ou tes grands-parents face à l'IA et aux arnaques.",
-        "Tes parents sont curieux, mais personne n'a pris le temps de leur montrer."
-      ],
-      "pas_pour_qui": [
-        "Tu cherches une installation technique à domicile."
-      ],
-      "afficher_prix": true,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé pour l'offrir",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "Offrir la carte",
-        "url": ""
-      },
-      "carte_bouton": "Voir la carte cadeau",
-      "lien_ressource": {
-        "texte": "En attendant, envoie-leur la checklist gratuite : la voix d'un proche au téléphone, 5 réflexes.",
-        "label": "Lire les 5 réflexes",
-        "url": "/gratuit/#voix"
-      },
-      "faq": [
-        {
-          "q": "Comment ils réservent ?",
-          "r": "Par email ou par téléphone, quand ils veulent. La date de fin est écrite sur la carte."
-        },
-        {
-          "q": "Ils ne sont pas à l'aise avec l'informatique ?",
-          "r": "C'est justement pour eux. On va à leur rythme."
-        },
-        {
-          "q": "Il leur faut un abonnement payant à une IA ?",
-          "r": "Non. On commence avec les versions gratuites."
-        }
-      ],
-      "deroule_rub": "La carte",
-      "prix_interne": 59,
-      "prix_unite": "la carte",
-      "badge": "À offrir",
-      "recois_carte": "Une carte en PDF à son nom, valable 12 mois.",
-      "etiquette": "À offrir · 1 h en visio",
-      "titre_surligne": "Offre l'IA [à tes parents]",
-      "bulles": [
-        "Mon père clique sur tous les liens qu'on lui envoie.",
-        "Il raccroche, il rappelle, et il me pose ses questions sur l'IA."
-      ],
-      "sauras": [
-        "Pour eux : comprendre ce qu'est l'IA, sans jargon",
-        "Repérer une voix clonée ou un faux SMS",
-        "Utiliser la dictée vocale et un assistant simple",
-        "Savoir qui appeler si c'est arrivé"
-      ]
-    },
-    {
-      "id": "scan",
-      "fiche": "E1",
-      "type": "offre",
-      "couloir": "entreprise",
-      "statut": "live",
-      "page": "/dirigeants/#scan",
-      "ancre": "scan",
-      "nom": "15 minutes pour voir ce que l'IA changerait chez toi",
-      "nom_carte": "Le scan IA de ta journée",
-      "rubrique": "Pour commencer",
-      "en_avant": true,
-      "offert": true,
-      "promesse": "En 15 minutes, on repère deux endroits où l'IA te ferait gagner du temps cette semaine.",
-      "sous_titre": "Offert, sans engagement. On regarde ta journée, on repère deux usages, et tu repars avec.",
-      "format": "15 min, offert",
-      "points_carte": [
-        "On regarde ta journée type",
-        "Deux usages possibles tout de suite",
-        "Un compte rendu envoyé le jour même"
-      ],
-      "benefices": [
-        "On ne te vend rien pendant ces 15 minutes",
-        "Deux usages concrets, possibles tout de suite",
-        "Un compte rendu de 5 lignes, envoyé le jour même"
-      ],
-      "deroule_titre": "Les 15 minutes",
-      "deroule": [
-        {
-          "duree": "1 min",
-          "t": "On pose le cadre : on regarde ta journée, on ne te vend rien."
-        },
-        {
-          "duree": "5 min",
-          "t": "Tu nous racontes une journée type. Ce qui te prend du temps, ce que tu détestes faire."
-        },
-        {
-          "duree": "3 min",
-          "t": "On regarde qui s'en sert déjà chez toi, ouvertement ou en douce."
-        },
-        {
-          "duree": "4 min",
-          "t": "On te rend deux usages concrets, possibles tout de suite, et ce qu'il ne faut surtout pas confier à une IA dans ton activité."
-        },
-        {
-          "duree": "2 min",
-          "t": "Si tu veux qu'on installe ça avec toi, on te dit ce qui existe. Tu décides."
-        }
-      ],
-      "pour_qui": [
-        "Tu diriges une petite entreprise, tu es à ton compte ou tu encadres une équipe."
-      ],
-      "pas_pour_qui": [
-        "Tu es dans une grande entreprise qui passe par un appel d'offres."
-      ],
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_reservation": {
-        "label": "Réserver mes 15 minutes",
-        "config": "SCAN_URL"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "carte_bouton": "Voir le scan",
-      "accroche_quiz": "15 minutes, offertes, pour regarder ta journée.",
-      "faq": [],
-      "badge": "Offert",
-      "recois_carte": "Un compte rendu envoyé le jour même.",
-      "etiquette": "Pour les dirigeants · 15 min offertes",
-      "titre_surligne": "15 minutes pour voir ce que l'IA [changerait chez toi]",
-      "bulles": [
-        "Mes salariés s'en servent en douce, et je ne sais pas ce qu'ils y mettent.",
-        "On a nos règles écrites. Chacun sait ce qu'il peut confier à l'IA."
-      ]
-    },
-    {
-      "id": "parcours-dirigeant",
-      "fiche": "E2",
-      "type": "offre",
-      "couloir": "entreprise",
-      "statut": "live",
-      "page": "/dirigeants/",
-      "nom": "Le parcours dirigeant",
-      "nom_carte": "Le parcours dirigeant",
-      "rubrique": "En individuel",
-      "promesse": "En un mois, l'IA installée dans ta façon de travailler, avec des règles claires pour toi et ton équipe.",
-      "sous_titre": "Quatre séances pour que l'IA travaille pour toi, pas l'inverse.",
-      "format": "4 séances de 1 h 30",
-      "points_carte": [
-        "Sur tes vrais dossiers, pas sur des exemples",
-        "Des règles claires pour toi et ton équipe",
-        "Un plan à 90 jours que tu peux tenir"
-      ],
-      "benefices": [
-        "Sur tes vrais dossiers, pas sur des exemples",
-        "Des règles claires pour toi et ton équipe",
-        "Un plan à 90 jours que tu peux tenir"
-      ],
-      "deroule_titre": "Les quatre séances",
-      "deroule": [
-        {
-          "duree": "Séance 1",
-          "t": "Ta journée, tes trois irritants, ce que tu fais déjà."
-        },
-        {
-          "duree": "Séance 2",
-          "t": "On installe deux usages sur tes vrais dossiers."
-        },
-        {
-          "duree": "Séance 3",
-          "t": "Tes règles. Ce qu'on confie, ce qu'on ne confie pas, qui valide. Première version de ta mini-charte."
-        },
-        {
-          "duree": "Séance 4",
-          "t": "Bilan, plan à 90 jours, et ce qu'un assistant comme Axio pourrait prendre en charge."
-        }
-      ],
-      "recois": [
-        "La carte de tes usages.",
-        "Ta mini-charte.",
-        "Ton plan à 90 jours."
-      ],
-      "option": "Et si tu veux continuer après les quatre séances, il y a un suivi mensuel en option.",
-      "pour_qui": [
-        "Tu diriges une petite entreprise ou tu es à ton compte.",
-        "Tu veux te servir de l'IA dans ton travail, et savoir quoi dire à ton équipe."
-      ],
-      "pas_pour_qui": [
-        "Tu es dans une grande entreprise qui passe par un appel d'offres."
-      ],
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "carte_bouton": "Voir le parcours",
-      "accroche_quiz": "Quatre séances, sur tes vrais dossiers.",
-      "faq": [
-        {
-          "q": "J'ai déjà ChatGPT, ça sert à quoi ?",
-          "r": "ChatGPT est un outil. Le parcours, c'est savoir quoi lui confier, comment vérifier, et comment en parler à ton équipe."
-        },
-        {
-          "q": "Mes données clients ?",
-          "r": "C'est la séance 3. On fixe ensemble ce qui ne sort jamais."
-        },
-        {
-          "q": "En visio ou sur place ?",
-          "r": "En visio. Sur place possible en Île-de-France."
-        }
-      ],
-      "badge": "Sur 1 mois",
-      "recois_carte": "Ta carte des usages, ta mini-charte, ton plan à 90 jours.",
-      "sauras": [
-        "Savoir où l'IA te fait gagner du temps dans ta journée",
-        "Installer deux usages concrets sur tes vrais dossiers",
-        "Fixer des règles claires pour ton équipe",
-        "Avoir un plan à 90 jours que tu peux tenir",
-        "Briller auprès de tes clients avec des réponses plus rapides"
-      ]
-    },
-    {
-      "id": "atelier-equipe",
-      "fiche": "E3",
-      "type": "offre",
-      "couloir": "entreprise",
-      "statut": "live",
-      "page": "/equipes/",
-      "nom": "L'atelier d'équipe",
-      "nom_carte": "L'atelier d'équipe",
-      "rubrique": "En groupe, avec ton équipe",
-      "promesse": "Une demi-journée pour que toute l'équipe parle le même langage sur l'IA, et reparte avec ses règles écrites.",
-      "sous_titre": "Une demi-journée pour que tout le monde avance ensemble. Et une charte écrite par l'équipe, pas imposée.",
-      "format": "Une demi-journée (3 h 30)",
-      "points_carte": [
-        "Toute l'équipe dans la même pièce",
-        "Des règles écrites ensemble, donc respectées",
-        "Une affiche pour que ça tienne dans le temps"
-      ],
-      "benefices": [
-        "Ceux qui s'en servent en douce et ceux qui en ont peur, dans la même pièce",
-        "Des règles écrites ensemble, donc respectées",
-        "Une affiche pour que ça tienne dans le temps"
-      ],
-      "deroule_titre": "La demi-journée",
-      "deroule": [
-        {
-          "duree": "30 min",
-          "t": "Ce que chacun fait déjà avec l'IA, sans jugement."
-        },
-        {
-          "duree": "1 h",
-          "t": "Démonstration sur les vrais cas de l'équipe."
-        },
-        {
-          "duree": "1 h",
-          "t": "Les règles. Ce qu'on confie, ce qu'on ne confie pas, qui valide, comment on le dit aux clients."
-        },
-        {
-          "duree": "45 min",
-          "t": "On écrit la charte ensemble."
-        },
-        {
-          "duree": "15 min",
-          "t": "La suite."
-        }
-      ],
-      "recois": [
-        "La charte mise en forme, sous 5 jours.",
-        "Une affiche des règles de l'équipe.",
-        "Le support de l'atelier."
-      ],
-      "pour_qui": [
-        "Dans ton équipe, certains s'en servent déjà, chacun à sa façon, et d'autres en ont peur.",
-        "Tu veux que l'équipe écrive ses règles elle-même."
-      ],
-      "pas_pour_qui": [
-        "Tu es dans une grande entreprise qui passe par un appel d'offres."
-      ],
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "carte_bouton": "Voir l'atelier",
-      "accroche_quiz": "Une demi-journée, et une charte écrite par l'équipe.",
-      "faq": [
-        {
-          "q": "Et ceux qui ne s'en sont jamais servis ?",
-          "r": "Ils ont leur place. On commence par un tour de table sans jugement, sur ce que chacun fait ou ne fait pas avec l'IA."
-        },
-        {
-          "q": "Par quoi on commence ?",
-          "r": "Par le scan offert. En 15 minutes, on regarde ta journée. Ensuite on te dit si l'atelier convient à ton équipe."
-        }
-      ],
-      "badge": "Avec ton équipe",
-      "recois_carte": "Votre charte mise en forme et une affiche des règles.",
-      "etiquette": "Avec ton équipe · une demi-journée",
-      "titre_surligne": "L'atelier [d'équipe]",
-      "bulles": [
-        "La moitié de l'équipe en a peur, l'autre moitié en abuse.",
-        "On a écrit notre charte ensemble. Elle est affichée dans le bureau."
-      ],
-      "sauras": [
-        "Mettre toute l'équipe au même niveau",
-        "Arrêter les usages en douce",
-        "Écrire ensemble les règles de l'équipe",
-        "Gagner du temps sur les tâches répétitives, dès la semaine suivante"
-      ]
-    },
-    {
-      "id": "cohorte",
-      "fiche": "P9",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "draft",
-      "page": "/cohorte/",
-      "nom": "Apprivoiser l'IA en 4 semaines",
-      "nom_carte": "La cohorte 4 semaines",
-      "rubrique": "En petit groupe",
-      "promesse": "Quatre semaines en petit groupe pour installer l'IA dans ton quotidien.",
-      "sous_titre": "Pour continuer après le cours du mercredi midi. Un petit groupe, un live par semaine et un exercice sur tes vrais dossiers.",
-      "format": "4 lives d'une heure, le mercredi soir",
-      "benefices": [
-        "Un groupe de 8 à 12 personnes",
-        "Un exercice par semaine, sur tes vrais dossiers",
-        "Un groupe WhatsApp animé par Renaud"
-      ],
-      "deroule_titre": "Les quatre semaines",
-      "deroule": [
-        {
-          "duree": "Semaine 1",
-          "t": "Comprendre et premiers usages."
-        },
-        {
-          "duree": "Semaine 2",
-          "t": "Tes papiers et ton quotidien."
-        },
-        {
-          "duree": "Semaine 3",
-          "t": "Vérifier, protéger tes données, repérer les arnaques."
-        },
-        {
-          "duree": "Semaine 4",
-          "t": "Ton plan perso : ce que tu gardes, ce que tu lâches."
-        }
-      ],
-      "recois": [
-        "Un exercice à faire entre deux lives.",
-        "Le groupe WhatsApp, pour poser tes questions quand elles viennent."
-      ],
-      "pour_qui": [
-        "Tu as suivi le cours du mercredi midi et tu veux continuer."
-      ],
-      "pas_pour_qui": [
-        "Tu cherches une formation pour ton métier ou ta carrière. Ici, on reste sur la vie de tous les jours."
-      ],
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "faq": [],
-      "etiquette": "En petit groupe · 4 semaines",
-      "titre_surligne": "Apprivoiser l'IA [en 4 semaines]"
-    },
-    {
-      "id": "soiree",
-      "fiche": "E6",
-      "type": "offre",
-      "couloir": "entreprise",
-      "statut": "draft",
-      "page": "/soiree/",
-      "nom": "La soirée « L'IA sans peur »",
-      "nom_carte": "La soirée L'IA sans peur",
-      "rubrique": "Pour une structure",
-      "promesse": "Une soirée pour parler de l'IA sans peur, avec une démonstration en direct et du temps pour les questions.",
-      "sous_titre": "1 h 30 pour ton association, ton CSE, ton club ou ta commune. Les trois peurs, une démonstration, les bons réflexes et tes questions.",
-      "format": "1 h 30",
-      "benefices": [
-        "Pour un public qui débute",
-        "Une démonstration en direct",
-        "Chacun repart avec les checklists imprimées"
-      ],
-      "deroule_titre": "La soirée",
-      "deroule": [
-        {
-          "duree": "1",
-          "t": "Les trois peurs : le travail, les enfants, les arnaques."
-        },
-        {
-          "duree": "2",
-          "t": "Une démonstration en direct."
-        },
-        {
-          "duree": "3",
-          "t": "Les bons réflexes pour s'en servir sans se faire avoir."
-        },
-        {
-          "duree": "4",
-          "t": "30 minutes de questions."
-        }
-      ],
-      "recois": [
-        "Les checklists imprimées, pour chaque participant."
-      ],
-      "pour_qui": [
-        "Tu organises des rencontres pour une association de parents d'élèves, un CSE, un club seniors, une mairie ou une médiathèque."
-      ],
-      "pas_pour_qui": [],
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "faq": [],
-      "recois_titre": "Ce que chacun emporte",
-      "couloir_libelle": "Pour ta structure",
-      "etiquette": "Pour une structure · une soirée",
-      "titre_surligne": "La soirée « [L'IA sans peur] »"
-    },
-    {
-      "id": "charte-modele",
-      "fiche": "R9",
-      "type": "ressource",
-      "couloir": "entreprise",
-      "statut": "draft",
-      "page": "/gratuit/#charte",
-      "ancre": "charte",
-      "nom": "Le modèle de charte IA d'équipe",
-      "nom_carte": "Le modèle de charte",
-      "promesse": "Une page à remplir pour écrire les règles de ton équipe avec l'IA.",
-      "format": "Une page à remplir",
-      "afficher_prix": false,
-      "cta": {
-        "type": "page",
-        "label": "Voir le modèle",
-        "url": "/gratuit/#charte"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      },
-      "modele": [
-        "Les outils qu'on utilise chez nous",
-        "Ce qu'on ne colle jamais dans une IA (données clients, données personnelles, chiffres non publiés…)",
-        "Qui valide avant que ça parte",
-        "Comment on le dit au client",
-        "À qui on pose une question en cas de doute",
-        "Date de la prochaine révision"
-      ],
-      "faq": []
-    },
-    {
-      "id": "replay",
-      "fiche": "P4",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "draft",
-      "page": "",
-      "nom": "Le replay du cours et ses fiches",
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "charte-seule",
-      "fiche": "E4",
-      "type": "offre",
-      "couloir": "entreprise",
-      "statut": "draft",
-      "page": "",
-      "nom": "La charte IA d'équipe seule",
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "suivi",
-      "fiche": "E5",
-      "type": "offre",
-      "couloir": "entreprise",
-      "statut": "draft",
-      "page": "",
-      "nom": "Le suivi mensuel",
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "pack-seances",
-      "fiche": "P10",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "draft",
-      "page": "",
-      "nom": "Le pack 3 séances",
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "atelier-parents",
-      "fiche": "P11",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "draft",
-      "page": "",
-      "nom": "L'atelier parents en visio",
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "club",
-      "fiche": "P12",
-      "type": "offre",
-      "couloir": "toi",
-      "statut": "draft",
-      "page": "",
-      "nom": "Le club mensuel",
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "kit-entreprise",
-      "fiche": "E7",
-      "type": "offre",
-      "couloir": "entreprise",
-      "statut": "draft",
-      "page": "",
-      "nom": "Le kit « L'IA en entreprise »",
-      "afficher_prix": false,
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "",
-        "url": ""
-      }
-    },
-    {
-      "id": "guide-tpe",
-      "fiche": "Boutique",
-      "type": "produit",
-      "couloir": "entreprise",
-      "statut": "draft",
-      "page": "/boutique/guide-tpe/",
-      "nom": "L'IA pour ta petite entreprise",
-      "nom_carte": "Le guide « L'IA pour ta petite entreprise »",
-      "badge": "Pour les pros",
-      "etiquette": "Guide PDF · 42 pages · Pour les pros",
-      "titre_surligne": "L'IA dans ta petite entreprise, [sans y passer tes soirées]",
-      "promesse": "Un guide pour t'en servir sur ce qui te prend le plus de temps, avec un plan pour les 4 semaines qui viennent.",
-      "sous_titre": "Un guide de 42 pages pour comprendre l'IA, puis t'en servir sur ce qui te prend le plus de temps : répondre aux clients, te faire connaître, la paperasse. Et un plan pour les 4 semaines qui viennent.",
-      "format": "Guide PDF · 42 pages",
-      "points_carte": [
-        "Répondre aux clients sans y passer tes soirées",
-        "Te faire connaître, la paperasse",
-        "Un plan pour les 4 semaines qui viennent"
-      ],
-      "benefices": [
-        "Ce qu'il faut comprendre avant de t'en servir",
-        "Tes clients, ta visibilité, ta paperasse",
-        "Un plan pour les 4 semaines à venir"
-      ],
-      "bulles": [
-        "Je réponds à mes mails clients le soir, après ma journée.",
-        "L'IA me prépare les réponses, je relis et j'envoie. Je garde mes soirées."
-      ],
-      "deroule_rub": "Le contenu",
-      "deroule_titre": "Ce qu'il y a dedans",
-      "deroule": [
-        {
-          "duree": "Partie 1",
-          "t": "Comprendre l'IA avant de t'en servir"
-        },
-        {
-          "duree": "Partie 2",
-          "t": "Répondre à tes clients sans y passer tes soirées"
-        },
-        {
-          "duree": "Partie 3",
-          "t": "Te faire connaître sans y passer tes dimanches"
-        },
-        {
-          "duree": "Partie 4",
-          "t": "La paperasse"
-        },
-        {
-          "duree": "Partie 5",
-          "t": "Où tu en es"
-        },
-        {
-          "duree": "Partie 6",
-          "t": "Ton plan pour les 4 semaines à venir"
-        }
-      ],
-      "recois": [
-        "Le PDF par email, juste après le paiement.",
-        "Une facture.",
-        "Une question par email à Renaud si un passage coince."
-      ],
-      "recois_carte": "Le PDF par email, juste après le paiement.",
-      "pour_qui": [
-        "Tu diriges une TPE, tu es artisan, commerçant ou indépendant.",
-        "Tu débutes avec l'IA."
-      ],
-      "pas_pour_qui": [
-        "Tu t'en sers déjà tous les jours. Le parcours dirigeant te conviendra mieux."
-      ],
-      "faq": [
-        {
-          "q": "Comment je reçois mon achat ?",
-          "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
-        },
-        {
-          "q": "J'ai besoin d'une facture",
-          "r": "Tu la reçois par email après le paiement. Si tu as besoin d'un nom d'entreprise dessus, réponds à l'email de confirmation."
-        },
-        {
-          "q": "Le paiement est sécurisé ?",
-          "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
-        },
-        {
-          "q": "Il faut un abonnement payant à une IA ?",
-          "r": "Non. Tout fonctionne avec les versions gratuites."
-        }
-      ],
-      "afficher_prix": true,
-      "prix_interne": 29,
-      "prix_unite": "le guide",
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé pour le commander",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "Je prends le guide · 29 €",
-        "url": ""
-      },
-      "carte_bouton": "Voir le guide",
-      "retractation": [
-        "Je demande à recevoir le guide tout de suite, avant la fin du délai de rétractation de 14 jours.",
-        "Je reconnais qu'en le recevant, je perds mon droit de rétractation."
-      ]
-    },
-    {
-      "id": "kit-parents",
-      "fiche": "P7",
-      "type": "produit",
-      "couloir": "toi",
-      "statut": "draft",
-      "page": "/boutique/kit-parents/",
-      "nom": "Protéger tes parents",
-      "nom_carte": "Le kit « Protéger tes parents »",
-      "badge": "En prévente",
-      "etiquette": "Kit · En prévente · Sortie le 19 février",
-      "titre_surligne": "Protéger tes parents [des arnaques à l'IA]",
-      "promesse": "10 situations pour aider tes parents à s'en servir sans se faire avoir. Sortie le 19 février.",
-      "sous_titre": "10 situations, de la voix clonée au faux SMS, pour aider tes parents à s'en servir sans se faire avoir. Et la conversation à avoir avec eux, sans les vexer.",
-      "format": "Kit PDF + 3 vidéos",
-      "points_carte": [
-        "La voix clonée, les faux SMS, les fausses vidéos",
-        "Une page par situation, en gros caractères",
-        "Bonus prévente : 30 min de questions en visio"
-      ],
-      "benefices": [
-        "Une page par situation, à laisser près du téléphone",
-        "Ce qu'on fait, ce qu'on vérifie",
-        "La conversation à avoir avec eux"
-      ],
-      "bulles": [
-        "Ma mère a reçu un appel avec la voix de mon frère.",
-        "On a un mot de passe familial. Elle raccroche et elle rappelle."
-      ],
-      "deroule_rub": "Le contenu",
-      "deroule_titre": "Les 10 situations",
-      "avant": "Pour chaque situation : ce qu'il faut savoir, ce que tu demandes, ce que tu vérifies, et le piège à éviter.",
-      "deroule": [
-        {
-          "duree": "1",
-          "t": "La voix clonée au téléphone"
-        },
-        {
-          "duree": "2",
-          "t": "Les faux SMS : colis, amende, compte bloqué"
-        },
-        {
-          "duree": "3",
-          "t": "Choisir un mot de passe familial"
-        },
-        {
-          "duree": "4",
-          "t": "Installer un assistant simple sur leur téléphone"
-        },
-        {
-          "duree": "5",
-          "t": "Leur montrer la dictée vocale"
-        },
-        {
-          "duree": "6",
-          "t": "Comprendre un courrier de la caisse de retraite ou de la banque"
-        },
-        {
-          "duree": "7",
-          "t": "Repérer une fausse vidéo"
-        },
-        {
-          "duree": "8",
-          "t": "Que faire si c'est arrivé"
-        },
-        {
-          "duree": "9",
-          "t": "Partager des photos sans risque"
-        },
-        {
-          "duree": "10",
-          "t": "La conversation à avoir avec eux, sans les vexer"
-        }
-      ],
-      "recois": [
-        "Le kit en PDF, une page par situation, en gros caractères pour être imprimé et laissé près du téléphone.",
-        "3 courtes vidéos.",
-        "Les deux par email, le vendredi 19 février 2027.",
-        "Bonus réservé à la prévente : une séance de questions-réponses en visio de 30 minutes, le mercredi 24 février 2027 à 18 h 30."
-      ],
-      "recois_carte": "Le kit par email le 19 février, et le bonus en visio le 24.",
-      "pour_qui": [
-        "Tes parents ou tes grands-parents ont un téléphone et tu t'inquiètes pour eux.",
-        "Tu veux leur expliquer sans les vexer."
-      ],
-      "pas_pour_qui": [
-        "Tu cherches une installation à domicile."
-      ],
-      "faq": [
-        {
-          "q": "Comment je reçois mon achat ?",
-          "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
-        },
-        {
-          "q": "Je peux changer d'avis ?",
-          "r": "Les conditions de rétractation sont détaillées dans nos CGV."
-        },
-        {
-          "q": "Le paiement est sécurisé ?",
-          "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
-        },
-        {
-          "q": "Il faut un abonnement payant à une IA ?",
-          "r": "Non. Tout fonctionne avec les versions gratuites."
-        }
-      ],
-      "afficher_prix": true,
-      "prix_interne": 15,
-      "prix_unite": "le kit",
-      "cta": {
-        "type": "dm",
-        "label": "Écris-moi en privé pour le précommander",
-        "url": "mailto:renaud@isaxio.com"
-      },
-      "cta_paiement": {
-        "label": "Je le précommande · 15 €",
-        "url": ""
-      },
-      "carte_bouton": "Voir le kit",
-      "prevente": {
-        "sortie": "2027-02-19",
-        "sortie_texte": "vendredi 19 février 2027",
-        "bonus": "2027-02-24T18:30",
-        "bonus_texte": "mercredi 24 février 2027 à 18 h 30",
-        "encadre": "Le kit sort le vendredi 19 février 2027. Tu le reçois ce jour-là par email. Si on ne tient pas cette date, on te rembourse en entier, sans que tu aies à le demander. Et tu peux changer d'avis pendant 14 jours après ton achat."
-      }
+     "id": "entretien",
+     "nom": "Préparer un entretien avec l'IA",
+     "exemples": [
+      "Décortiquer une offre d'emploi",
+      "Adapter son CV sans mentir",
+      "S'entraîner à l'oral avec la voix"
+     ]
     }
-  ],
-  "faq_boutique": [
+   ],
+   "question": "Lequel veux-tu en premier ?",
+   "bouton_formulaire": "Préviens-moi à la sortie",
+   "merci": "Merci. Le kit qui récolte le plus de demandes sort en premier. Tu seras prévenu.",
+   "faq": []
+  },
+  {
+   "id": "cours-mercredi",
+   "fiche": "P1",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/ia-au-quotidien/",
+   "page_existante": true,
+   "nom": "Le cours du mercredi midi",
+   "nom_carte": "Le cours du mercredi midi",
+   "rubrique": "En groupe",
+   "promesse": "Une heure en visio pour comprendre l'IA et s'en servir au quotidien, sans rien installer.",
+   "format": "1 h en visio, le mercredi de 12 h à 13 h",
+   "points_carte": [
+    "Pour débutants, on part de zéro",
+    "Savoir poser une question utile",
+    "Repérer les erreurs et les arnaques"
+   ],
+   "afficher_prix": true,
+   "cta": {
+    "type": "page",
+    "label": "Choisir mon mercredi",
+    "url": "/ia-au-quotidien/"
+   },
+   "cta_paiement": {
+    "label": "Choisir mon mercredi",
+    "url": "/ia-au-quotidien/"
+   },
+   "accroche_quiz": {
+    "D": "Une heure, pas plus."
+   },
+   "faq": [],
+   "badge": "Pour commencer",
+   "recois_carte": "Une heure en direct et tes questions dans le chat.",
+   "en_avant": false,
+   "prix": 29,
+   "prix_actuel_affiche": 20,
+   "lien_stripe": "",
+   "places": null,
+   "garantie": "Si à la fin de l'heure tu estimes n'avoir rien appris d'utile, écris-nous dans les 24 heures et on te rembourse.",
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   },
+   "titre_carte": "En une heure, tu t'en sers seul",
+   "phrase_carte": "Le cours pour débuter, en visio le mercredi midi. On part de zéro, et tu repars avec les bons réflexes.",
+   "recois_liste": [
+    "1 heure en direct avec tes questions",
+    "La fiche récap du cours",
+    "Les 3 checklists (données, voix clonée, jouets)",
+    "7 jours pour poser tes questions par message après le cours"
+   ],
+   "bouton_paiement": "Je réserve ma place",
+   "reservation": "/ia-au-quotidien/#resa",
+   "prix_unite": "le cours",
+   "merci": "/merci/cours/",
+   "_places": "places : PLACES_PAR_MERCREDI de config.json (vide = rien d'affiché)"
+  },
+  {
+   "id": "programme",
+   "fiche": "P4",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/programme/",
+   "nom": "Programme « Prends l'IA en main »",
+   "nom_carte": "Le programme « Prends l'IA en main »",
+   "rubrique": "En petit groupe",
+   "promesse": "Un petit groupe, un live par semaine, et des exercices sur tes vrais dossiers. À la fin, tu t'en sers tous les jours, sans y penser.",
+   "format": "4 semaines · 4 lives de 75 min en petit groupe",
+   "en_avant": true,
+   "badge": "Le plus complet",
+   "titre_carte": "En 4 semaines, l'IA fait partie de ta vie",
+   "phrase_carte": "Un petit groupe, un live par semaine, et des exercices sur tes vrais dossiers. À la fin, tu t'en sers tous les jours, sans y penser.",
+   "recois_liste": [
+    "4 lives de 75 minutes en petit groupe",
+    "Les replays",
+    "Un groupe privé pendant 4 semaines pour poser tes questions",
+    "Un exercice court chaque semaine sur ta vraie vie",
+    "Tous les kits Isaxio Lab inclus (dont « Protéger tes parents » à sa sortie)",
+    "Ta fiche « Mon plan IA » à la fin"
+   ],
+   "bouton_paiement": "Je réserve ma place",
+   "merci": "/merci/programme/",
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé pour réserver",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "Je réserve ma place",
+    "url": ""
+   },
+   "carte_bouton": "Voir le programme",
+   "accroche_quiz": "En 4 semaines, tu passes à la vitesse supérieure.",
+   "session": {
+    "nom": "Session de février",
+    "dates_validees": false,
+    "lives": [
+     "2027-02-04T19:00",
+     "2027-02-11T19:00",
+     "2027-02-18T19:00",
+     "2027-02-25T19:00"
+    ],
+    "duree_min": 75,
+    "cloture": "2027-02-01"
+   },
+   "faq": [
     {
-      "q": "Comment je reçois mon achat ?",
-      "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
+     "q": "Je rate un live ?",
+     "r": "Le replay est en ligne le lendemain."
     },
     {
-      "q": "Je peux changer d'avis ?",
-      "r": "Les conditions de rétractation sont détaillées dans nos CGV."
+     "q": "Il faut un abonnement payant ?",
+     "r": "Non, on travaille avec les versions gratuites."
     },
     {
-      "q": "J'ai besoin d'une facture",
-      "r": "Tu la reçois par email après le paiement. Si tu as besoin d'un nom d'entreprise dessus, réponds à l'email de confirmation."
+     "q": "Combien de temps par semaine ?",
+     "r": "Le live de 75 minutes et environ 20 minutes d'exercice."
     },
     {
-      "q": "Le paiement est sécurisé ?",
-      "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
-    },
-    {
-      "q": "Il faut un abonnement payant à une IA ?",
-      "r": "Non. Tout fonctionne avec les versions gratuites."
+     "q": "Et après les 4 semaines ?",
+     "r": "Tu pourras rejoindre le Cercle Isaxio, au prix membre fondateur."
     }
-  ]
+   ],
+   "prix": 297,
+   "prix_actuel_affiche": null,
+   "lien_stripe": "",
+   "afficher_prix": true,
+   "places": 12,
+   "garantie": "Si après le premier live tu n'es pas convaincu, écris-nous dans les 48 heures et on te rembourse en entier.",
+   "bonus": {
+    "texte": "Inscrit avant le {date} : un coaching individuel de 30 minutes offert.",
+    "date_limite": null
+   },
+   "etiquette": "Programme · 4 semaines · 12 places",
+   "titre_surligne": "En 4 semaines, [l'IA fait partie de ta vie].",
+   "sous_titre": "Un petit groupe, un live par semaine, des exercices sur tes vrais dossiers. Tu passes de « il faudrait que je m'y mette » à « je m'en sers tous les jours ».",
+   "preuve": "15 ans de projets digitaux chez Accenture, Groupe M6, Canal+ et BPCE · Session de février : 12 places",
+   "benefices": [
+    "Un live par semaine, en petit groupe",
+    "Des exercices sur tes vrais dossiers",
+    "Un groupe privé pour tes questions"
+   ],
+   "bulles": [
+    "J'ai testé ChatGPT deux fois, puis j'ai laissé tomber.",
+    "Maintenant je m'en sers tous les jours, pour mes mails, mes papiers et l'organisation de la maison."
+   ],
+   "deroule_titre": "Les 4 semaines",
+   "deroule_rub": "Le programme",
+   "deroule": [
+    {
+     "duree": "Semaine 1",
+     "titre": "Démarrer pour de bon",
+     "t": "Choisir ton outil, poser des questions qui donnent de vraies réponses, ce qu'on ne lui donne jamais."
+    },
+    {
+     "duree": "Semaine 2",
+     "titre": "Ton quotidien",
+     "t": "Papiers, courriers, mails, organisation de la semaine, des repas, des vacances."
+    },
+    {
+     "duree": "Semaine 3",
+     "titre": "Au travail aussi",
+     "t": "Mails délicats, comptes rendus, documents longs à résumer, préparer une réunion."
+    },
+    {
+     "duree": "Semaine 4",
+     "titre": "Garder la main",
+     "t": "Vérifier ce qu'elle te répond, repérer les arnaques, ta routine IA et ton plan pour la suite."
+    }
+   ],
+   "recois": [
+    "4 lives de 75 minutes en petit groupe, en visio. Tu poses tes questions en direct.",
+    "Les replays, en ligne le lendemain de chaque live.",
+    "Un groupe privé pendant les 4 semaines, pour tes questions entre deux lives.",
+    "Un exercice court chaque semaine, sur ta vraie vie : tes papiers, tes mails, ton organisation.",
+    "Tous les kits Isaxio Lab inclus, dont « Protéger tes parents » à sa sortie.",
+    "Ta fiche « Mon plan IA » à la fin, pour savoir quoi faire ensuite."
+   ],
+   "pour_qui": [
+    "Tu as déjà essayé, sans aller plus loin.",
+    "Tu veux t'y mettre sérieusement, mais pas seul.",
+    "Tu veux des résultats sur ta vraie vie, pas des tutos."
+   ],
+   "pas_pour_qui": [
+    "Tu t'en sers déjà tous les jours avec aisance (le coaching individuel te conviendra mieux).",
+    "Tu cherches une formation certifiante."
+   ],
+   "sauras": [
+    "Te servir de l'IA tous les jours, pour tes mails, tes papiers et ton organisation",
+    "Poser des questions qui donnent de vraies réponses",
+    "Résumer un document long et préparer une réunion",
+    "Vérifier ce qu'elle te répond et repérer les arnaques",
+    "Repartir avec ta routine IA et ton plan pour la suite"
+   ]
+  },
+  {
+   "id": "coaching",
+   "fiche": "P2",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/coaching/",
+   "nom": "Coaching individuel",
+   "nom_carte": "Le coaching individuel",
+   "rubrique": "En individuel",
+   "promesse": "Une heure rien que pour toi, sur ta vie, tes outils et tes questions.",
+   "sous_titre": "On part de ta vie, de tes outils et de tes questions. Tu repars avec trois usages qui marchent et une fiche pour t'en souvenir.",
+   "format": "1 h en visio",
+   "points_carte": [
+    "Tes questions, pas celles des autres",
+    "Sur ton téléphone ou ton ordinateur",
+    "Une fiche récap envoyée le lendemain"
+   ],
+   "benefices": [
+    "Tes questions, pas celles des autres",
+    "Sur ton téléphone ou ton ordinateur",
+    "Une fiche récap envoyée le lendemain"
+   ],
+   "deroule_titre": "Une heure, quatre temps",
+   "deroule": [
+    {
+     "duree": "10 min",
+     "t": "On regarde ta semaine type."
+    },
+    {
+     "duree": "30 min",
+     "t": "On installe ensemble trois usages sur tes vrais outils, en partage d'écran."
+    },
+    {
+     "duree": "15 min",
+     "t": "Ce qu'il faut vérifier, ce qu'on ne lui donne jamais, et tes questions."
+    },
+    {
+     "duree": "5 min",
+     "t": "On écrit ta fiche."
+    }
+   ],
+   "avant": "Avant la séance, tu réponds à trois questions : ce que tu veux faire avec l'IA, ce qui t'inquiète, et l'appareil que tu utilises.",
+   "recois": [
+    "Ta fiche « Ton IA à toi » par email sous 24 h : tes trois usages, tes demandes types, tes trois repères perso.",
+    "Une question par email possible pendant 7 jours."
+   ],
+   "pour_qui": [
+    "Tu veux avancer sur ta situation à toi, que tu sois particulier, salarié ou indépendant.",
+    "Tu n'oses pas poser tes questions en groupe."
+   ],
+   "pas_pour_qui": [
+    "Tu veux un cours pour débuter en groupe. Le cours du mercredi midi est fait pour ça.",
+    "Tu cherches une installation technique à domicile."
+   ],
+   "afficher_prix": true,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé pour réserver",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "Je réserve mon coaching",
+    "url": ""
+   },
+   "carte_bouton": "Voir le coaching",
+   "accroche_quiz": {
+    "I": "À ton rythme, rien que toi et moi.",
+    "A": "On part de tes vrais dossiers."
+   },
+   "faq": [
+    {
+     "q": "Je ne suis pas à l'aise avec l'informatique ?",
+     "r": "C'est justement pour toi. On va à ton rythme."
+    },
+    {
+     "q": "Il faut un abonnement payant à une IA ?",
+     "r": "Non. On commence avec les versions gratuites."
+    },
+    {
+     "q": "Je peux venir à deux ?",
+     "r": "Oui, si vous êtes tous les deux devant le même écran."
+    }
+   ],
+   "badge": "Sur-mesure",
+   "recois_carte": "Ta fiche « Ton IA à toi » par email sous 24 h.",
+   "etiquette": "Coaching individuel · 1 h en visio",
+   "titre_surligne": "Une heure, et tu repars [avec ton IA à toi]",
+   "bulles": [
+    "En groupe, je n'ose pas poser mes questions.",
+    "On a passé une heure sur mes vrais papiers. J'ai ma fiche sur le frigo."
+   ],
+   "sauras": [
+    "Te servir de l'IA sur tes vrais papiers et tes vrais mails",
+    "Avoir 3 usages installés sur ton téléphone ou ton ordinateur",
+    "Savoir quoi vérifier avant de lui faire confiance",
+    "Repartir avec ta fiche perso, à garder sous la main"
+   ],
+   "prix": 99,
+   "prix_actuel_affiche": 59,
+   "lien_stripe": "",
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   },
+   "titre_carte": "Une heure, et tu repars avec ton IA à toi",
+   "phrase_carte": "Rien que toi et moi, sur ton téléphone ou ton ordinateur, avec tes vrais papiers et tes vrais mails.",
+   "recois_liste": [
+    "Un questionnaire de préparation",
+    "1 heure en visio sur tes outils",
+    "3 usages installés ensemble",
+    "Ta fiche perso sous 24 h",
+    "7 jours pour poser tes questions par email"
+   ],
+   "bouton_paiement": "Je réserve mon coaching",
+   "prix_unite": "le coaching",
+   "merci": "/merci/coaching/",
+   "pack": {
+    "titre": "Envie d'un vrai suivi ? [Le pack 3 coachings]",
+    "phrase": "Trois heures rien que pour toi, espacées comme tu veux. On installe, tu essaies, on ajuste."
+   }
+  },
+  {
+   "id": "cadeau",
+   "fiche": "P3",
+   "type": "offre",
+   "couloir": "offrir",
+   "statut": "live",
+   "page": "/cadeau/",
+   "nom": "Offre l'IA à tes parents",
+   "nom_carte": "La carte cadeau",
+   "rubrique": "À offrir",
+   "promesse": "Offre à tes parents une heure pour apprivoiser l'IA, et éviter les arnaques.",
+   "sous_titre": "Une heure en visio, à leur rythme, pour comprendre l'IA, s'en servir et ne pas se faire avoir par les arnaques.",
+   "format": "1 h en visio, à réserver dans les 12 mois",
+   "points_carte": [
+    "À leur rythme, sans jargon",
+    "Les bons réflexes contre la voix clonée et les faux SMS",
+    "Une fiche récap à garder près du téléphone"
+   ],
+   "benefices": [
+    "À leur rythme, sans jargon",
+    "Les bons réflexes contre la voix clonée et les faux SMS",
+    "Une fiche récap à garder près du téléphone"
+   ],
+   "deroule_titre": "Comment ça marche",
+   "deroule": [
+    {
+     "duree": "1",
+     "t": "Tu commandes."
+    },
+    {
+     "duree": "2",
+     "t": "Tu reçois la carte à offrir."
+    },
+    {
+     "duree": "3",
+     "t": "Ils réservent quand ils veulent dans les 12 mois."
+    }
+   ],
+   "recois": [
+    "Une carte en PDF au nom de la personne à qui tu l'offres, avec un code. Elle est valable 12 mois.",
+    "Pour eux, une heure en visio, où on prend plus de temps sur les arnaques.",
+    "Pour eux, la checklist voix clonée, à garder près du téléphone."
+   ],
+   "pour_qui": [
+    "Tu t'inquiètes pour tes parents ou tes grands-parents face à l'IA et aux arnaques.",
+    "Tes parents sont curieux, mais personne n'a pris le temps de leur montrer."
+   ],
+   "pas_pour_qui": [
+    "Tu cherches une installation technique à domicile."
+   ],
+   "afficher_prix": true,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé pour l'offrir",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "J'offre la carte",
+    "url": ""
+   },
+   "carte_bouton": "Voir la carte cadeau",
+   "lien_ressource": {
+    "texte": "En attendant, envoie-leur la checklist gratuite : la voix d'un proche au téléphone, 5 réflexes.",
+    "label": "Lire les 5 réflexes (gratuit)",
+    "url": "/gratuit/#voix"
+   },
+   "faq": [
+    {
+     "q": "Comment ils réservent ?",
+     "r": "Par email ou par téléphone, quand ils veulent. La date de fin est écrite sur la carte."
+    },
+    {
+     "q": "Ils ne sont pas à l'aise avec l'informatique ?",
+     "r": "C'est justement pour eux. On va à leur rythme."
+    },
+    {
+     "q": "Il leur faut un abonnement payant à une IA ?",
+     "r": "Non. On commence avec les versions gratuites."
+    }
+   ],
+   "deroule_rub": "La carte",
+   "badge": "À offrir",
+   "recois_carte": "Une carte en PDF à son nom, valable 12 mois.",
+   "etiquette": "À offrir · 1 h en visio",
+   "titre_surligne": "Offre l'IA [à tes parents]",
+   "bulles": [
+    "Mon père clique sur tous les liens qu'on lui envoie.",
+    "Il raccroche, il rappelle, et il me pose ses questions sur l'IA."
+   ],
+   "sauras": [
+    "Pour eux : comprendre ce qu'est l'IA, sans jargon",
+    "Repérer une voix clonée ou un faux SMS",
+    "Utiliser la dictée vocale et un assistant simple",
+    "Savoir qui appeler si c'est arrivé"
+   ],
+   "prix": 99,
+   "prix_actuel_affiche": 59,
+   "lien_stripe": "",
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   },
+   "titre_carte": "Offre-leur une heure pour ne plus avoir peur de l'IA",
+   "phrase_carte": "Un coaching individuel à offrir à tes parents, à un proche, à quelqu'un qui n'ose pas s'y mettre.",
+   "recois_liste": [
+    "La carte en PDF à son nom, valable 12 mois",
+    "Pour lui ou elle, une heure de coaching individuel en visio",
+    "La checklist voix clonée, à garder près du téléphone"
+   ],
+   "bouton_paiement": "J'offre la carte",
+   "prix_unite": "la carte",
+   "merci": "/merci/cadeau/"
+  },
+  {
+   "id": "scan",
+   "fiche": "E1",
+   "type": "offre",
+   "couloir": "entreprise",
+   "statut": "live",
+   "page": "/dirigeants/#scan",
+   "ancre": "scan",
+   "nom": "15 minutes pour voir ce que l'IA changerait chez toi",
+   "nom_carte": "Le scan IA de ta journée",
+   "rubrique": "Pour commencer",
+   "en_avant": true,
+   "offert": true,
+   "promesse": "En 15 minutes, on repère deux endroits où l'IA te ferait gagner du temps cette semaine.",
+   "sous_titre": "Offert, sans engagement. On regarde ta journée, on repère deux usages, et tu repars avec.",
+   "format": "15 min, offert",
+   "points_carte": [
+    "On regarde ta journée type",
+    "Deux usages possibles tout de suite",
+    "Un compte rendu envoyé le jour même"
+   ],
+   "benefices": [
+    "On ne te vend rien pendant ces 15 minutes",
+    "Deux usages concrets, possibles tout de suite",
+    "Un compte rendu de 5 lignes, envoyé le jour même"
+   ],
+   "deroule_titre": "Les 15 minutes",
+   "deroule": [
+    {
+     "duree": "1 min",
+     "t": "On pose le cadre : on regarde ta journée, on ne te vend rien."
+    },
+    {
+     "duree": "5 min",
+     "t": "Tu nous racontes une journée type. Ce qui te prend du temps, ce que tu détestes faire."
+    },
+    {
+     "duree": "3 min",
+     "t": "On regarde qui s'en sert déjà chez toi, ouvertement ou en douce."
+    },
+    {
+     "duree": "4 min",
+     "t": "On te rend deux usages concrets, possibles tout de suite, et ce qu'il ne faut surtout pas confier à une IA dans ton activité."
+    },
+    {
+     "duree": "2 min",
+     "t": "Si tu veux qu'on installe ça avec toi, on te dit ce qui existe. Tu décides."
+    }
+   ],
+   "pour_qui": [
+    "Tu diriges une petite entreprise, tu es à ton compte ou tu encadres une équipe."
+   ],
+   "pas_pour_qui": [
+    "Tu es dans une grande entreprise qui passe par un appel d'offres."
+   ],
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé pour réserver",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_reservation": {
+    "label": "Je réserve mes 15 minutes",
+    "config": "SCAN_URL"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "carte_bouton": "Voir le scan",
+   "accroche_quiz": "15 minutes, offertes, pour regarder ta journée.",
+   "faq": [],
+   "badge": "Offert",
+   "recois_carte": "Un compte rendu envoyé le jour même.",
+   "etiquette": "Pour les dirigeants · 15 min offertes",
+   "titre_surligne": "15 minutes pour voir ce que l'IA [changerait chez toi]",
+   "bulles": [
+    "Mes salariés s'en servent en douce, et je ne sais pas ce qu'ils y mettent.",
+    "On a nos règles écrites. Chacun sait ce qu'il peut confier à l'IA."
+   ],
+   "prix": 0,
+   "prix_actuel_affiche": null,
+   "lien_stripe": "",
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   },
+   "titre_carte": "15 minutes pour savoir où l'IA te fait gagner du temps",
+   "phrase_carte": "Offert, sans engagement. On regarde ta journée, et tu repars avec deux usages.",
+   "recois_liste": [
+    "2 usages concrets possibles tout de suite",
+    "Ce qu'il ne faut surtout pas confier à une IA dans ton activité",
+    "Un compte rendu de 5 lignes le jour même"
+   ],
+   "bouton_paiement": "Je réserve mes 15 minutes"
+  },
+  {
+   "id": "parcours-dirigeant",
+   "fiche": "E2",
+   "type": "offre",
+   "couloir": "entreprise",
+   "statut": "live",
+   "page": "/dirigeants/",
+   "nom": "Le parcours dirigeant",
+   "nom_carte": "Le parcours dirigeant",
+   "rubrique": "En individuel",
+   "promesse": "En un mois, l'IA installée dans ta façon de travailler, avec des règles claires pour toi et ton équipe.",
+   "sous_titre": "Quatre séances pour que l'IA travaille pour toi, pas l'inverse.",
+   "format": "4 séances de 1 h 30",
+   "points_carte": [
+    "Sur tes vrais dossiers, pas sur des exemples",
+    "Des règles claires pour toi et ton équipe",
+    "Un plan à 90 jours que tu peux tenir"
+   ],
+   "benefices": [
+    "Sur tes vrais dossiers, pas sur des exemples",
+    "Des règles claires pour toi et ton équipe",
+    "Un plan à 90 jours que tu peux tenir"
+   ],
+   "deroule_titre": "Les quatre séances",
+   "deroule": [
+    {
+     "duree": "Séance 1",
+     "t": "Ta journée, tes trois irritants, ce que tu fais déjà."
+    },
+    {
+     "duree": "Séance 2",
+     "t": "On installe deux usages sur tes vrais dossiers."
+    },
+    {
+     "duree": "Séance 3",
+     "t": "Tes règles. Ce qu'on confie, ce qu'on ne confie pas, qui valide. Première version de ta mini-charte."
+    },
+    {
+     "duree": "Séance 4",
+     "t": "Bilan, plan à 90 jours, et ce qu'un assistant comme Axio pourrait prendre en charge."
+    }
+   ],
+   "recois": [
+    "La carte de tes usages.",
+    "Ta mini-charte.",
+    "Ton plan à 90 jours."
+   ],
+   "option": "Et si tu veux continuer après les quatre séances, il y a un suivi mensuel en option.",
+   "pour_qui": [
+    "Tu diriges une petite entreprise ou tu es à ton compte.",
+    "Tu veux te servir de l'IA dans ton travail, et savoir quoi dire à ton équipe."
+   ],
+   "pas_pour_qui": [
+    "Tu es dans une grande entreprise qui passe par un appel d'offres."
+   ],
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "carte_bouton": "Voir le parcours",
+   "accroche_quiz": "Quatre séances, sur tes vrais dossiers.",
+   "faq": [
+    {
+     "q": "J'ai déjà ChatGPT, ça sert à quoi ?",
+     "r": "ChatGPT est un outil. Le parcours, c'est savoir quoi lui confier, comment vérifier, et comment en parler à ton équipe."
+    },
+    {
+     "q": "Mes données clients ?",
+     "r": "C'est la séance 3. On fixe ensemble ce qui ne sort jamais."
+    },
+    {
+     "q": "En visio ou sur place ?",
+     "r": "En visio. Sur place possible en Île-de-France."
+    }
+   ],
+   "badge": "Sur 1 mois",
+   "recois_carte": "Ta carte des usages, ta mini-charte, ton plan à 90 jours.",
+   "sauras": [
+    "Savoir où l'IA te fait gagner du temps dans ta journée",
+    "Installer deux usages concrets sur tes vrais dossiers",
+    "Fixer des règles claires pour ton équipe",
+    "Avoir un plan à 90 jours que tu peux tenir",
+    "Briller auprès de tes clients avec des réponses plus rapides"
+   ],
+   "prix": 990,
+   "prix_actuel_affiche": null,
+   "lien_stripe": "",
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   },
+   "prix_libelle": "990 € HT",
+   "titre_carte": "En un mois, l'IA travaille pour toi, pas l'inverse",
+   "phrase_carte": "Quatre séances sur tes vrais dossiers, pour toi et ton équipe.",
+   "recois_liste": [
+    "4 séances de 1 h 30 sur tes vrais dossiers",
+    "Ta carte des usages",
+    "La mini-charte de ton équipe",
+    "Ton plan à 90 jours",
+    "1 mois de questions par email entre les séances"
+   ],
+   "bouton_paiement": "Je commence par le scan offert",
+   "vers_scan": true,
+   "_prix": "afficher_prix passe à true seulement après l'accord de Karim"
+  },
+  {
+   "id": "atelier-equipe",
+   "fiche": "E3",
+   "type": "offre",
+   "couloir": "entreprise",
+   "statut": "live",
+   "page": "/equipes/",
+   "nom": "L'atelier d'équipe",
+   "nom_carte": "L'atelier d'équipe",
+   "rubrique": "En groupe, avec ton équipe",
+   "promesse": "Une demi-journée pour que toute l'équipe parle le même langage sur l'IA, et reparte avec ses règles écrites.",
+   "sous_titre": "Une demi-journée pour que tout le monde avance ensemble. Et une charte écrite par l'équipe, pas imposée.",
+   "format": "Une demi-journée (3 h 30)",
+   "points_carte": [
+    "Toute l'équipe dans la même pièce",
+    "Des règles écrites ensemble, donc respectées",
+    "Une affiche pour que ça tienne dans le temps"
+   ],
+   "benefices": [
+    "Ceux qui s'en servent en douce et ceux qui en ont peur, dans la même pièce",
+    "Des règles écrites ensemble, donc respectées",
+    "Une affiche pour que ça tienne dans le temps"
+   ],
+   "deroule_titre": "La demi-journée",
+   "deroule": [
+    {
+     "duree": "30 min",
+     "t": "Ce que chacun fait déjà avec l'IA, sans jugement."
+    },
+    {
+     "duree": "1 h",
+     "t": "Démonstration sur les vrais cas de l'équipe."
+    },
+    {
+     "duree": "1 h",
+     "t": "Les règles. Ce qu'on confie, ce qu'on ne confie pas, qui valide, comment on le dit aux clients."
+    },
+    {
+     "duree": "45 min",
+     "t": "On écrit la charte ensemble."
+    },
+    {
+     "duree": "15 min",
+     "t": "La suite."
+    }
+   ],
+   "recois": [
+    "La charte mise en forme, sous 5 jours.",
+    "Une affiche des règles de l'équipe.",
+    "Le support de l'atelier."
+   ],
+   "pour_qui": [
+    "Dans ton équipe, certains s'en servent déjà, chacun à sa façon, et d'autres en ont peur.",
+    "Tu veux que l'équipe écrive ses règles elle-même."
+   ],
+   "pas_pour_qui": [
+    "Tu es dans une grande entreprise qui passe par un appel d'offres."
+   ],
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "carte_bouton": "Voir l'atelier",
+   "accroche_quiz": "Une demi-journée, et une charte écrite par l'équipe.",
+   "faq": [
+    {
+     "q": "Et ceux qui ne s'en sont jamais servis ?",
+     "r": "Ils ont leur place. On commence par un tour de table sans jugement, sur ce que chacun fait ou ne fait pas avec l'IA."
+    },
+    {
+     "q": "Par quoi on commence ?",
+     "r": "Par le scan offert. En 15 minutes, on regarde ta journée. Ensuite on te dit si l'atelier convient à ton équipe."
+    }
+   ],
+   "badge": "Avec ton équipe",
+   "recois_carte": "Votre charte mise en forme et une affiche des règles.",
+   "etiquette": "Avec ton équipe · une demi-journée",
+   "titre_surligne": "L'atelier [d'équipe]",
+   "bulles": [
+    "La moitié de l'équipe en a peur, l'autre moitié en abuse.",
+    "On a écrit notre charte ensemble. Elle est affichée dans le bureau."
+   ],
+   "sauras": [
+    "Mettre toute l'équipe au même niveau",
+    "Arrêter les usages en douce",
+    "Écrire ensemble les règles de l'équipe",
+    "Gagner du temps sur les tâches répétitives, dès la semaine suivante"
+   ],
+   "prix": 1900,
+   "prix_actuel_affiche": null,
+   "lien_stripe": "",
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   },
+   "prix_libelle": "à partir de 1 900 € HT",
+   "titre_carte": "Une demi-journée, et toute l'équipe avance ensemble",
+   "phrase_carte": "Un atelier sur vos vrais cas, et des règles que tout le monde a comprises.",
+   "recois_liste": [
+    "Un atelier de 3 h 30 sur vos vrais cas",
+    "La charte de l'équipe mise en forme sous 5 jours",
+    "Une affiche des règles de l'équipe",
+    "Le support de l'atelier"
+   ],
+   "bouton_paiement": "Je commence par le scan offert",
+   "vers_scan": true,
+   "_prix": "afficher_prix passe à true seulement après l'accord de Karim"
+  },
+  {
+   "id": "cohorte",
+   "fiche": "P9",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "draft",
+   "page": "/cohorte/",
+   "nom": "Apprivoiser l'IA en 4 semaines",
+   "nom_carte": "La cohorte 4 semaines",
+   "rubrique": "En petit groupe",
+   "promesse": "Quatre semaines en petit groupe pour installer l'IA dans ton quotidien.",
+   "sous_titre": "Pour continuer après le cours du mercredi midi. Un petit groupe, un live par semaine et un exercice sur tes vrais dossiers.",
+   "format": "4 lives d'une heure, le mercredi soir",
+   "benefices": [
+    "Un groupe de 8 à 12 personnes",
+    "Un exercice par semaine, sur tes vrais dossiers",
+    "Un groupe WhatsApp animé par Renaud"
+   ],
+   "deroule_titre": "Les quatre semaines",
+   "deroule": [
+    {
+     "duree": "Semaine 1",
+     "t": "Comprendre et premiers usages."
+    },
+    {
+     "duree": "Semaine 2",
+     "t": "Tes papiers et ton quotidien."
+    },
+    {
+     "duree": "Semaine 3",
+     "t": "Vérifier, protéger tes données, repérer les arnaques."
+    },
+    {
+     "duree": "Semaine 4",
+     "t": "Ton plan perso : ce que tu gardes, ce que tu lâches."
+    }
+   ],
+   "recois": [
+    "Un exercice à faire entre deux lives.",
+    "Le groupe WhatsApp, pour poser tes questions quand elles viennent."
+   ],
+   "pour_qui": [
+    "Tu as suivi le cours du mercredi midi et tu veux continuer."
+   ],
+   "pas_pour_qui": [
+    "Tu cherches une formation pour ton métier ou ta carrière. Ici, on reste sur la vie de tous les jours."
+   ],
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "faq": [],
+   "etiquette": "En petit groupe · 4 semaines",
+   "titre_surligne": "Apprivoiser l'IA [en 4 semaines]",
+   "remplacee_par": "programme"
+  },
+  {
+   "id": "soiree",
+   "fiche": "E6",
+   "type": "offre",
+   "couloir": "entreprise",
+   "statut": "draft",
+   "page": "/soiree/",
+   "nom": "La soirée « L'IA sans peur »",
+   "nom_carte": "La soirée L'IA sans peur",
+   "rubrique": "Pour une structure",
+   "promesse": "Une soirée pour parler de l'IA sans peur, avec une démonstration en direct et du temps pour les questions.",
+   "sous_titre": "1 h 30 pour ton association, ton CSE, ton club ou ta commune. Les trois peurs, une démonstration, les bons réflexes et tes questions.",
+   "format": "1 h 30",
+   "benefices": [
+    "Pour un public qui débute",
+    "Une démonstration en direct",
+    "Chacun repart avec les checklists imprimées"
+   ],
+   "deroule_titre": "La soirée",
+   "deroule": [
+    {
+     "duree": "1",
+     "t": "Les trois peurs : le travail, les enfants, les arnaques."
+    },
+    {
+     "duree": "2",
+     "t": "Une démonstration en direct."
+    },
+    {
+     "duree": "3",
+     "t": "Les bons réflexes pour s'en servir sans se faire avoir."
+    },
+    {
+     "duree": "4",
+     "t": "30 minutes de questions."
+    }
+   ],
+   "recois": [
+    "Les checklists imprimées, pour chaque participant."
+   ],
+   "pour_qui": [
+    "Tu organises des rencontres pour une association de parents d'élèves, un CSE, un club seniors, une mairie ou une médiathèque."
+   ],
+   "pas_pour_qui": [],
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "faq": [],
+   "recois_titre": "Ce que chacun emporte",
+   "couloir_libelle": "Pour ta structure",
+   "etiquette": "Pour une structure · une soirée",
+   "titre_surligne": "La soirée « [L'IA sans peur] »"
+  },
+  {
+   "id": "charte-modele",
+   "fiche": "R9",
+   "type": "ressource",
+   "couloir": "entreprise",
+   "statut": "draft",
+   "page": "/gratuit/#charte",
+   "ancre": "charte",
+   "nom": "Le modèle de charte IA d'équipe",
+   "nom_carte": "Le modèle de charte",
+   "promesse": "Une page à remplir pour écrire les règles de ton équipe avec l'IA.",
+   "format": "Une page à remplir",
+   "afficher_prix": false,
+   "cta": {
+    "type": "page",
+    "label": "Voir le modèle",
+    "url": "/gratuit/#charte"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "modele": [
+    "Les outils qu'on utilise chez nous",
+    "Ce qu'on ne colle jamais dans une IA (données clients, données personnelles, chiffres non publiés…)",
+    "Qui valide avant que ça parte",
+    "Comment on le dit au client",
+    "À qui on pose une question en cas de doute",
+    "Date de la prochaine révision"
+   ],
+   "faq": []
+  },
+  {
+   "id": "replay",
+   "fiche": "P4",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "draft",
+   "page": "",
+   "nom": "Le replay du cours et ses fiches",
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   }
+  },
+  {
+   "id": "charte-seule",
+   "fiche": "E4",
+   "type": "offre",
+   "couloir": "entreprise",
+   "statut": "draft",
+   "page": "",
+   "nom": "La charte IA d'équipe seule",
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   }
+  },
+  {
+   "id": "suivi",
+   "fiche": "E5",
+   "type": "offre",
+   "couloir": "entreprise",
+   "statut": "draft",
+   "page": "",
+   "nom": "Le suivi mensuel",
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   }
+  },
+  {
+   "id": "pack-coaching",
+   "fiche": "P2b",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/coaching/#pack",
+   "nom": "Le pack 3 coachings",
+   "nom_carte": "Le pack 3 coachings",
+   "promesse": "Trois heures de coaching individuel, espacées comme tu veux, pour un vrai suivi.",
+   "format": "3 × 1 h en visio",
+   "recois_liste": [
+    "3 coachings individuels d'une heure, à espacer comme tu veux",
+    "Ta fiche perso après chaque séance",
+    "Tes questions par email entre les séances"
+   ],
+   "bouton_paiement": "Je prends le pack",
+   "merci": "/merci/coaching/",
+   "afficher_prix": true,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé pour le pack",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "Je prends le pack",
+    "url": ""
+   },
+   "prix": 249,
+   "prix_actuel_affiche": null,
+   "lien_stripe": "",
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   }
+  },
+  {
+   "id": "passage-pack",
+   "fiche": "P2c",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "live",
+   "page": "/merci/coaching/",
+   "nom": "Passage au pack 3 coachings",
+   "nom_carte": "Passe au pack 3 coachings",
+   "promesse": "Tu viens de réserver un coaching : passe au pack 3 coachings pour 150 € de plus.",
+   "format": "2 coachings de plus",
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "Je passe au pack",
+    "url": ""
+   },
+   "note": "Proposé seulement après un coaching (page merci et email). Jamais en vitrine.",
+   "prix": 150,
+   "prix_actuel_affiche": null,
+   "lien_stripe": "",
+   "afficher_prix": true,
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   }
+  },
+  {
+   "id": "atelier-parents",
+   "fiche": "P11",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "draft",
+   "page": "",
+   "nom": "L'atelier parents en visio",
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   }
+  },
+  {
+   "id": "club",
+   "fiche": "P12",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "draft",
+   "page": "",
+   "nom": "Le club mensuel",
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   }
+  },
+  {
+   "id": "kit-entreprise",
+   "fiche": "E7",
+   "type": "offre",
+   "couloir": "entreprise",
+   "statut": "draft",
+   "page": "",
+   "nom": "Le kit « L'IA en entreprise »",
+   "afficher_prix": false,
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   }
+  },
+  {
+   "id": "guide-tpe",
+   "fiche": "Boutique",
+   "type": "produit",
+   "couloir": "entreprise",
+   "statut": "draft",
+   "page": "/boutique/guide-tpe/",
+   "nom": "L'IA pour ta petite entreprise",
+   "nom_carte": "Le guide « L'IA pour ta petite entreprise »",
+   "badge": "Pour les pros",
+   "etiquette": "Guide PDF · 42 pages · Pour les pros",
+   "titre_surligne": "L'IA dans ta petite entreprise, [sans y passer tes soirées]",
+   "promesse": "Un guide pour t'en servir sur ce qui te prend le plus de temps, avec un plan pour les 4 semaines qui viennent.",
+   "sous_titre": "Un guide de 42 pages pour comprendre l'IA, puis t'en servir sur ce qui te prend le plus de temps : répondre aux clients, te faire connaître, la paperasse. Et un plan pour les 4 semaines qui viennent.",
+   "format": "Guide PDF · 42 pages",
+   "points_carte": [
+    "Répondre aux clients sans y passer tes soirées",
+    "Te faire connaître, la paperasse",
+    "Un plan pour les 4 semaines qui viennent"
+   ],
+   "benefices": [
+    "Ce qu'il faut comprendre avant de t'en servir",
+    "Tes clients, ta visibilité, ta paperasse",
+    "Un plan pour les 4 semaines à venir"
+   ],
+   "bulles": [
+    "Je réponds à mes mails clients le soir, après ma journée.",
+    "L'IA me prépare les réponses, je relis et j'envoie. Je garde mes soirées."
+   ],
+   "deroule_rub": "Le contenu",
+   "deroule_titre": "Ce qu'il y a dedans",
+   "deroule": [
+    {
+     "duree": "Partie 1",
+     "t": "Comprendre l'IA avant de t'en servir"
+    },
+    {
+     "duree": "Partie 2",
+     "t": "Répondre à tes clients sans y passer tes soirées"
+    },
+    {
+     "duree": "Partie 3",
+     "t": "Te faire connaître sans y passer tes dimanches"
+    },
+    {
+     "duree": "Partie 4",
+     "t": "La paperasse"
+    },
+    {
+     "duree": "Partie 5",
+     "t": "Où tu en es"
+    },
+    {
+     "duree": "Partie 6",
+     "t": "Ton plan pour les 4 semaines à venir"
+    }
+   ],
+   "recois": [
+    "Le PDF par email, juste après le paiement.",
+    "Une facture.",
+    "Une question par email à Renaud si un passage coince."
+   ],
+   "recois_carte": "Le PDF par email, juste après le paiement.",
+   "pour_qui": [
+    "Tu diriges une TPE, tu es artisan, commerçant ou indépendant.",
+    "Tu débutes avec l'IA."
+   ],
+   "pas_pour_qui": [
+    "Tu t'en sers déjà tous les jours. Le parcours dirigeant te conviendra mieux."
+   ],
+   "faq": [
+    {
+     "q": "Comment je reçois mon achat ?",
+     "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
+    },
+    {
+     "q": "J'ai besoin d'une facture",
+     "r": "Tu la reçois par email après le paiement. Si tu as besoin d'un nom d'entreprise dessus, réponds à l'email de confirmation."
+    },
+    {
+     "q": "Le paiement est sécurisé ?",
+     "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
+    },
+    {
+     "q": "Il faut un abonnement payant à une IA ?",
+     "r": "Non. Tout fonctionne avec les versions gratuites."
+    }
+   ],
+   "afficher_prix": true,
+   "prix_interne": 29,
+   "prix_unite": "le guide",
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé pour le commander",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "Je prends le guide · 29 €",
+    "url": ""
+   },
+   "carte_bouton": "Voir le guide",
+   "retractation": [
+    "Je demande à recevoir le guide tout de suite, avant la fin du délai de rétractation de 14 jours.",
+    "Je reconnais qu'en le recevant, je perds mon droit de rétractation."
+   ]
+  },
+  {
+   "id": "kit-parents",
+   "fiche": "P7",
+   "type": "produit",
+   "couloir": "toi",
+   "statut": "draft",
+   "page": "/boutique/kit-parents/",
+   "nom": "Protéger tes parents",
+   "nom_carte": "Le kit « Protéger tes parents »",
+   "badge": "En prévente",
+   "etiquette": "Kit · En prévente · Sortie le 19 février",
+   "titre_surligne": "Protéger tes parents [des arnaques à l'IA]",
+   "promesse": "10 situations pour aider tes parents à s'en servir sans se faire avoir. Sortie le 19 février.",
+   "sous_titre": "10 situations, de la voix clonée au faux SMS, pour aider tes parents à s'en servir sans se faire avoir. Et la conversation à avoir avec eux, sans les vexer.",
+   "format": "Kit PDF + 3 vidéos",
+   "points_carte": [
+    "La voix clonée, les faux SMS, les fausses vidéos",
+    "Une page par situation, en gros caractères",
+    "Bonus prévente : 30 min de questions en visio"
+   ],
+   "benefices": [
+    "Une page par situation, à laisser près du téléphone",
+    "Ce qu'on fait, ce qu'on vérifie",
+    "La conversation à avoir avec eux"
+   ],
+   "bulles": [
+    "Ma mère a reçu un appel avec la voix de mon frère.",
+    "On a un mot de passe familial. Elle raccroche et elle rappelle."
+   ],
+   "deroule_rub": "Le contenu",
+   "deroule_titre": "Les 10 situations",
+   "avant": "Pour chaque situation : ce qu'il faut savoir, ce que tu demandes, ce que tu vérifies, et le piège à éviter.",
+   "deroule": [
+    {
+     "duree": "1",
+     "t": "La voix clonée au téléphone"
+    },
+    {
+     "duree": "2",
+     "t": "Les faux SMS : colis, amende, compte bloqué"
+    },
+    {
+     "duree": "3",
+     "t": "Choisir un mot de passe familial"
+    },
+    {
+     "duree": "4",
+     "t": "Installer un assistant simple sur leur téléphone"
+    },
+    {
+     "duree": "5",
+     "t": "Leur montrer la dictée vocale"
+    },
+    {
+     "duree": "6",
+     "t": "Comprendre un courrier de la caisse de retraite ou de la banque"
+    },
+    {
+     "duree": "7",
+     "t": "Repérer une fausse vidéo"
+    },
+    {
+     "duree": "8",
+     "t": "Que faire si c'est arrivé"
+    },
+    {
+     "duree": "9",
+     "t": "Partager des photos sans risque"
+    },
+    {
+     "duree": "10",
+     "t": "La conversation à avoir avec eux, sans les vexer"
+    }
+   ],
+   "recois": [
+    "Le kit en PDF, une page par situation, en gros caractères pour être imprimé et laissé près du téléphone.",
+    "3 courtes vidéos.",
+    "Les deux par email, le vendredi 19 février 2027.",
+    "Bonus réservé à la prévente : une séance de questions-réponses en visio de 30 minutes, le mercredi 24 février 2027 à 18 h 30."
+   ],
+   "recois_carte": "Le kit par email le 19 février, et le bonus en visio le 24.",
+   "pour_qui": [
+    "Tes parents ou tes grands-parents ont un téléphone et tu t'inquiètes pour eux.",
+    "Tu veux leur expliquer sans les vexer."
+   ],
+   "pas_pour_qui": [
+    "Tu cherches une installation à domicile."
+   ],
+   "faq": [
+    {
+     "q": "Comment je reçois mon achat ?",
+     "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
+    },
+    {
+     "q": "Je peux changer d'avis ?",
+     "r": "Les conditions de rétractation sont détaillées dans nos CGV."
+    },
+    {
+     "q": "Le paiement est sécurisé ?",
+     "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
+    },
+    {
+     "q": "Il faut un abonnement payant à une IA ?",
+     "r": "Non. Tout fonctionne avec les versions gratuites."
+    }
+   ],
+   "afficher_prix": true,
+   "prix_interne": 15,
+   "prix_unite": "le kit",
+   "cta": {
+    "type": "dm",
+    "label": "Écris-moi en privé pour le précommander",
+    "url": "mailto:renaud@isaxio.com"
+   },
+   "cta_paiement": {
+    "label": "Je le précommande · 15 €",
+    "url": ""
+   },
+   "carte_bouton": "Voir le kit",
+   "prevente": {
+    "sortie": "2027-02-19",
+    "sortie_texte": "vendredi 19 février 2027",
+    "bonus": "2027-02-24T18:30",
+    "bonus_texte": "mercredi 24 février 2027 à 18 h 30",
+    "encadre": "Le kit sort le vendredi 19 février 2027. Tu le reçois ce jour-là par email. Si on ne tient pas cette date, on te rembourse en entier, sans que tu aies à le demander. Et tu peux changer d'avis pendant 14 jours après ton achat."
+   }
+  },
+  {
+   "id": "cercle",
+   "fiche": "C1",
+   "type": "offre",
+   "couloir": "toi",
+   "statut": "waitlist",
+   "page": "/cercle/",
+   "nom": "Le Cercle Isaxio",
+   "nom_carte": "Le Cercle Isaxio",
+   "promesse": "L'IA change chaque mois. Le Cercle, c'est le rendez-vous pour rester à jour, poser tes questions et avancer avec d'autres, sans y passer tes soirées.",
+   "format": "Abonnement · liste d'attente",
+   "afficher_prix": true,
+   "prix_membre_fondateur": true,
+   "lien_stripe": "",
+   "statut_note": "Liste d'attente seulement. Ouvre quand Renaud écrit « Cercle ouvert ».",
+   "formules": [
+    {
+     "id": "essentiel",
+     "nom": "Essentiel",
+     "prix": "29 €/mois ou 290 €/an",
+     "pour": "",
+     "recois": [
+      "Un live mensuel de questions-réponses",
+      "Les replays",
+      "La veille de la semaine en 5 minutes",
+      "La communauté d'entraide"
+     ]
+    },
+    {
+     "id": "pro",
+     "nom": "Pro",
+     "prix": "899 €/an",
+     "pour": "Dirigeants, indépendants",
+     "recois": [
+      "Tout l'Essentiel",
+      "Un live mensuel réservé aux pros avec Renaud et Karim",
+      "Ton cas traité en direct une fois par mois",
+      "Tous les kits et modèles Isaxio Lab"
+     ]
+    }
+   ],
+   "cta": {
+    "type": "form",
+    "label": "Je rejoins la liste des fondateurs",
+    "url": "/cercle/#liste"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "places": null,
+   "garantie": null,
+   "bonus": {
+    "texte": "",
+    "date_limite": null
+   },
+   "prix": null,
+   "prix_actuel_affiche": null
+  }
+ ],
+ "faq_boutique": [
+  {
+   "q": "Comment je reçois mon achat ?",
+   "r": "Par email, juste après le paiement pour le guide, le 19 février pour le kit, sous 24 h pour la carte cadeau."
+  },
+  {
+   "q": "Je peux changer d'avis ?",
+   "r": "Les conditions de rétractation sont détaillées dans nos CGV."
+  },
+  {
+   "q": "J'ai besoin d'une facture",
+   "r": "Tu la reçois par email après le paiement. Si tu as besoin d'un nom d'entreprise dessus, réponds à l'email de confirmation."
+  },
+  {
+   "q": "Le paiement est sécurisé ?",
+   "r": "Il passe par Stripe. On ne voit jamais ta carte bancaire."
+  },
+  {
+   "q": "Il faut un abonnement payant à une IA ?",
+   "r": "Non. Tout fonctionne avec les versions gratuites."
+  }
+ ],
+ "_lisez_moi_prix": "Règle d'or des prix (brief du 22/12/2026) : tant que lien_stripe est vide, le site affiche prix_actuel_affiche (le prix du lien de paiement en place, ou rien). Le jour où Renaud donne le nouveau lien Stripe d'une offre, on le colle dans lien_stripe : le site affiche alors prix et le bouton paie directement. Une valeur par offre. Pour le cours, lien_stripe remplace aussi le lien de la page du cours (ia-au-quotidien). afficher_prix à false = « On en parle d'abord » (parcours et atelier : accord de Karim)."
 }

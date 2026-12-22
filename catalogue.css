@@ -102,10 +102,10 @@ input[name=couloir]{position:absolute;opacity:0;pointer-events:none}
 .onglets{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(22px,3vw,36px) 0}
 .onglets label{cursor:pointer;border:3px solid var(--ink);border-radius:12px;padding:15px 22px 13px;background:var(--card);font-weight:800;font-stretch:88%;font-size:clamp(19px,2vw,26px);line-height:1.1;transition:transform .14s var(--ease),box-shadow .14s var(--ease),background .14s,color .14s}
 .onglets label:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(23,19,15,.2)}
-#c1:checked~.onglets label[for=c1],#c2:checked~.onglets label[for=c2]{background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--red);transform:translate(-2px,-2px)}
-#c1:focus-visible~.onglets label[for=c1],#c2:focus-visible~.onglets label[for=c2]{outline:3px solid var(--red);outline-offset:3px}
+#c3:checked~.onglets label[for=c3],#c1:checked~.onglets label[for=c1],#c2:checked~.onglets label[for=c2]{background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--red);transform:translate(-2px,-2px)}
+#c3:focus-visible~.onglets label[for=c3],#c1:focus-visible~.onglets label[for=c1],#c2:focus-visible~.onglets label[for=c2]{outline:3px solid var(--red);outline-offset:3px}
 .volet{display:none}
-#c1:checked~.v1,#c2:checked~.v2{display:grid;animation:pose .45s var(--ease)}
+#c3:checked~.v3,#c1:checked~.v1,#c2:checked~.v2{display:grid;animation:pose .45s var(--ease)}
 @keyframes pose{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* fiche d'une checklist affichée dans la page */
@@ -180,3 +180,5 @@ p.fx-sans a{color:var(--ink);font-weight:700}
  .onglets label{flex:1 1 100%}
 }
 @media print{.tete,.pied,.o-quiz,.sous-form,.btn{display:none!important}body::before{display:none}}
+/* sous 600 px : l'intitulé de droite passe sous la rubrique au lieu de déborder */
+@media (max-width:600px){.entete{flex-wrap:wrap;gap:4px 20px}.entete span{white-space:normal}}

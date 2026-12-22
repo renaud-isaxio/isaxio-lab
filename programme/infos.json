@@ -1,0 +1,14 @@
+{
+ "programme": {
+  "dates": [],
+  "duree_min": 75,
+  "bonus_fin": null,
+  "bonus_texte": "",
+  "lien": "",
+  "prix": null
+ },
+ "passage_pack": {
+  "lien": "",
+  "prix": 150
+ }
+}

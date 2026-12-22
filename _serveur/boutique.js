@@ -6,8 +6,10 @@
 // /telecharger : sert le PDF payant seulement avec un jeton valide et non expiré. Les PDF sont des fichiers privés du Worker
 // (dossier _serveur/prive/, jamais publiés sur le site, jamais dans le dépôt), lus par le binding ASSETS.
 // Secrets (côté Cloudflare, jamais dans le dépôt) : RESEND_API_KEY, STRIPE_WEBHOOK_SECRET, LIENS_SECRET.
-// Variables (wrangler.toml) : LIEN_GUIDE, LIEN_KIT, LIEN_CADEAU = identifiants plink_… des liens de paiement Stripe.
+// Variables (wrangler.toml) : LIEN_GUIDE, LIEN_KIT, LIEN_CADEAU, LIEN_COURS, LIEN_PROGRAMME, LIEN_COACHING, LIEN_PACK, LIEN_PASSAGE = identifiants plink_… des liens de paiement Stripe.
+// Cours, programme, coaching, pack et passage au pack : voir achats.js (brief du 22/12/2026).
 
+import { suiteAchat } from './achats.js';
 const BASE = 'https://lab-isaxio-formulaires.isaxio.workers.dev';
 const DE = 'Renaud · Isaxio Lab <renaud@isaxio.com>';
 const RENAUD = 'renaud@isaxio.com';
@@ -68,13 +70,18 @@ export async function verifierStripe(corps, entete, secret, maintenant = Math.fl
   return v1.some((v) => egal(v, attendu));
 }
 
-function produit(session, env) {
+export function produit(session, env) {
   const lien = session.payment_link;
-  if (lien && lien === env.LIEN_GUIDE) return 'guide';
-  if (lien && lien === env.LIEN_KIT) return 'kit';
-  if (lien && lien === env.LIEN_CADEAU) return 'cadeau';
-  return { 2900: 'guide', 1500: 'kit', 5900: 'cadeau' }[session.amount_total] || null; // tant que les identifiants ne sont pas renseignés
+  const par_lien = { LIEN_GUIDE: 'guide', LIEN_KIT: 'kit', LIEN_CADEAU: 'cadeau', LIEN_COURS: 'cours', LIEN_COURS_ANCIEN: 'cours', LIEN_PROGRAMME: 'programme',
+    LIEN_COACHING: 'coaching', LIEN_PACK: 'pack', LIEN_PASSAGE: 'passage' };
+  for (const [v, t] of Object.entries(par_lien)) if (lien && env[v] && lien === env[v]) return t;
+  // tant que les identifiants ne sont pas renseignés : la date du mercredi, puis le montant
+  if (/^mercredi-\d{4}-\d{2}-\d{2}$/.test(String(session.client_reference_id || ''))) return 'cours';
+  const aBeneficiaire = (session.custom_fields || []).some((c) => c.key === 'beneficiaire' || /pr[ée]nom/i.test(c.label?.custom || ''));
+  if (session.amount_total === 9900) return aBeneficiaire ? 'cadeau' : 'coaching';
+  return { 2900: 'guide', 1500: 'kit', 5900: 'cadeau', 29700: 'programme', 24900: 'pack', 15000: 'passage' }[session.amount_total] || null;
 }
+const SUITES = ['cours', 'programme', 'coaching', 'pack', 'passage'];
 
 async function api(env, methode, chemin, corps, cle) {
   const h = { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' };
@@ -128,6 +135,22 @@ export async function stripe(req, env) {
   const beneficiaire = type === 'cadeau' ? champ('beneficiaire') : '';
   const optin = s.consent?.promotions === 'opt_in';
   try {
+    if (SUITES.includes(type)) { // offres du tunnel (brief du 22/12/2026) : emails d'achat et suivis dans achats.js
+      const r = await api(env, 'GET', '/contacts/' + encodeURIComponent(email));
+      const pr = r.status === 404 ? {} : ((await r.json()).properties || {});
+      const val = (k) => { const x = pr[k]; return String((x && typeof x === 'object' ? x.value : x) || ''); };
+      const achats = val('ACHATS').split(',').filter(Boolean);
+      const planifies = val('PLANIFIES').split(',').filter(Boolean);
+      const res = await suiteAchat(env, type, s, { email, prenom, nom, achats, promo: val('PROMO_IDS'), planifies, coursDate: val('COURS_DATE') });
+      const props = { ACHAT: type, ACHAT_DATE: new Date().toISOString().slice(0, 10), ACHATS: [...new Set([...achats, type])].join(','),
+        PROMO_IDS: type === 'programme' ? '' : [...val('PROMO_IDS').split(',').filter(Boolean), ...res.promo].join(','),
+        PLANIFIES: [...planifies, ...res.planifies].join(',') };
+      if (res.coursDate) props.COURS_DATE = res.coursDate;
+      if (r.status !== 404) await api(env, 'PATCH', '/contacts/' + encodeURIComponent(email), { properties: props });
+      else await api(env, 'POST', '/contacts', { email, first_name: prenom, unsubscribed: !optin, properties: { PRENOM: prenom, SOURCE: 'achat', ...props } });
+      if (optin && r.status === 404) await api(env, 'POST', '/events/send', { event: 'lab.boutique.optin', email, payload: { produit: type } }, s.id + '-optin');
+      return new Response('ok', { status: 200 });
+    }
     // 1. l'email lié à l'achat
     const lien = type === 'guide' ? await creerLien(env.LIENS_SECRET, 'guide') : '';
     const [sujet, paras] = emails(type, prenom, lien, { beneficiaire });

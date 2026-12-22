@@ -151,8 +151,9 @@ def ligne_offre(i):
 for lettre, p in QUIZ['profils'].items():
     conseils = ''.join(f'<li><span class="gros">{k}</span><p>{T(c)}</p></li>' for k, c in enumerate(p['conseils'], 1))
     jours = ''.join(f'<li><span class="j">Jour {k}</span><p>{T(c)}</p></li>' for k, c in enumerate(p['semaine'], 1))
-    ids = [i for i in p['offres']['toi'] if NOMS_OFFRES[i]['statut'] == 'live'][:2]
-    ids.append('scan' if 'scan' in p['offres']['entreprise'] else p['offres']['entreprise'][0])
+    ids = [i for i in p['offres']['toi'] if NOMS_OFFRES[i]['statut'] == 'live'][:1]
+    ids.append('programme' if ids[0] != 'programme' else 'coaching')   # la suite logique du tunnel
+    ids.append(p['offres']['entreprise'][0])
     corps = (f'<div class="fp"><h1>Ta fiche complète<em>{T(p["nom"])} face à l\'IA</em></h1>'
              f'<p class="intro">{T(p["texte"])}</p>'
              f'<p class="rub2">{T(p["conseils_titre"])}</p><ol>{conseils}</ol>'
@@ -183,7 +184,7 @@ mark{white-space:nowrap;background:linear-gradient(transparent 8%,#f2b7aa 8%,#f2
 .bas{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:26px;font-weight:700;border-top:3px solid var(--paper);padding-top:18px}
 .bas b{font-family:var(--serif);font-style:italic;font-weight:700;color:#ff9d91;font-size:34px}
 </style>'''
-ecris('partage-lab', f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{PARTAGE}</head><body><div class="p"><p class="etq">Coaching IA · cours, séances et kits</p><h1>Ne passe pas à côté de l\'IA. <mark>Prends-la en main.</mark></h1><div class="bas"><span>Sans peur ni jargon · le mercredi midi, en visio</span><b>Isaxio Lab · lab.isaxio.com</b></div></div></body></html>')
+ecris('partage-lab', f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{PARTAGE}</head><body><div class="p"><p class="etq">Coaching IA · cours, programme et coaching</p><h1>Ne passe pas à côté de l\'IA. <mark>Prends-la en main.</mark></h1><div class="bas"><span>Sans peur ni jargon · le mercredi midi, en visio</span><b>Isaxio Lab · lab.isaxio.com</b></div></div></body></html>')
 travaux.append(dict(html='partage-lab', out='../partage-lab.jpg', type='jpg', w=1200, h=630))
 
 json.dump(travaux, open(R + '/_fabrique/travaux.json', 'w'), indent=1)

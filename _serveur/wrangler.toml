@@ -7,6 +7,10 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = false
 
+# chaque matin à 7 h (UTC) : programme les suivis du cours et les rappels du programme (voir achats.js)
+[triggers]
+crons = ["0 7 * * *"]
+
 [observability]
 enabled = false
 
@@ -24,3 +28,15 @@ run_worker_first = true
 LIEN_GUIDE = ""
 LIEN_KIT = ""
 LIEN_CADEAU = ""
+# offres du tunnel (brief du 22/12/2026) : identifiants plink_… des nouveaux liens Stripe, à remplir quand Renaud les a créés
+LIEN_COURS = ""
+LIEN_COURS_ANCIEN = ""
+LIEN_PROGRAMME = ""
+LIEN_COACHING = ""
+LIEN_PACK = ""
+LIEN_PASSAGE = ""
+# liens donnés par Renaud (vides = l'email dit « je t'envoie le lien »)
+LIEN_MEET = ""
+LIEN_GROUPE = ""
+LIEN_RDV = ""
+LIEN_FICHE_COURS = ""

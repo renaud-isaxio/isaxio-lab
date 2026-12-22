@@ -7,7 +7,8 @@
 
 const ORIGINE = 'https://lab.isaxio.com';
 const SITE = 'https://lab.isaxio.com/media/ressources/';
-const SOURCES = ['quiz', 'kits', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte'];
+const SOURCES = ['quiz', 'kits', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte', 'cercle'];
+const FORMULES = { essentiel: 'Essentiel', pro: 'Pro' }; // le Cercle Isaxio (liste d'attente des membres fondateurs)
 const PROFILS = { inquiet: "L'inquiet", curieux: 'Le curieux', deborde: 'Le débordé', accro: "L'accro" };
 const KITS = { papiers: "L'IA pour tes papiers", enfants: "L'IA et tes enfants", parents: 'Protéger tes parents', entretien: "Préparer un entretien avec l'IA" };
 const EVENEMENT = 'lab.inscription'; // nom de l'événement qui déclenche l'automatisation « Bienvenue » dans Resend
@@ -29,6 +30,7 @@ function ressource(d) {
     case 'gratuit-voix': return { lien: SITE + 'checklist-voix.pdf', nom: 'les 5 réflexes contre la voix clonée' };
     case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
     case 'gratuit-charte': return { lien: SITE + 'charte-ia-equipe-modele.pdf', nom: "le modèle de charte d'équipe" };
+    case 'cercle': return { lien: 'https://lab.isaxio.com/cercle/', nom: 'ta place sur la liste des membres fondateurs du Cercle Isaxio (' + (FORMULES[d.formule] || 'formule à choisir') + ')' };
     case 'kits': return { lien: 'https://lab.isaxio.com/kits/', nom: 'ta place sur la liste d\'attente du kit « ' + (KITS[d.kit] || 'choisi') + ' »' };
   }
 }
@@ -61,14 +63,15 @@ export async function traiter(req, env) {
   if (d.consentement !== 'oui') return reponse({ ok: false, raison: 'consentement' }, 400, ORIGINE);
   if (!SOURCES.includes(d.source)) return reponse({ ok: false, raison: 'source' }, 400, ORIGINE);
   if (d.source === 'quiz' && !PROFILS[d.profil]) return reponse({ ok: false, raison: 'profil' }, 400, ORIGINE);
+  if (d.source === 'cercle' && !FORMULES[d.formule]) return reponse({ ok: false, raison: 'formule' }, 400, ORIGINE);
 
   const res = ressource(d);
   const proprietes = {
-    PRENOM: prenom, SOURCE: d.source, PROFIL: d.profil || '', COULOIR: d.couloir || '', KIT: d.kit || '',
+    PRENOM: prenom, SOURCE: d.source, PROFIL: d.profil || '', COULOIR: d.couloir || '', KIT: d.kit || '', FORMULE: d.source === 'cercle' ? d.formule : '',
     INSCRIPTION: new Date().toISOString().slice(0, 10), RESSOURCE_LIEN: res.lien, RESSOURCE_NOM: res.nom, RESSOURCE_LIEN_2: res.lien2 || '',
   };
   // un champ vide n'efface pas ce qu'un formulaire précédent a enregistré (kit choisi, profil du quiz)
-  for (const k of ['PROFIL', 'COULOIR', 'KIT']) if (!proprietes[k]) delete proprietes[k]; // reste vrai même si la personne remplit ensuite un autre formulaire
+  for (const k of ['PROFIL', 'COULOIR', 'KIT', 'FORMULE']) if (!proprietes[k]) delete proprietes[k]; // reste vrai même si la personne remplit ensuite un autre formulaire
   try {
     await resend('/contacts', env.RESEND_API_KEY, { email, first_name: prenom, unsubscribed: false, properties: proprietes });
     await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
@@ -79,6 +82,7 @@ export async function traiter(req, env) {
 }
 
 import { stripe, telecharger } from './boutique.js';
+import { tacheDuMatin } from './achats.js';
 
 // aiguillage : / = formulaires du site, /stripe = paiements de la boutique, /telecharger = lien personnel du guide ou du kit
 export default {
@@ -89,4 +93,6 @@ export default {
     if (chemin === '/') return traiter(req, env);
     return new Response('Introuvable', { status: 404 });
   },
+  // chaque matin : les suivis du cours et les rappels du programme qui entrent dans la fenêtre de 30 jours de Resend
+  scheduled(ev, env, ctx) { ctx.waitUntil(tacheDuMatin(env)); },
 };

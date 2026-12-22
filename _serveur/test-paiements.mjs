@@ -1,0 +1,78 @@
+// Banc d'essai des paiements (brief du 22/12/2026, §9) : simule un webhook Stripe signé pour chaque offre et regarde
+// quels emails partiraient. Rien n'est envoyé : les appels à Resend et au site sont interceptés.
+// Usage : node _serveur/test-paiements.mjs
+import { stripe } from './boutique.js';
+import { tacheDuMatin } from './achats.js';
+
+const SECRET = 'whsec_essai_local';
+const enc = new TextEncoder();
+async function signe(corps, t) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const s = await crypto.subtle.sign('HMAC', k, enc.encode(t + '.' + corps));
+  return 't=' + t + ',v1=' + [...new Uint8Array(s)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+const INFOS = { programme: { dates: ['2027-02-04T19:00', '2027-02-11T19:00', '2027-02-18T19:00', '2027-02-25T19:00'], duree_min: 75, bonus_fin: '2027-01-20' }, passage_pack: { lien: '', prix: 150 } };
+let journal = [], contact = { status: 404, props: {} };
+const faux = async (url, o = {}) => {
+  if (url.includes('infos.json')) return new Response(JSON.stringify(INFOS), { status: 200 });
+  const corps = o.body ? JSON.parse(o.body) : null;
+  if (url.endsWith('/emails') && o.method === 'POST') { journal.push({ a: corps.to[0], sujet: corps.subject, quand: corps.scheduled_at || 'tout de suite', texte: corps.text }); return new Response(JSON.stringify({ id: 'em_' + journal.length }), { status: 200 }); }
+  if (url.includes('/cancel')) { journal.push({ annule: url.split('/emails/')[1] }); return new Response('{}', { status: 200 }); }
+  if (url.includes('/contacts?')) return new Response(JSON.stringify({ data: [{ id: 'c1', email: 'essai@example.com', first_name: 'Camille' }], has_more: false }), { status: 200 });
+  if (url.includes('/contacts/') && o.method === 'GET') return new Response(JSON.stringify({ properties: contact.props }), { status: contact.status });
+  if (url.includes('/contacts')) { journal.push({ contact: o.method, props: corps.properties }); return new Response('{}', { status: 200 }); }
+  return new Response('{}', { status: 200 });
+};
+globalThis.fetch = faux;
+const env = { RESEND_API_KEY: 'x', STRIPE_WEBHOOK_SECRET: SECRET, LIENS_SECRET: 'y', LIEN_MEET: '', LIEN_GROUPE: '', LIEN_RDV: '' };
+const MAINTENANT = Date.parse('2026-12-28T10:00:00Z');
+const vraiNow = Date.now; Date.now = () => MAINTENANT;
+
+async function paiement(nom, session, avant = { status: 404, props: {} }) {
+  journal = []; contact = avant;
+  const ev = { type: 'checkout.session.completed', data: { object: { id: 'cs_test_' + nom, payment_status: 'paid', customer_details: { email: 'essai@example.com', name: 'Camille Test' }, consent: { promotions: 'opt_in' }, ...session } } };
+  const corps = JSON.stringify(ev);
+  const r = await stripe(new Request('https://x/stripe', { method: 'POST', body: corps, headers: { 'Stripe-Signature': await signe(corps, Math.floor(MAINTENANT / 1000)) } }), env);
+  console.log(`\n== ${nom} → ${r.status} ${await r.text()}`);
+  for (const j of journal) {
+    if (j.sujet) console.log(`   email à ${j.a === 'renaud@isaxio.com' ? 'Renaud' : 'client'} · ${j.quand} · ${j.sujet}`);
+    else if (j.annule) console.log('   annule', j.annule);
+    else console.log('   contact', j.contact, JSON.stringify(j.props));
+  }
+  return journal;
+}
+const t = [];
+t.push(await paiement('cours (ancien lien 20 €)', { amount_total: 2000, client_reference_id: 'mercredi-2027-01-06' }));
+t.push(await paiement('cours, programme déjà acheté', { amount_total: 2900, client_reference_id: 'mercredi-2027-01-13' }, { status: 200, props: { ACHATS: { value: 'programme' } } }));
+t.push(await paiement('programme', { amount_total: 29700 }, { status: 200, props: { ACHATS: { value: 'cours' }, PROMO_IDS: { value: 'em_2,em_3' } } }));
+t.push(await paiement('coaching 99 €', { amount_total: 9900 }));
+t.push(await paiement('carte cadeau 99 €', { amount_total: 9900, custom_fields: [{ key: 'beneficiaire', label: { custom: 'Prénom de la personne' }, text: { value: 'Mamie' } }] }));
+t.push(await paiement('pack 249 €', { amount_total: 24900 }));
+t.push(await paiement('passage au pack 150 €', { amount_total: 15000 }));
+t.push(await paiement('guide 29 € (boutique, sans date)', { amount_total: 2900 }));
+Date.now = vraiNow;
+
+// vérifications
+const ok = (c, m) => { console.log((c ? 'ok  ' : '⚠ KO ') + m); if (!c) process.exitCode = 1; };
+const sujets = (j) => j.filter((x) => x.sujet && x.a !== 'renaud@isaxio.com').map((x) => x.sujet);
+ok(sujets(t[0]).length === 3 && t[0].some((x) => x.texte && /programme/.test(x.texte) && x.sujet.startsWith('Ta fiche')), 'cours : confirmation, lendemain avec le programme, rappel du bonus');
+ok(sujets(t[1]).length === 2 && !t[1].some((x) => x.texte && /\/programme\//.test(x.texte) && x.a !== 'renaud@isaxio.com'), 'cours après le programme : aucune relance du programme');
+ok(sujets(t[2]).length === 1 && t[2].filter((x) => x.annule).length === 2, 'programme : bienvenue (rappels trop lointains laissés à la tâche du matin), relances du cours annulées');
+ok(sujets(t[3])[0] === 'Ton coaching est réservé', 'coaching : confirmation et questionnaire');
+ok(/carte cadeau/i.test(sujets(t[4])[0]), 'carte cadeau 99 € : reconnue grâce au prénom du bénéficiaire');
+ok(sujets(t[5])[0] === 'Ton pack 3 coachings est réservé' && sujets(t[6])[0] === 'Tu passes au pack 3 coachings', 'pack et passage au pack');
+ok(/guide/i.test(sujets(t[7])[0] || ''), 'guide de la boutique : toujours reconnu');
+const tous = t.flat().filter((x) => x.texte).map((x) => x.sujet + ' ' + x.texte).join(' ');
+ok(!/[—;]/.test(tous.replace(/&[a-z]+;/g, '')) && !/patron|manifeste|OPCO/i.test(tous), 'textes : pas de tiret long, pas de point-virgule, aucun mot interdit');
+
+// la tâche du matin rattrape les rappels du programme, sans doublon
+globalThis.setTimeout = (f) => f();
+journal = []; contact = { status: 200, props: { ACHATS: { value: 'cours,programme' } } };
+let n1 = await tacheDuMatin(env, faux, Date.parse('2027-01-20T07:00:00Z'));
+const veilles1 = journal.filter((x) => x.sujet && /Demain/.test(x.sujet)).map((x) => x.quand);
+const planif = journal.find((x) => x.props && x.props.PLANIFIES)?.props.PLANIFIES || '';
+journal = []; contact = { status: 200, props: { ACHATS: { value: 'cours,programme' }, PLANIFIES: { value: planif } } };
+let n2 = await tacheDuMatin(env, faux, Date.parse('2027-01-30T07:00:00Z'));
+const veilles2 = journal.filter((x) => x.sujet && /Demain/.test(x.sujet)).map((x) => x.quand);
+console.log('\n== tâche du matin : 20/01 →', veilles1.join(', '), '| 30/01 →', veilles2.join(', '));
+ok(veilles1.length === 3 && veilles2.length === 1 && veilles2[0].startsWith('2027-02-24T17:00'), 'tâche du matin : 3 rappels le 20/01, le 4e le 30/01, veille à 18 h, jamais deux fois');

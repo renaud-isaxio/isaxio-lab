@@ -194,3 +194,35 @@ mark.sl{background:linear-gradient(transparent 8%,var(--sl) 8%,var(--sl) 92%,tra
 @media (max-width:860px){.question,.portes{grid-template-columns:1fr}}
 @media (max-width:560px){.sauras,.sauras.s8{grid-template-columns:1fr}.sauras.s8 .sv{flex-direction:row;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.porte{transition:none}.porte:hover{transform:none}}
+
+/* formules et tunnel (22/12/2026) : trame de carte, programme au centre, carte cadeau seule, bonus, pages merci */
+.carte .nom-o{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
+.carte .nom-o a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.carte .nom-o a:hover{color:var(--red2)}
+.carte.avant .nom-o a:hover{color:#ff9d91}
+.carte h3{margin-top:6px}
+.carte .tr{margin-top:16px;padding-top:12px;border-top:2px solid currentColor;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.carte ul.coches{margin-top:6px}
+.carte ul.coches li{padding-left:28px}
+.carte ul.coches li::before{width:17px;height:17px;top:.42em;border-radius:50%;background:var(--red2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.bonus-c{margin-top:14px;padding:11px 13px;border-radius:10px;background:#f2b7aa;color:var(--ink);font-size:15px;line-height:1.35;font-weight:650}
+.bonus-c b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
+.bonus-c.grand{font-size:18px;margin-top:20px}
+.carte .places,.carte .garantie{margin-top:12px}
+.sous-c{margin-top:12px;font-size:15px;font-weight:600;line-height:1.35}
+.sous-c a{color:inherit;font-weight:800}
+.cartes.seule{grid-template-columns:minmax(0,1fr)}
+.cartes.seule .carte{max-width:760px}
+@media (min-width:861px){.cartes.trio .carte.avant{transform:translateY(-14px)}}
+.r-toutes{margin-top:12px;font-weight:700;font-size:15px}
+.r-toutes a,.r-dl-fiche a,.r-liens a,.lien{color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer}
+.r-dl-fiche{margin:4px 0 14px;font-size:15px}
+.r-liens{margin-top:16px;font-size:15px}
+.lien-fort{display:inline-flex;align-items:center;gap:10px;color:var(--red2);font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.06em;font-size:15px;text-decoration:none}
+.lien-fort svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6}
+.suite-m{padding:clamp(22px,3vw,40px);max-width:820px}
+.suite-m .actions{margin-top:20px}
+.merci-p .titre{font-size:clamp(52px,9vw,128px)}
+@media (prefers-reduced-motion:reduce){.cartes.trio .carte.avant{transform:none}}
+.prix-p.txt{font-size:13px;background:transparent;color:inherit;border:2px solid currentColor}
+.carte.avant .prix-p.txt{background:transparent;color:var(--paper)}

@@ -7,8 +7,9 @@ import datetime as dt, json, re, html as H
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 MOIS_COURT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
 NBSP = " "
-PREUVE = "15 ans de projets digitaux chez Accenture, Groupe M6, Canal+ et BPCE · Cours en petit groupe, en visio, le mercredi midi"
-GARANTIE = "Si à la fin de l'heure tu estimes n'avoir rien appris d'utile, écris-nous dans les 24 heures et on te rembourse les 20 €. Sans justification."
+PREUVE_COURTE = "15 ans de projets digitaux chez Accenture, Groupe M6, Canal+ et BPCE"
+PREUVE = PREUVE_COURTE + " · Cours en petit groupe, en visio, le mercredi midi"   # seulement sur l'accueil et la page du cours
+GARANTIE = "Si à la fin de l'heure tu estimes n'avoir rien appris d'utile, écris-nous dans les 24 heures et on te rembourse. Sans justification."
 MENTION_BULLE = "Situation type, pas un témoignage."
 ESTIMATION = "Estimation à partir de tes chiffres. Ça ne garantit aucun résultat."
 
