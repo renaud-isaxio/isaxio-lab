@@ -1,4 +1,5 @@
 // Séquence de bienvenue du Lab, version du 22/12/2026 (le manifeste a quitté le site).
+// (Resend recalcule l'alias à partir du nom si on ne le renvoie pas : on le renvoie toujours.)
 // Met à jour les 3 modèles déjà branchés sur l'automatisation « Bienvenue Isaxio Lab » (mêmes alias, mêmes variables), puis les republie.
 // Usage : RESEND_API_KEY=re_... node _serveur/sequence-sans-manifeste.mjs            (met à jour et publie)
 //         RESEND_API_KEY=re_... node _serveur/sequence-sans-manifeste.mjs essai a@b.fr  (envoie les 3 emails à cette adresse, objet précédé de [Essai])
@@ -26,7 +27,7 @@ export const MODELES = [
     paras: ['Salut {{{PRENOM}}},', 'Un réflexe évite presque toutes les galères avec l\'IA : elle peut se tromper, avec beaucoup d\'assurance. Une date, une loi, un chiffre inventé, dit sur un ton très sûr.',
       'Donc pour tout ce qui compte (argent, santé, papiers, travail), tu vérifies.',
       'Petit exercice pour aujourd\'hui : demande-lui quelque chose que tu connais par cœur, ton métier, ta ville, ton sport. Et regarde où elle se trompe. Tu vas voir, ça rassure, et ça rend beaucoup plus fort.', 'Renaud'] },
-  { alias: 'lab-bienvenue-3', name: 'Lab · bienvenue 3 · une heure et tu ne passes plus à côté', subject: 'Une heure, et tu ne passes plus à côté',
+  { alias: 'lab-bienvenue-3', name: 'Lab · bienvenue 3 · une heure, plus à côté', subject: 'Une heure, et tu ne passes plus à côté',
     paras: ['Salut {{{PRENOM}}},', 'Si tu veux vraiment prendre l\'IA en main, sans y passer tes soirées, on fait un cours d\'une heure le mercredi midi, en visio. Pour débutants, sans rien installer. 20 €.',
       'En une heure : comment poser une bonne question, à quoi ça sert vraiment au quotidien et au travail, et comment repérer les erreurs et les arnaques.',
       'Les prochaines dates : <a href="https://lab.isaxio.com/ia-au-quotidien/">lab.isaxio.com/ia-au-quotidien/</a>',
@@ -44,7 +45,7 @@ if (mode === 'essai') {
   }
 } else {
   for (const m of MODELES) {
-    await api('PATCH', '/templates/' + m.alias, { name: m.name, subject: m.subject, from: DE, reply_to: 'renaud@isaxio.com', html: html(m.paras), text: texte(m.paras) });
+    await api('PATCH', '/templates/' + m.alias, { alias: m.alias, name: m.name, subject: m.subject, from: DE, reply_to: 'renaud@isaxio.com', html: html(m.paras), text: texte(m.paras) });
     await api('POST', '/templates/' + m.alias + '/publish');
     const t = await api('GET', '/templates/' + m.alias);
     console.log('publié', m.alias, '·', t.subject, '·', (t.html || '').includes('manifeste') ? 'MANIFESTE ENCORE LÀ' : 'sans manifeste');
