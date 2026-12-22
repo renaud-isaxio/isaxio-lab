@@ -15,4 +15,4 @@ for (;;) {
   }
   if (!page.has_more) break;
 }
-console.log(`Le Cercle, liste des fondateurs : ${n.essentiel + n.pro} inscrits (Essentiel ${n.essentiel}, Pro ${n.pro}) sur ${total} contacts.`);
+console.log(`Le Cercle, liste des fondateurs : ${n.essentiel + n.pro} inscrit(s) (Essentiel ${n.essentiel}, Pro ${n.pro}) sur ${total} contacts.`);
