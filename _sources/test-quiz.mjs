@@ -12,12 +12,21 @@ async function joue(p, rep, clavier) {
     else await p.click(`#q-rep label:nth-child(${rep[q] + 1})`);
     if (q < 7) await p.waitForFunction(n => document.getElementById('q-num').textContent.startsWith('Question ' + n), q + 2);
   }
-  await p.waitForSelector('#q-res:not([hidden])');
+  await p.waitForSelector('#q-res:not([hidden]), #q-porte:not([hidden])');
+  if (await p.isVisible('#q-porte')) {   // le résultat se débloque contre un prénom et un email (brief refonte)
+    PORTES.push(await p.evaluate(() => document.getElementById('q-res').hidden));
+    await p.fill('#f-quiz-p', 'Test'); await p.fill('#f-quiz-e', 'test@example.com'); await p.check('#f-quiz-n');
+    await p.click('#f-quiz button[type=submit]');
+    await p.waitForSelector('#q-res:not([hidden])');
+  }
   return p.evaluate(() => ({ nom: document.getElementById('r-nom').textContent, profil: document.getElementById('q-res').dataset.profil,
     offre: document.querySelector('#r-offre .nom-o')?.textContent.replace(/\u00a0/g, ' '), cartes: document.querySelectorAll('#q-res .carte').length, toutes: !!document.querySelector('.r-toutes a[href$="#formules"]'), rouges: document.querySelectorAll('#q-res .btn.rouge').length,
     acc: document.querySelector('#r-offre .acc')?.textContent, img: document.getElementById('r-img').getAttribute('src'), prix: document.getElementById('q-res').innerText.match(/\d+\s?€/g) }));
 }
+const PORTES = [], FORMS = [];
+const faux = r => { FORMS.push(r.request().postDataJSON()); r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }); };
 const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); const p = await ctx.newPage();
+await ctx.route(/workers\.dev/, faux);   // la fonction serveur est simulée : aucun contact créé pendant le test
 // la mesure d'audience est interceptée : rien ne part vraiment pendant le test
 await ctx.route(/umami\.is\/api/, r => r.fulfill({ status: 200, body: '{}' }));
 // une seule offre recommandée sur les 8 combinaisons profil × couloir (brief du 22/12/2026, §2.3), lien « Voir toutes les formules », un seul bouton principal
@@ -28,6 +37,8 @@ for (const [c, i8] of [['toi', 0], ['entreprise', 2], ['equipe', 3]]) for (const
   dis(r.profil === ['inquiet', 'curieux', 'deborde', 'accro'][k] && r.offre === voulu && r.cartes === 1 && r.toutes && r.rouges === 1,
       `${r.nom}, ${c} → ${r.offre} (${r.cartes} carte, ${r.rouges} bouton principal) · « ${r.acc || ''} » · prix visibles : ${r.prix}`);
 }
+dis(PORTES.length === 1 && PORTES[0] === true && FORMS.length === 1 && FORMS[0].source === 'quiz' && FORMS[0].consentement === 'oui' && FORMS[0].profil === 'inquiet' && FORMS[0].prenom === 'Test',
+    `porte du quiz : le résultat reste caché jusqu'au prénom et à l'email, puis s'affiche (envoi : source ${FORMS[0]?.source}, profil ${FORMS[0]?.profil}) · ensuite, plus de porte sur cet appareil`);
 let r = await joue(p, [1, 0, 0, 0, 1, 1, 2, 0]); dis(r.profil === 'curieux', 'égalité I 3, C 3, question 1 = C → ' + r.nom);
 r = await joue(p, [0, 1, 1, 1, 0, 0, 2, 0]); dis(r.profil === 'inquiet', 'égalité I 3, C 3, question 1 = I → ' + r.nom);
 r = await joue(p, [2, 0, 0, 0, 1, 1, 1, 0]); dis(r.profil === 'inquiet', 'égalité I 3, C 3, question 1 = D (hors égalité) → ' + r.nom + ' (premier profil à égalité rencontré)');
@@ -38,7 +49,7 @@ await p.click('#q-retour'); dis(await p.evaluate(() => document.getElementById('
 const envois = []; p.on('request', q => { if (q.method() !== 'GET') { const c = q.postData() || ''; if (!/umami/.test(q.url()) || /"data":\{[^}]|inquiet|curieux|deborde|accro/.test(c)) envois.push(q.url() + ' ' + c.slice(0, 600)); else console.log('    (mesure Umami sans réponse du quiz : ' + (JSON.parse(c).payload?.name || 'page vue') + ')'); } });
 r = await joue(p, [0, 0, 0, 0, 0, 0, 0, 0]); dis(envois.length === 0, 'aucune réponse envoyée hors du navigateur ' + envois.join(' | '));
 await p.screenshot({ path: dossier + '/quiz-resultat-ordinateur.png', fullPage: true });
-const m = await (await b.newContext({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' })).newPage();
+const cm = await b.newContext({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' }); await cm.route(/workers\.dev/, faux); const m = await cm.newPage();
 await m.goto(base + '/quiz/'); await m.click('#q-go'); await m.screenshot({ path: dossier + '/quiz-question-mobile.png', fullPage: true });
 await joue(m, [3, 3, 3, 3, 3, 3, 3, 2]); await m.screenshot({ path: dossier + '/quiz-resultat-mobile.png', fullPage: true });
 dis(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'résultat mobile sans débordement');

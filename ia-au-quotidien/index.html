@@ -256,6 +256,7 @@ body.avec-barre{padding-bottom:84px}}
   /* Mercredis sans cours : ajouter la date au format AAAA-MM-JJ, par exemple '2026-12-23' */
   var DATES_FERMEES=['2026-12-23','2026-12-30'];
   /* Le jour même, on peut encore réserver jusqu'à 11 h 30 */
+  var PREMIER_COURS='2027-01-06';
   var LIMITE_JOUR_MEME={h:11,m:30};
 
   var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -269,7 +270,7 @@ body.avec-barre{padding-bottom:84px}}
   d.setDate(d.getDate()+ecart);
   /* toujours 24 mercredis réservables : une date fermée est remplacée par le mercredi suivant */
   var dates=[];
-  while(dates.length<NB_SEMAINES){if(DATES_FERMEES.indexOf(iso(d))<0)dates.push(new Date(d));d.setDate(d.getDate()+7)}
+  while(dates.length<NB_SEMAINES){if(DATES_FERMEES.indexOf(iso(d))<0&&iso(d)>=PREMIER_COURS)dates.push(new Date(d));d.setDate(d.getDate()+7)}
 
   var cal=document.getElementById('calendrier'), plus=document.getElementById('plus'), btn=document.getElementById('reserver');
   var choix=null, toutVoir=false;

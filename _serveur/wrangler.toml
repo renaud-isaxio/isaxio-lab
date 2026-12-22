@@ -40,3 +40,5 @@ LIEN_MEET = "https://meet.google.com/jgq-vqeo-eiq"
 LIEN_GROUPE = ""
 LIEN_RDV = ""
 LIEN_FICHE_COURS = ""
+# segment Resend des inscrits (relance 2 jours avant chaque cours) : « General »
+SEGMENT_INSCRITS = "fa7592aa-0570-49e7-911b-c66046816a9f"

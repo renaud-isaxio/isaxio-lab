@@ -33,7 +33,8 @@ def regles_dates(R):
     s = open(R + "/ia-au-quotidien/index.html", encoding="utf-8").read()
     fermees = json.loads(re.search(r"var DATES_FERMEES=(\[[^\]]*\])", s).group(1).replace("'", '"'))
     h, m = re.search(r"var LIMITE_JOUR_MEME=\{h:(\d+),m:(\d+)\}", s).groups()
-    return {"fermees": fermees, "limite": [int(h), int(m)]}
+    debut = json.load(open(R + "/_content/config.json", encoding="utf-8")).get("PROCHAIN_COURS") or ""
+    return {"fermees": fermees, "limite": [int(h), int(m)], "debut": debut}
 
 
 def mercredis(regles, n=12, maintenant=None):
@@ -45,7 +46,7 @@ def mercredis(regles, n=12, maintenant=None):
     d += dt.timedelta(days=ecart)
     out = []
     while len(out) < n:
-        if d.isoformat() not in regles["fermees"]:
+        if d.isoformat() not in regles["fermees"] and d.isoformat() >= regles.get("debut", ""):
             out.append(d)
         d += dt.timedelta(days=7)
     return out
@@ -242,7 +243,7 @@ def pastilles_dates(racine, dates, n=4):
         f'<a class="pastille" href="{racine}ia-au-quotidien/?mercredi={x.isoformat()}#resa" data-umami-event="pastille-date">{court(x)}</a>' for x in dates[:n]) + "</div>"
 
 
-def temoignages(liste, offre=None, mini=3):
+def temoignages(liste, offre=None, mini=3, titre="Ce qu'ils [en disent]"):
     """Rien tant qu'il n'y a pas trois vrais témoignages (pour cette offre, sur une page d'offre)."""
     t = [x for x in liste if offre is None or x.get("offre") == offre]
     if len(t) < mini:
@@ -251,8 +252,8 @@ def temoignages(liste, offre=None, mini=3):
                      f'<figcaption><b>{esc(x["prenom"])}</b>, {esc(x["qui"])}</figcaption></figure>' for x in t)
     return f'''
   <section class="page bloc" data-bloc>
-    {etiquette("Ils ont commencé")}
-    <h2 class="t2" data-m>Ce qu'ils <mark class="sl">en disent</mark></h2>
+    {etiquette("Avis")}
+    <h2 class="t2" data-m>{surligne(titre)}</h2>
     <div class="cartes temoins">{cartes}</div>
   </section>'''
 

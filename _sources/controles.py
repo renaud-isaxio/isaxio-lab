@@ -10,6 +10,7 @@ fichiers = [f for f in fichiers if not f.startswith('_archives/')]   # archives 
 textes = [f for f in fichiers if re.search(r'\.(html|json|js|css|py|mjs|md|xml|svg|txt)$', f) or f == 'CNAME']
 NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|manifeste|quiz|kits|seance|coaching|programme|cercle|merci|cadeau|dirigeants|equipes|cohorte|soiree|boutique)/|_content/|catalogue\.|media/ressources/|sitemap)')
 offres = json.load(open(R + '/_content/offres.json', encoding='utf-8'))['offres']
+CFG = json.load(open(R + '/_content/config.json', encoding='utf-8'))
 drafts = sorted({o['page'].split('#')[0] for o in offres if o['statut'] == 'draft' and o.get('page') and not o['page'].startswith('/gratuit')})
 if not json.load(open(R + '/_content/config.json', encoding='utf-8')).get('BOUTIQUE_OUVERTE'): drafts = sorted(set(drafts) | {'/boutique/'})
 
@@ -130,16 +131,23 @@ acc = open(R + '/index.html', encoding='utf-8').read()
 dis('cercle/' not in re.search(r'<nav[^>]*class="[^"]*menu.*?</nav>|<header.*?</header>', acc, re.S).group(0), 'le Cercle n\'est pas dans le menu principal')
 b = par_id['programme'].get('bonus') or {}
 dis(not b.get('date_limite') or 'data-fin="' + b['date_limite'] + '"' in open(R + '/programme/index.html', encoding='utf-8').read() or K.bonus_actif(par_id['programme']) is None, 'bonus du programme : affiché avec sa date réelle seulement, retiré après')
+# 7 bis. l'appel principal de l'accueil (brief refonte) : prochain cours, jamais avant PROCHAIN_COURS, prix du lien en place, paiement direct
+_cta = re.search(r'<a class="btn rouge cta" href="([^"]+)" data-resa-date="([^"]*)"[^>]*><span class="cta-l"[^>]*>(.*?)</span>', acc, re.S)
+_pc = par_id['cours-mercredi']
+dis(bool(_cta) and _cta.group(2) >= (CFG.get('PROCHAIN_COURS') or '') and (H.unescape(_cta.group(3)).replace('\u202f', ' ').replace('\xa0', ' ').count(f"{_pc['prix']} €") == 1 or not _pc.get('lien_stripe'))
+    and (_cta.group(1).startswith(_pc.get('lien_stripe') or 'ia-au-quotidien') ), "accueil : bouton principal = prochain cours (date, 12 h, 1 h, prix) et paiement direct")
+dis(acc.count('class="btn rouge cta"') >= 4, "accueil : le bouton du cours revient en haut, après « Ce que tu sauras faire », après le calculateur et en bas")
 # 7. un seul bouton principal par page (une seule action en rouge, hors cartes de l'accueil et résultats cachés du quiz)
 def cible(h):
     h = H.unescape(h)
     if h.startswith('mailto:'): h = 'écrire : ' + re.sub(r'.*subject=([^&]*).*', r'\1', h)
     if 'scan' in h.lower(): return 'le scan offert'   # la section #scan et sa réservation : une seule action
     return re.sub(r'^(\.\./)+', '/', h)
-for p in ['programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
-    doc = open(f'{R}/{p}/index.html', encoding='utf-8').read()
-    corps = re.search(r'<main.*?</main>', doc, re.S).group(0)
-    rouges = {cible(m.group(1)) for m in re.finditer(r'<a class="btn rouge"[^>]*href="([^"]+)"', corps)}
+for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
+    doc = open(f'{R}/{p}/index.html' if p else f'{R}/index.html', encoding='utf-8').read()
+    corps = re.search(r'<main.*?</main>', doc, re.S).group(0) + ''.join(re.findall(r'<aside class="barre-mob.*?</aside>', doc, re.S))
+    corps = re.sub(r'<section class="page bloc" id="(formules|offres-pro)".*?</section>', '', corps, flags=re.S)   # les cartes de formules ont chacune leur bouton
+    rouges = {cible(m.group(1)) for m in re.finditer(r'<a class="btn rouge[^"]*"[^>]*href="([^"]+)"', corps)}
     ancre = {x for x in rouges if x.startswith('#')}   # la barre mobile renvoie à la section du bouton principal
-    dis(len(rouges - ancre) <= 1, f'/{p}/ : un seul bouton principal → {sorted(rouges - ancre)}')
+    dis(len(rouges - ancre) <= 1, f'/{p + "/" if p else ""} : un seul bouton principal → {sorted(rouges - ancre)}')
 print(f'{ko} échec(s)' if ko else 'contrôles : tout est bon'); sys.exit(1 if ko else 0)

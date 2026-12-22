@@ -14,14 +14,16 @@ async function audit(p, nom) {
 for (const [n, w] of [['mobile', 375], ['ordinateur', 1280]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
   await ctx.route(/umami\.is/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await ctx.route(/workers\.dev/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));   // aucun contact créé pendant l'audit
   for (const pg of pages) {
     const p = await ctx.newPage(); await p.goto(base + pg, { waitUntil: 'networkidle' }); await audit(p, n + ' ' + pg);
     if (pg === '/quiz/') {
       await p.click('#q-go'); await audit(p, n + ' /quiz/ (question)');
       for (let q = 0; q < 8; q++) { await p.click('#q-rep label:nth-child(1)'); if (q < 7) await p.waitForFunction(k => document.getElementById('q-num').textContent.startsWith('Question ' + k), q + 2); }
+      await p.waitForSelector('#q-porte:not([hidden])'); await audit(p, n + ' /quiz/ (porte : prénom et email)');
+      await p.fill('#f-quiz-p', 'Test'); await p.fill('#f-quiz-e', 'test@example.com'); await p.check('#f-quiz-n'); await p.click('#f-quiz button[type=submit]');
       await p.waitForSelector('#q-res:not([hidden])'); await audit(p, n + ' /quiz/ (résultat)');
     }
-    if (pg === '/') { await p.focus('#c1'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(700); await audit(p, n + ' / (onglet entreprise)'); }
     await p.close();
   }
 }

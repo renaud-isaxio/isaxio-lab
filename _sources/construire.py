@@ -156,6 +156,27 @@ input[name=qui]{position:absolute;opacity:0;pointer-events:none}
 .etapes li:last-child{border-bottom:2px solid var(--ink)}
 
 .t2 em{font-size:.5em}
+.btn.cta{flex-direction:column;align-items:flex-start;gap:6px;text-align:left;max-width:30em;padding:16px 22px 15px}
+.btn.cta .cta-l{font-size:15px;font-weight:650;font-stretch:96%;letter-spacing:0;text-transform:none;line-height:1.25}
+.btn.cta b{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:850}
+.lien-sec{display:inline-block;margin-top:14px;font-weight:700;font-size:16px;color:inherit;text-underline-offset:3px}
+.sombre .lien-sec{color:var(--paper)}
+.ancres{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:clamp(18px,2.4vw,28px);font-size:15px;font-weight:700}
+.ancres a{color:inherit;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px;opacity:.85}
+.ancres a:hover{opacity:1}
+.encart-pro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:clamp(22px,3vw,36px);padding:clamp(18px,2.4vw,26px);border:3px solid var(--ink);border-radius:14px;background:var(--card)}
+.encart-pro p{font-weight:850;font-stretch:84%;font-size:clamp(22px,2.4vw,30px);line-height:1.05}
+.encart-pro small{display:block;font-family:var(--sans);font-weight:600;font-stretch:100%;font-size:16px;color:var(--g1);margin-top:6px}
+.vid a{color:inherit;text-decoration:none;display:block}
+.gratuit-acc .carte-form{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px clamp(20px,3vw,44px);align-items:start}
+.gratuit-acc .carte-form>.rub,.gratuit-acc .carte-form>h3,.gratuit-acc .carte-form>.pro{grid-column:1}
+.gratuit-acc .carte-form>form,.gratuit-acc .carte-form>.fx-merci{grid-column:2;grid-row:1/span 4}
+.gratuit-acc .carte-form fieldset{display:flex;flex-wrap:wrap;gap:8px}
+.gratuit-acc .carte-form fieldset legend{width:100%}
+.gratuit-acc .carte-form fieldset label{flex:1 1 13em}
+.vid .voir{display:block;margin-top:6px;color:var(--red2);font-weight:800}
+@media (max-width:860px){.gratuit-acc .carte-form{grid-template-columns:1fr}.gratuit-acc .carte-form>form,.gratuit-acc .carte-form>.fx-merci{grid-column:1;grid-row:auto}}
+.vid a:hover h3{color:var(--red2)}
 main{overflow-x:clip}
 @media (max-width:860px){
  .hero .titre{font-size:clamp(40px,12.6vw,96px)}
@@ -165,13 +186,13 @@ main{overflow-x:clip}
  .rangs{grid-template-columns:1fr 1fr;row-gap:26px}
  .lettre{transform:none}
 }
-@media (max-width:480px){.btn{width:100%;justify-content:space-between}.fiche dl div{grid-template-columns:1fr;gap:2px}.tete nav{gap:2px 14px}.tete .ligne{font-size:13px;letter-spacing:.06em}}
+@media (max-width:480px){.btn{width:100%;justify-content:space-between}.btn.cta{max-width:none}.fiche dl div{grid-template-columns:1fr;gap:2px}.tete nav{gap:2px 14px}.tete .ligne{font-size:13px;letter-spacing:.06em}}
 '''
 # une entrée par vidéo publiée, la plus récente en premier (complété par lab_videos.py du Radar, le soir de chaque publication)
 VIDS = sorted(json.load(open(R + '/_content/videos.json', encoding='utf-8')), key=lambda v: v["publie_le"], reverse=True)
 vids = "".join(f'''
-      <article class="vid" data-m><figure><img src="media/accueil/{v["fichier"]}.webp" alt="{H.escape(v["alt"])}" width="800" height="1000" loading="lazy"></figure>
-        <h3>{K.T(v["titre"])}</h3><p>{K.T(v["apprend"])}</p></article>''' for v in VIDS)
+      <article class="vid" data-m><a href="{H.escape(v.get("reel") or CFG["INSTAGRAM"])}" target="_blank" rel="noopener" data-umami-event="video-{v["fichier"]}"><figure><img src="media/accueil/{v["fichier"]}.webp" alt="{H.escape(v["alt"])}" width="800" height="1000" loading="lazy"></figure>
+        <h3>{K.T(v["titre"])}</h3><p>{K.T(v["apprend"])} <span class="voir">Voir le reel</span></p></a></article>''' for v in VIDS)
 
 # les prix de la FAQ suivent la règle d'or : ceux des liens de paiement en place (offres.json)
 _P = {o["id"]: o for o in OFFRES}
@@ -179,19 +200,19 @@ _pc, _pk, _pg, _pp = (K.prix_texte(_P[i]) for i in ("cours-mercredi", "coaching"
 COUT = (f"Le cours du mercredi coûte {_pc}. " if _pc else "") + \
     (f"Le programme 4 semaines coûte {_pp}. " if _pp else "Le programme 4 semaines démarre en février, écris-moi pour réserver ta place. ") + \
     (f"Un coaching individuel coûte {_pk}" + (f", la carte cadeau aussi. " if _pg == _pk else (f", la carte cadeau {_pg}. " if _pg else ". ")) if _pk else "") + \
-    "Pour les dirigeants et les équipes, on en parle d'abord, et les 15 minutes de scan sont offertes."
+    "Pour les dirigeants et les équipes, c'est sur devis, après un scan offert de 15 minutes."
 FAQ_ACC = [
-    ("Par quoi je commence ?", "Par le diagnostic. Il prend deux minutes et te dit où tu en es. Ensuite, le cours du mercredi midi si c'est pour toi, ou le scan offert si c'est pour ton entreprise."),
-    ("Je n'y connais vraiment rien, c'est grave ?", "Au contraire. Le cours du mercredi midi est fait pour toi : on part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet."),
-    ("Je suis vraiment nul en informatique, c'est pour moi ?", "Oui. Il te faut un téléphone ou un ordinateur avec internet. On part de zéro et on va à ton rythme."),
+    ("Par quoi je commence ?", "Par le cours du mercredi midi si tu débutes. Tu veux d'abord savoir où tu en es ? Le diagnostic gratuit prend deux minutes."),
+    ("Je n'y connais vraiment rien, c'est grave ?", "Au contraire. Le cours du mercredi midi est fait pour toi : je pars de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet."),
+    ("Je suis vraiment nul en informatique, c'est pour moi ?", "Oui. Il te faut un téléphone ou un ordinateur avec internet. Je pars de zéro et je vais à ton rythme."),
     ("Combien ça coûte ?", COUT),
     ("Je dirige une petite entreprise, par où je commence ?", None),
     ("C'est pour mes parents, ça marche ?", "Oui. La carte cadeau et la checklist voix clonée sont faites pour ça. La carte leur offre une heure en visio, à leur rythme. La checklist est gratuite, tu peux la leur envoyer dès maintenant."),
-    ("Et mes données, dans tout ça ?", "On t'apprend ce qu'on ne donne jamais à une IA, et comment régler les outils pour garder la main."),
+    ("Et mes données, dans tout ça ?", "Je t'apprends ce qu'il ne faut jamais donner à une IA, et comment régler tes outils pour garder la main."),
 ]
 if CFG.get("GARANTIE"):   # seulement après « garantie validée » (et la garantie écrite dans les CGV)
     FAQ_ACC.append(("Et si le cours ne me plaît pas ?", "Satisfait ou remboursé. " + V.GARANTIE))
-SCAN_R = f"""Par le scan offert : 15 minutes sur ta journée. Pour le réserver, écris-nous en privé à <a href="{K.ecrire(CFG, 'Le scan offert')}">{CFG["EMAIL"]}</a> et raconte-nous ce qui te pèse dans ta semaine."""
+SCAN_R = f"""Par le scan offert : 15 minutes sur ta journée, pour voir où l'IA te ferait gagner du temps. Tout est sur <a href="pro/" data-umami-event="faq-pro">la page pour les pros</a>."""
 faq_acc = "".join(f'<details data-m><summary>{K.T(q)}</summary><p>{K.T(r) if r else SCAN_R}</p></details>' for q, r in FAQ_ACC)
 PAIRES = [("L'IA va finir par prendre mon travail.", "J'ai regardé ma journée. Elle me fait gagner une heure sur les mails, pas mon poste."),
           ("Je ne sais même pas quoi lui demander.", "Je lui donne du contexte, et ses réponses sont enfin utiles."),
@@ -209,9 +230,17 @@ PORTES = [
 ]
 PORTES = [(K.typo(t), K.typo(p), pr, au) for t, p, pr, au in PORTES]
 PROCHAIN = f"{DATES[0].day} {V.MOIS[DATES[0].month - 1]}" if DATES else ""
-BTN_COURS = f'<a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="{{}}-cours">{K.T("Je réserve mon cours" + (" · " + _pc if _pc else ""))} {FL}</a>'
-BTN_COURS_COURT = f'<a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="{{}}-cours">Je réserve mon cours {FL}</a>'
-BTN_QUIZ = '<a class="btn clair" href="quiz/" data-umami-event="{}-quiz">Je fais le diagnostic gratuit</a>'
+# Un seul appel principal (brief refonte « vendre mieux ») : le prochain cours, sa date, son prix, et le paiement direct.
+# La date vient de PROCHAIN_COURS (config.json) puis des mercredis suivants. Le navigateur la remet à jour sans reconstruire (vente.js).
+_D0 = DATES[0] if DATES else None
+_ISO0 = _D0.isoformat() if _D0 else ""
+_LIEN_C = _P["cours-mercredi"].get("lien_stripe")
+def CTA(evt):
+    return K.CTA_COURS("", evt)
+BTN_QUIZ = '<a class="lien-sec" href="quiz/" data-umami-event="{}-quiz">Pas sûr ? Fais le diagnostic gratuit, 2 minutes</a>'
+ANCRES = ('<nav class="ancres" aria-label="Aller à" data-m><a href="#sauras" data-umami-event="ancre-cote">Ne passe pas à côté</a>'
+          '<a href="#gratuit" data-umami-event="ancre-peur">N\'en aie plus peur</a><a href="#formules" data-umami-event="ancre-main">Prends-la en main</a></nav>')
+SIMU = re.sub(r'<a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="simulateur-cours">.*?</a>', lambda m: CTA("simulateur"), V.simulateur_temps("", FL), flags=re.S)
 
 accueil = haut("", "Isaxio Lab · Prends l'IA en main, sans peur ni jargon",
     "Cours d'une heure en visio le mercredi midi, programme de 4 semaines, coaching individuel et accompagnement des dirigeants. Pour ne pas passer à côté de l'IA et t'en servir au quotidien comme au travail.",
@@ -224,8 +253,10 @@ tete("", K.menu(""), "./") + f'''
         {V.etiquette("Coaching IA · cours, programme et coaching")}
         <h1 data-m>Ne passe pas à côté de l'IA. <mark class="sl">Prends-la en main.</mark></h1>
         <p class="chapo" data-m>{K.T("Plus de peur, plus de jargon. En une heure, tu comprends comment ça marche. Ensuite, tu t'en sers tous les jours, pour toi, ta famille et ton travail.")}</p>
-        <div class="actions" data-m>{BTN_COURS.format("hero")}{BTN_QUIZ.format("hero")}</div>
+        <div class="actions" data-m>{CTA("hero")}</div>
+        {BTN_QUIZ.format("hero")}
         <p class="preuve" data-m>{K.T(V.PREUVE)}</p>
+        {ANCRES}
       </div>
       <figure class="hero-fig" data-m>
         <div class="ecran"><video data-boucle muted loop playsinline preload="none" poster="media/accueil/train-poster.webp" width="540" height="972" aria-label="Extrait animé d'une vidéo d'Isaxio Lab : une voyageuse attend sur un quai, devant un train à l'arrêt"><source src="media/accueil/train.mp4" type="video/mp4"></video></div>
@@ -241,17 +272,10 @@ tete("", K.menu(""), "./") + f'''
       <h2 class="t2" data-m>{V.surligne(K.typo("Tu vas la [subir], ou la [maîtriser] ?"))}</h2>
       <div>
         <p class="chapo" data-m>{K.T("L'IA est déjà dans ton téléphone, ta boîte mail, les devoirs de tes enfants et les outils de ton entreprise. Elle ne va pas repartir. La question n'est plus de savoir si tu vas t'en servir. C'est de savoir si tu la subis, ou si tu la maîtrises.")}</p>
-        <div class="actions" data-m><a class="btn rouge" href="#formules" data-umami-event="question-formules">Je prends les choses en main {FL}</a></div>
       </div>
     </div>
   </section>
 
-  <section class="page bloc" id="portes" data-bloc>
-    {V.etiquette("Ton point de départ")}
-    <h2 class="t2" data-m>{V.surligne(K.typo("Par où tu veux [commencer] ?"))}</h2>
-    {V.portes("", PORTES, FL)}
-    <p class="sous-portes" data-m><a href="dirigeants/" data-umami-event="portes-dirigeants">{K.T("Tu diriges une entreprise ?")}</a><a href="cadeau/" data-umami-event="portes-cadeau">{K.T("C'est pour tes parents ?")}</a></p>
-  </section>
 
   <section class="page bloc" id="change" data-bloc>
     {V.etiquette("Ce qui change")}
@@ -264,15 +288,15 @@ tete("", K.menu(""), "./") + f'''
     {V.etiquette("Après ton premier cours")}
     <h2 class="t2" data-m>{V.surligne("Ce que tu sauras [faire]")}</h2>
     {V.sauras([(i, K.typo(t)) for i, t in V.SAURAS_COURS])}
-    <div class="actions sauras-bas" data-m>{BTN_COURS.format("sauras")}</div>
+    <div class="actions sauras-bas" data-m>{CTA("sauras")}</div>
   </section>
 
   <section class="page bloc" id="calcul" data-bloc>
     {V.etiquette("Calcule")}
     <h2 class="t2" data-m>Le temps que l'IA peut <mark class="sl">te rendre</mark></h2>
-    {V.simulateur_temps("", FL)}
+    {SIMU}
   </section>
-{K.accueil_formules(OFFRES, FL, PRIX, CFG)}{K.accueil_gratuit(OFFRES, FL)}
+{K.accueil_formules(OFFRES, FL, PRIX, CFG)}{K.accueil_gratuit(OFFRES, FL, CFG)}
   <section class="page bloc" id="nous" data-bloc>
     {V.etiquette("Qui on est")}
     <div class="pourquoi">
@@ -299,17 +323,17 @@ tete("", K.menu(""), "./") + f'''
     </div>
     <a class="btn clair" data-m href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="accueil-instagram-videos">Voir toutes les vidéos sur Instagram {FL}</a>
   </section>
-{V.temoignages(K.TEMOINS)}
+{V.temoignages(K.TEMOINS, mini=1, titre="Ils ont suivi [le cours]")}
   <section class="page bloc" id="questions" data-bloc>
     {V.etiquette("Tes questions")}
     <h2 class="t2" data-m style="margin-bottom:clamp(20px,3vw,36px)">Avant de <mark class="sl">te lancer</mark></h2>
     <div class="faq">{faq_acc}</div>
   </section>
-{V.cloture("Dans un an, tu seras content [d'avoir commencé aujourd'hui].", f'Prochain cours{K.NBSP}: mercredi <span data-prochain>{PROCHAIN}</span>, 12{K.NBSP}h, en visio. Une heure' + (f', {K.T(_pc)}.' if _pc else '.'), BTN_COURS_COURT.format("cloture") + BTN_QUIZ.format("cloture"), ident="contact",
-    plus=f'<p class="petit" data-m>Une question{K.NBSP}? Écris-nous en privé à <a href="{K.ecrire(CFG, "Une question")}" data-umami-event="accueil-email">{CFG["EMAIL"]}</a>.</p>')}
+{V.cloture("Dans un an, tu seras content [d'avoir commencé aujourd'hui].", K.T("Une heure en visio, en petit groupe. Tu repars en sachant t'en servir seul."), CTA("cloture"), ident="contact",
+    plus=BTN_QUIZ.format("cloture") + f'<p class="petit" data-m>Une question{K.NBSP}? Écris-moi en privé à <a href="{K.ecrire(CFG, "Une question")}" data-umami-event="accueil-email">{CFG["EMAIL"]}</a>.</p>')}
 </main>
-{V.barre_mobile(f'Prochain cours{K.NBSP}: <span data-prochain-court>{V.court(DATES[0]) if DATES else ""}</span>', "ia-au-quotidien/#resa", "Réserver", "accueil-barre")}
-''' + pied("") + '<script src="lab.js"></script>\n</body>\n</html>\n'
+{V.barre_mobile(f'<span data-prochain-court>{V.court(DATES[0]) if DATES else ""}</span>, 12{K.NBSP}h, en visio' + (f' · {K.T(_pc)}' if _pc else ''), (f"{_LIEN_C}?client_reference_id=mercredi-{_ISO0}" if _LIEN_C and _D0 else "ia-au-quotidien/#resa"), "Je réserve", "accueil-barre").replace('class="btn rouge"', f'class="btn rouge" data-resa-date="{_ISO0}"', 1)}
+''' + pied("") + '<script src="lab.js"></script>\n<script src="catalogue.js"></script>\n</body>\n</html>\n'
 open(R + '/index.html', 'w', encoding='utf-8').write(accueil)
 corps = re.sub(r'<style>.*?</style>|<script.*?</script>', '', accueil, flags=re.S)
 print('accueil', len(accueil), 'tiret long:', corps.count('—'), 'point-virgule:', len(re.findall(r';(?![^<]*>)', re.sub(r'&[a-z#0-9]+;', '', corps))))
@@ -337,6 +361,19 @@ if _c.get("lien_stripe"):
     cours = re.sub(r"var LIEN_STRIPE='[^']*'", "var LIEN_STRIPE='" + _c["lien_stripe"] + "'", cours)
     cours = re.sub(r"(Réserver · |<b>)\d+&#8239;€", lambda m: m.group(1) + str(_c["prix"]) + "&#8239;€", cours)
     cours = re.sub(r"(Pour les débutants\. )\d+&nbsp;€", lambda m: m.group(1) + str(_c["prix"]) + "&nbsp;€", cours)
+# /confidentialite/ renvoie vers la partie données personnelles des mentions légales : une ancre, sans toucher au texte
+_ml = R + '/ia-au-quotidien/mentions-legales/index.html'
+_m = open(_ml, encoding='utf-8').read()
+if 'id="donnees"' not in _m:
+    _m2 = re.sub(r'<h2>(Données personnelles)</h2>', r'<h2 id="donnees">\1</h2>', _m, count=1)
+    if _m2 != _m:
+        open(_ml, 'w', encoding='utf-8').write(_m2)
+# PROCHAIN_COURS (config.json) : aucun mercredi avant cette date dans le calendrier de la page du cours
+_debut = CFG.get("PROCHAIN_COURS") or ""
+if "var PREMIER_COURS=" not in cours:
+    cours = cours.replace("var LIMITE_JOUR_MEME=", "var PREMIER_COURS='';\n  var LIMITE_JOUR_MEME=", 1)
+    cours = cours.replace("if(DATES_FERMEES.indexOf(iso(d))<0)dates.push", "if(DATES_FERMEES.indexOf(iso(d))<0&&iso(d)>=PREMIER_COURS)dates.push", 1)
+cours = re.sub(r"var PREMIER_COURS='[^']*';", f"var PREMIER_COURS='{_debut}';", cours)
 open(R + '/ia-au-quotidien/index.html', 'w', encoding='utf-8').write(cours)
 
 # ───────────────────────── pages du catalogue (offres, gratuit, quiz, kits, anciennes adresses)

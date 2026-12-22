@@ -5,13 +5,17 @@
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
   // ─── dates : le même calcul que la page du cours (mêmes mercredis fermés, même heure limite)
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-resa-date]');
+    if (b && b.dataset.resaDate) try { localStorage.setItem('iaq-date', b.dataset.resaDate); } catch (x) {}
+  });
   var R = window.LAB_DATES, dates = [];
   if (R) {
     var now = new Date(), d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var ecart = (3 - d.getDay() + 7) % 7;
     if (ecart === 0 && (now.getHours() > R.limite[0] || (now.getHours() === R.limite[0] && now.getMinutes() >= R.limite[1]))) ecart = 7;
     d.setDate(d.getDate() + ecart);
-    while (dates.length < 12) { if (R.fermees.indexOf(iso(d)) < 0) dates.push(new Date(d)); d.setDate(d.getDate() + 7); }
+    while (dates.length < 12) { if (R.fermees.indexOf(iso(d)) < 0 && iso(d) >= (R.debut || '')) dates.push(new Date(d)); d.setDate(d.getDate() + 7); }
 
     // bandeau : le mois en cours tant qu'il lui reste deux cours, sinon le suivant
     var b = document.querySelector('[data-bandeau]');
@@ -40,6 +44,14 @@
     if (proch) {
       document.querySelectorAll('[data-prochain]').forEach(function (e) { e.textContent = proch.getDate() + ' ' + MOIS[proch.getMonth()]; });
       document.querySelectorAll('[data-prochain-court]').forEach(function (e) { e.textContent = 'mer. ' + proch.getDate() + ' ' + MOIS_COURT[proch.getMonth()]; });
+      document.querySelectorAll('[data-resa-date]').forEach(function (b) {
+        var id = iso(proch);
+        if (b.dataset.resaDate === id) return;
+        b.dataset.resaDate = id;
+        if (/client_reference_id=mercredi-/.test(b.href)) b.href = b.href.replace(/mercredi-[\d-]+/, 'mercredi-' + id);
+        var l = b.querySelector('[data-cta-libelle]');
+        if (l) l.textContent = l.textContent.replace(/mercredi \d+(er)? [a-zéû]+/, 'mercredi ' + proch.getDate() + (proch.getDate() === 1 ? 'er' : '') + ' ' + MOIS[proch.getMonth()]);
+      });
     }
   }
 

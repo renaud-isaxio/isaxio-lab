@@ -149,6 +149,7 @@ export async function stripe(req, env) {
       if (r.status !== 404) await api(env, 'PATCH', '/contacts/' + encodeURIComponent(email), { properties: props });
       else await api(env, 'POST', '/contacts', { email, first_name: prenom, unsubscribed: !optin, properties: { PRENOM: prenom, SOURCE: 'achat', ...props } });
       if (optin && r.status === 404) await api(env, 'POST', '/events/send', { event: 'lab.boutique.optin', email, payload: { produit: type } }, s.id + '-optin');
+      if (optin && env.SEGMENT_INSCRITS) await api(env, 'POST', '/contacts/' + encodeURIComponent(email) + '/segments/' + env.SEGMENT_INSCRITS).catch(() => {});
       return new Response('ok', { status: 200 });
     }
     // 1. l'email lié à l'achat

@@ -55,8 +55,8 @@ Date.now = vraiNow;
 // vérifications
 const ok = (c, m) => { console.log((c ? 'ok  ' : '⚠ KO ') + m); if (!c) process.exitCode = 1; };
 const sujets = (j) => j.filter((x) => x.sujet && x.a !== 'renaud@isaxio.com').map((x) => x.sujet);
-ok(sujets(t[0]).length === 3 && t[0].some((x) => x.texte && /programme/.test(x.texte) && x.sujet.startsWith('Ta fiche')), 'cours : confirmation, lendemain avec le programme, rappel du bonus');
-ok(sujets(t[1]).length === 2 && !t[1].some((x) => x.texte && /\/programme\//.test(x.texte) && x.a !== 'renaud@isaxio.com'), 'cours après le programme : aucune relance du programme');
+ok(sujets(t[0]).length === 4 && sujets(t[0]).some((x) => x.startsWith('Demain midi')) && t[0].some((x) => x.texte && /programme/.test(x.texte) && x.sujet.startsWith('Ta fiche')), 'cours : confirmation, rappel la veille, lendemain avec le programme, rappel du bonus');
+ok(sujets(t[1]).length === 3 && !t[1].some((x) => x.texte && /\/programme\//.test(x.texte) && x.a !== 'renaud@isaxio.com'), 'cours après le programme : rappel la veille, aucune relance du programme');
 ok(sujets(t[2]).length === 1 && t[2].filter((x) => x.annule).length === 2, 'programme : bienvenue (rappels trop lointains laissés à la tâche du matin), relances du cours annulées');
 ok(sujets(t[3])[0] === 'Ton coaching est réservé', 'coaching : confirmation et questionnaire');
 ok(/carte cadeau/i.test(sujets(t[4])[0]), 'carte cadeau 99 € : reconnue grâce au prénom du bénéficiaire');
@@ -76,3 +76,23 @@ let n2 = await tacheDuMatin(env, faux, Date.parse('2027-01-30T07:00:00Z'));
 const veilles2 = journal.filter((x) => x.sujet && /Demain/.test(x.sujet)).map((x) => x.quand);
 console.log('\n== tâche du matin : 20/01 →', veilles1.join(', '), '| 30/01 →', veilles2.join(', '));
 ok(veilles1.length === 3 && veilles2.length === 1 && veilles2[0].startsWith('2027-02-24T17:00'), 'tâche du matin : 3 rappels le 20/01, le 4e le 30/01, veille à 18 h, jamais deux fois');
+
+// relance des inscrits, 2 jours avant chaque cours (brief refonte)
+{
+  const { relanceCours, texteRelance } = await import('./achats.js');
+  const appels = [];
+  const faux = async (url, o) => { appels.push({ url, corps: o && o.body ? JSON.parse(o.body) : null, cle: o && o.headers && o.headers['Idempotency-Key'] }); return new Response('{"id":"b_1"}', { status: 200 }); };
+  const env = { RESEND_API_KEY: 're_test', SEGMENT_INSCRITS: 'seg_1' };
+  const infos = { cours: { dates: ['2027-01-06', '2027-01-13'], lien: 'https://buy.stripe.com/x', prix: 29 } };
+  const lundi = Date.parse('2027-01-04T07:00:00Z'), mardi = Date.parse('2027-01-05T07:00:00Z'), lundiFerme = Date.parse('2027-01-18T07:00:00Z');
+  const r1 = await relanceCours(env, infos, faux, lundi);
+  const r2 = await relanceCours(env, infos, faux, mardi);
+  const r3 = await relanceCours(env, infos, faux, lundiFerme);
+  const b = appels[0] && appels[0].corps;
+  ok(r1 === '2027-01-06' && r2 === null && r3 === null && appels.length === 1, 'relance : le lundi seulement, 2 jours avant un cours ouvert, jamais un mercredi fermé');
+  ok(b && b.segment_id === 'seg_1' && b.send === true && b.scheduled_at === '2027-01-04T09:00:00.000Z' && /RESEND_UNSUBSCRIBE_URL/.test(b.html) && /client_reference_id=mercredi-2027-01-06/.test(b.html) && appels[0].cle === 'relance-cours-2027-01-06',
+    'relance : segment des inscrits, 10 h à Paris, lien de désinscription, paiement direct pour le bon mercredi, une seule fois');
+  const [sj, pa] = texteRelance('2027-01-06', 'https://x', 29);
+  const tout = sj + pa.join(' ');
+  ok(!/[—;]/.test(tout.replace(/&[a-z]+;/g, '')) && !/patron/i.test(tout) && /29 €/.test(tout) && /6 janvier/.test(tout), 'relance : texte sans tiret long ni point-virgule, date et prix justes');
+}

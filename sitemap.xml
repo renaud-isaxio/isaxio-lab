@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lab.isaxio.com/</loc></url>
+  <url><loc>https://lab.isaxio.com/pro/</loc></url>
+  <url><loc>https://lab.isaxio.com/voix-clonee/</loc></url>
+  <url><loc>https://lab.isaxio.com/donnees/</loc></url>
+  <url><loc>https://lab.isaxio.com/enfants/</loc></url>
   <url><loc>https://lab.isaxio.com/quiz/</loc></url>
   <url><loc>https://lab.isaxio.com/gratuit/</loc></url>
   <url><loc>https://lab.isaxio.com/kits/</loc></url>

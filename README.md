@@ -51,3 +51,29 @@ Le formulaire commun (`catalogue.js`) envoie en JSON vers `FORM_ENDPOINT` : `sou
 - Dates du programme : `programme.session.dates_validees` à true pour les afficher (et produire le fichier .ics). Bonus : `programme.bonus.date_limite` (AAAA-MM-JJ), le bonus disparaît tout seul après cette date.
 - `programme/infos.json` est lu par le Worker (dates, bonus, lien du passage au pack).
 - Contrôles : `controles.py` vérifie aussi la règle d'or, un seul bouton principal par page, les redirections et les pages merci. `test-quiz.mjs` joue les 8 combinaisons profil × couloir (une seule offre recommandée).
+
+## Refonte « vendre mieux » (22/12/2026)
+
+- **Un seul appel principal** : « Cours du mercredi 6 janvier, 12 h, en visio. 1 h, 29 €. Je réserve ». Il mène droit au paiement Stripe pour ce mercredi-là. Il est en haut de l'accueil, après « Ce que tu sauras faire », après le calculateur, en bas de page, et dans la barre fixe sur mobile.
+- **La date du premier cours** est dans `_content/config.json` → `PROCHAIN_COURS`. C'est la seule chose à changer. Les mercredis fermés restent dans `ia-au-quotidien/index.html` (`DATES_FERMEES`). Sur la page, un petit script passe tout seul au mercredi suivant.
+- **Ressources contre un email** : la checklist voix clonée, celles des pages thème et le résultat du quiz se débloquent avec un prénom, un email et une case de consentement. Une fois débloqué, c'est retenu sur l'appareil (`lab-ok`).
+- **Pages** : `/pro/` (scan, mois avec ton équipe, demi-journée, Axio), `/voix-clonee/`, `/donnees/`, `/enfants/`. `/confidentialite/` renvoie vers la section « Données personnelles » des mentions légales.
+- **Rendez-vous du scan** : mettre le lien de la page de rendez-vous Google Agenda dans `config.json` → `SCAN_URL`. Tant qu'il est vide, le bouton ouvre un email.
+- **Vidéos** : chaque vidéo de `videos.json` a son champ `reel` (lien Instagram). Le Radar (`lab_videos.py`) l'ajoute tout seul aux nouvelles vidéos.
+
+### Emails automatiques (Worker)
+
+- Chaque inscrit (formulaires, et acheteurs qui acceptent les emails) entre dans le segment Resend « General » (`SEGMENT_INSCRITS` dans `wrangler.toml`).
+- **Le lundi, 2 jours avant chaque cours ouvert**, la tâche du matin programme un email à tout le segment pour 10 h, heure de Paris. Il contient le lien de désinscription et le paiement direct pour le bon mercredi. Il part une seule fois par cours (clé d'idempotence). Les dates viennent de `programme/infos.json` → `cours`.
+- **Les clients du cours** reçoivent un rappel la veille à 18 h, avec le lien Meet.
+
+### Liens de suivi par réseau (Umami, sans cookie)
+
+À mettre dans les bios et les posts, pour voir d'où viennent les visites :
+
+- Instagram : `https://lab.isaxio.com/?utm_source=instagram`
+- Facebook : `https://lab.isaxio.com/?utm_source=facebook`
+- X : `https://lab.isaxio.com/?utm_source=x`
+- TikTok : `https://lab.isaxio.com/?utm_source=tiktok`
+
+Pour une page thème, même principe : `https://lab.isaxio.com/voix-clonee/?utm_source=instagram&utm_campaign=voix-clonee`.

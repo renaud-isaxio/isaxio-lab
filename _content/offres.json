@@ -191,14 +191,14 @@
    "statut": "waitlist",
    "page": "/kits/",
    "nom": "Des kits pour des situations de la vraie vie",
-   "nom_carte": "Les kits, bientôt",
-   "promesse": "Quatre kits en préparation. Dis-nous lequel tu veux en premier.",
+   "nom_carte": "Reçois le prochain kit en premier",
+   "promesse": "Quatre kits en préparation. Dis-moi lequel tu veux en premier.",
    "sous_titre": "Des kits pour des situations de la vraie vie. Pour chacune : ce que tu demandes, ce que tu vérifies, et le piège à éviter.",
-   "format": "Liste d'attente",
+   "format": "Kits · liste d'attente",
    "afficher_prix": false,
    "cta": {
     "type": "page",
-    "label": "Choisir mon kit",
+    "label": "Je m'inscris",
     "url": "/kits/"
    },
    "cta_paiement": {
@@ -293,7 +293,7 @@
     "date_limite": null
    },
    "titre_carte": "En une heure, tu t'en sers seul",
-   "phrase_carte": "Le cours pour débuter, en visio le mercredi midi. On part de zéro, et tu repars avec les bons réflexes.",
+   "phrase_carte": "Le cours pour débuter, en visio le mercredi midi. Tu pars de zéro, et tu repars avec les bons réflexes.",
    "recois_liste": [
     "1 heure en direct avec tes questions",
     "La fiche récap du cours",
@@ -362,7 +362,7 @@
     },
     {
      "q": "Il faut un abonnement payant ?",
-     "r": "Non, on travaille avec les versions gratuites."
+     "r": "Non, tout se fait avec les versions gratuites."
     },
     {
      "q": "Combien de temps par semaine ?",
@@ -456,7 +456,7 @@
    "nom_carte": "Le coaching individuel",
    "rubrique": "En individuel",
    "promesse": "Une heure rien que pour toi, sur ta vie, tes outils et tes questions.",
-   "sous_titre": "On part de ta vie, de tes outils et de tes questions. Tu repars avec trois usages qui marchent et une fiche pour t'en souvenir.",
+   "sous_titre": "Je pars de ta vie, de tes outils et de tes questions. Tu repars avec trois usages qui marchent et une fiche pour t'en souvenir.",
    "format": "1 h en visio",
    "points_carte": [
     "Tes questions, pas celles des autres",
@@ -472,7 +472,7 @@
    "deroule": [
     {
      "duree": "10 min",
-     "t": "On regarde ta semaine type."
+     "t": "Je regarde ta semaine type avec toi."
     },
     {
      "duree": "30 min",
@@ -484,7 +484,7 @@
     },
     {
      "duree": "5 min",
-     "t": "On écrit ta fiche."
+     "t": "J'écris ta fiche."
     }
    ],
    "avant": "Avant la séance, tu réponds à trois questions : ce que tu veux faire avec l'IA, ce qui t'inquiète, et l'appareil que tu utilises.",
@@ -518,11 +518,11 @@
    "faq": [
     {
      "q": "Je ne suis pas à l'aise avec l'informatique ?",
-     "r": "C'est justement pour toi. On va à ton rythme."
+     "r": "C'est justement pour toi. Je vais à ton rythme."
     },
     {
      "q": "Il faut un abonnement payant à une IA ?",
-     "r": "Non. On commence avec les versions gratuites."
+     "r": "Non. Tu commences avec les versions gratuites."
     },
     {
      "q": "Je peux venir à deux ?",
@@ -566,7 +566,7 @@
    "merci": "/merci/coaching/",
    "pack": {
     "titre": "Envie d'un vrai suivi ? [Le pack 3 coachings]",
-    "phrase": "Trois heures rien que pour toi, espacées comme tu veux. On installe, tu essaies, on ajuste."
+    "phrase": "Trois heures rien que pour toi, espacées comme tu veux. J'installe, tu essaies, j'ajuste."
    }
   },
   {
@@ -609,7 +609,7 @@
    ],
    "recois": [
     "Une carte en PDF au nom de la personne à qui tu l'offres, avec un code. Elle est valable 12 mois.",
-    "Pour eux, une heure en visio, où on prend plus de temps sur les arnaques.",
+    "Pour eux, une heure en visio, où je prends plus de temps sur les arnaques.",
     "Pour eux, la checklist voix clonée, à garder près du téléphone."
    ],
    "pour_qui": [
@@ -642,11 +642,11 @@
     },
     {
      "q": "Ils ne sont pas à l'aise avec l'informatique ?",
-     "r": "C'est justement pour eux. On va à leur rythme."
+     "r": "C'est justement pour eux. Je vais à leur rythme."
     },
     {
      "q": "Il leur faut un abonnement payant à une IA ?",
-     "r": "Non. On commence avec les versions gratuites."
+     "r": "Non. Tu commences avec les versions gratuites."
     }
    ],
    "deroule_rub": "La carte",
@@ -698,7 +698,7 @@
    "en_avant": true,
    "offert": true,
    "promesse": "En 15 minutes, on repère deux endroits où l'IA te ferait gagner du temps cette semaine.",
-   "sous_titre": "Offert, sans engagement. On regarde ta journée, on repère deux usages, et tu repars avec.",
+   "sous_titre": "Offert, sans engagement. Je regarde ta journée, je repère deux usages, et tu repars avec.",
    "format": "15 min, offert",
    "points_carte": [
     "On regarde ta journée type",
@@ -706,7 +706,7 @@
     "Un compte rendu envoyé le jour même"
    ],
    "benefices": [
-    "On ne te vend rien pendant ces 15 minutes",
+    "Je ne te vends rien pendant ces 15 minutes",
     "Deux usages concrets, possibles tout de suite",
     "Un compte rendu de 5 lignes, envoyé le jour même"
    ],
@@ -714,23 +714,23 @@
    "deroule": [
     {
      "duree": "1 min",
-     "t": "On pose le cadre : on regarde ta journée, on ne te vend rien."
+     "t": "Je pose le cadre : je regarde ta journée, je ne te vends rien."
     },
     {
      "duree": "5 min",
-     "t": "Tu nous racontes une journée type. Ce qui te prend du temps, ce que tu détestes faire."
+     "t": "Tu me racontes une journée type. Ce qui te prend du temps, ce que tu détestes faire."
     },
     {
      "duree": "3 min",
-     "t": "On regarde qui s'en sert déjà chez toi, ouvertement ou en douce."
+     "t": "Je regarde qui s'en sert déjà chez toi, ouvertement ou en douce."
     },
     {
      "duree": "4 min",
-     "t": "On te rend deux usages concrets, possibles tout de suite, et ce qu'il ne faut surtout pas confier à une IA dans ton activité."
+     "t": "Je te rends deux usages concrets, possibles tout de suite, et ce qu'il ne faut surtout pas confier à une IA dans ton activité."
     },
     {
      "duree": "2 min",
-     "t": "Si tu veux qu'on installe ça avec toi, on te dit ce qui existe. Tu décides."
+     "t": "Si tu veux que je l'installe avec toi, je te dis ce qui existe. Tu décides."
     }
    ],
    "pour_qui": [
@@ -774,7 +774,7 @@
     "date_limite": null
    },
    "titre_carte": "15 minutes pour savoir où l'IA te fait gagner du temps",
-   "phrase_carte": "Offert, sans engagement. On regarde ta journée, et tu repars avec deux usages.",
+   "phrase_carte": "Offert, sans engagement. Je regarde ta journée avec toi, et tu repars avec deux usages.",
    "recois_liste": [
     "2 usages concrets possibles tout de suite",
     "Ce qu'il ne faut surtout pas confier à une IA dans ton activité",
@@ -813,7 +813,7 @@
     },
     {
      "duree": "Séance 2",
-     "t": "On installe deux usages sur tes vrais dossiers."
+     "t": "J'installe deux usages sur tes vrais dossiers."
     },
     {
      "duree": "Séance 3",
@@ -968,11 +968,11 @@
    "faq": [
     {
      "q": "Et ceux qui ne s'en sont jamais servis ?",
-     "r": "Ils ont leur place. On commence par un tour de table sans jugement, sur ce que chacun fait ou ne fait pas avec l'IA."
+     "r": "Ils ont leur place. Je commence par un tour de table sans jugement, sur ce que chacun fait ou ne fait pas avec l'IA."
     },
     {
      "q": "Par quoi on commence ?",
-     "r": "Par le scan offert. En 15 minutes, on regarde ta journée. Ensuite on te dit si l'atelier convient à ton équipe."
+     "r": "Par le scan offert. En 15 minutes, je regarde ta journée. Ensuite je te dis si l'atelier convient à ton équipe."
     }
    ],
    "badge": "Avec ton équipe",

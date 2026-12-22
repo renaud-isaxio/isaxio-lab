@@ -39,6 +39,10 @@ export function textes(type, p, x = {}) {
       x.meet ? `Le lien Google Meet : ${lienA(x.meet)}` : 'Je t\'envoie le lien Google Meet la veille du cours.',
       'Une seule préparation : note une question que tu veux poser. Une vraie, tirée de ta semaine. On y répond en direct.',
       facture, 'À mercredi,<br>Renaud']];
+    case 'cours-veille': return [`Demain midi : ton cours, ${x.date}`, [salut,
+      `C'est demain, ${x.date}, de 12 h à 13 h, en visio.`,
+      x.meet ? `Le lien Google Meet, à ouvrir cinq minutes avant : ${lienA(x.meet)}` : 'Le lien Google Meet arrive demain matin.',
+      'Garde ta question sous la main. On y répond en direct.', 'À demain,<br>Renaud']];
     case 'cours-lendemain': return ['Ta fiche récap du cours, et la suite', [salut, 'Merci pour le cours d\'hier.',
       x.fiche ? `Comme promis, ta fiche récap : ${lienA(x.fiche, 'la fiche du cours (PDF)')}` : 'Comme promis, ta fiche récap arrive aujourd\'hui, en réponse à cet email.',
       `Et les 3 checklists (données, voix clonée, jouets), à garder sous la main : ${lienA(LAB + '/gratuit/')}`,
@@ -99,6 +103,7 @@ export function suivis(props, infos, env, prenom) {
   const achats = (props.ACHATS || '').split(',').filter(Boolean), out = [];
   const jour = props.COURS_DATE;
   if (jour && /^\d{4}-\d{2}-\d{2}$/.test(jour)) {
+    out.push({ cle: `c${jour}-v`, quand: paris(plusJours(jour, -1), 18), msg: textes('cours-veille', prenom, { date: dateFr(jour), meet: env.LIEN_MEET }) });
     const avecProgramme = !achats.includes('programme');
     out.push({ cle: `c${jour}-l`, quand: paris(plusJours(jour, 1), 9, 30), promo: avecProgramme, msg: textes('cours-lendemain', prenom, { fiche: env.LIEN_FICHE_COURS, programme: avecProgramme }) });
     const fin = infos.programme.bonus_fin, j3 = plusJours(jour, 3);
@@ -125,12 +130,39 @@ export async function planifier(O, email, items, deja, maintenant) {
 const valeur = (pr, k) => { const x = (pr || {})[k]; return String((x && typeof x === 'object' ? x.value : x) || ''); };
 async function lireInfos(f) {
   try { const r = await f(INFOS, { cf: { cacheTtl: 60 } }); if (r.ok) return await r.json(); } catch { /* site injoignable */ }
-  return { programme: { dates: [], bonus_fin: null }, passage_pack: { lien: '', prix: 150 } };
+  return { programme: { dates: [], bonus_fin: null }, passage_pack: { lien: '', prix: 150 }, cours: { dates: [] } };
+}
+
+// relance des inscrits (brief refonte) : le lundi, 2 jours avant chaque cours, un email à tous les inscrits du segment.
+// Broadcast Resend : les désinscrits sont exclus et le lien de désinscription est ajouté. Une seule fois par cours (clé d'idempotence).
+const PIED = '<p style="color:#6b655c;font-size:13px;margin-top:32px">Tu reçois cet email parce que tu as laissé ton adresse sur lab.isaxio.com. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#6b655c">Me désinscrire</a></p>';
+export function texteRelance(jour, lien, prix) {
+  const d = dateFr(jour);
+  return [`Mercredi midi, je t'apprends à te servir de l'IA`, ['Salut {{{contact.first_name|à toi}}},',
+    `Mercredi ${d.replace('mercredi ', '')}, de 12 h à 13 h, je donne le cours du mercredi midi, en visio.`,
+    'Une heure en petit groupe, sans jargon. Tu repars en sachant t\'en servir seul, pour toi, ta famille et ton travail.',
+    `${prix ? `C'est ${prix} €, et tu` : 'Tu'} réserves ta place en un clic : ${lienA(lien, 'je réserve ma place')}`,
+    'Tu as déjà ta place ? Alors ne tiens pas compte de ce message. À mercredi.', 'Renaud']];
+}
+export async function relanceCours(env, infos, f = fetch, maintenant = Date.now()) {
+  const c = infos.cours || {};
+  if (!env.SEGMENT_INSCRITS || !c.dates || !c.dates.length) return null;
+  const auj = new Date(maintenant).toISOString().slice(0, 10), jour = plusJours(auj, 2);
+  if (!c.dates.includes(jour)) return null;                    // pas de cours dans 2 jours (mercredi fermé, ou on n'est pas lundi)
+  const lien = c.lien ? `${c.lien}?client_reference_id=mercredi-${jour}` : LAB + '/ia-au-quotidien/#resa';
+  const [sujet, paras] = texteRelance(jour, lien, c.prix);
+  const quand = paris(auj, 10);
+  const corps = { segment_id: env.SEGMENT_INSCRITS, from: DE, reply_to: RENAUD, subject: sujet, name: `Relance cours ${jour}`,
+    html: html(paras).replace(/<\/div>$/, PIED + '</div>'), text: texte(paras) + '\n\nMe désinscrire : {{{RESEND_UNSUBSCRIBE_URL}}}', send: true };
+  if (quand.getTime() > maintenant + 120e3) corps.scheduled_at = quand.toISOString();
+  const r = await outils(env, f).api('POST', '/broadcasts', corps, 'relance-cours-' + jour);
+  return r.ok ? jour : null;
 }
 
 // la tâche du matin (wrangler.toml, [triggers]) : rattrape les suivis qui entrent dans la fenêtre des 30 jours
 export async function tacheDuMatin(env, f = fetch, maintenant = Date.now()) {
   const O = outils(env, f), infos = await lireInfos(f);
+  try { await relanceCours(env, infos, f, maintenant); } catch { /* la relance ne bloque jamais les suivis */ }
   let apres = '', n = 0;
   do {
     const r = await O.api('GET', '/contacts?limit=100' + (apres ? '&after=' + apres : ''));

@@ -124,6 +124,27 @@ input[name=qui]{position:absolute;opacity:0;pointer-events:none}
 .etapes li:last-child{border-bottom:2px solid var(--ink)}
 
 .t2 em{font-size:.5em}
+.btn.cta{flex-direction:column;align-items:flex-start;gap:6px;text-align:left;max-width:30em;padding:16px 22px 15px}
+.btn.cta .cta-l{font-size:15px;font-weight:650;font-stretch:96%;letter-spacing:0;text-transform:none;line-height:1.25}
+.btn.cta b{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:850}
+.lien-sec{display:inline-block;margin-top:14px;font-weight:700;font-size:16px;color:inherit;text-underline-offset:3px}
+.sombre .lien-sec{color:var(--paper)}
+.ancres{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:clamp(18px,2.4vw,28px);font-size:15px;font-weight:700}
+.ancres a{color:inherit;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px;opacity:.85}
+.ancres a:hover{opacity:1}
+.encart-pro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:clamp(22px,3vw,36px);padding:clamp(18px,2.4vw,26px);border:3px solid var(--ink);border-radius:14px;background:var(--card)}
+.encart-pro p{font-weight:850;font-stretch:84%;font-size:clamp(22px,2.4vw,30px);line-height:1.05}
+.encart-pro small{display:block;font-family:var(--sans);font-weight:600;font-stretch:100%;font-size:16px;color:var(--g1);margin-top:6px}
+.vid a{color:inherit;text-decoration:none;display:block}
+.gratuit-acc .carte-form{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px clamp(20px,3vw,44px);align-items:start}
+.gratuit-acc .carte-form>.rub,.gratuit-acc .carte-form>h3,.gratuit-acc .carte-form>.pro{grid-column:1}
+.gratuit-acc .carte-form>form,.gratuit-acc .carte-form>.fx-merci{grid-column:2;grid-row:1/span 4}
+.gratuit-acc .carte-form fieldset{display:flex;flex-wrap:wrap;gap:8px}
+.gratuit-acc .carte-form fieldset legend{width:100%}
+.gratuit-acc .carte-form fieldset label{flex:1 1 13em}
+.vid .voir{display:block;margin-top:6px;color:var(--red2);font-weight:800}
+@media (max-width:860px){.gratuit-acc .carte-form{grid-template-columns:1fr}.gratuit-acc .carte-form>form,.gratuit-acc .carte-form>.fx-merci{grid-column:1;grid-row:auto}}
+.vid a:hover h3{color:var(--red2)}
 main{overflow-x:clip}
 @media (max-width:860px){
  .hero .titre{font-size:clamp(40px,12.6vw,96px)}
@@ -133,11 +154,11 @@ main{overflow-x:clip}
  .rangs{grid-template-columns:1fr 1fr;row-gap:26px}
  .lettre{transform:none}
 }
-@media (max-width:480px){.btn{width:100%;justify-content:space-between}.fiche dl div{grid-template-columns:1fr;gap:2px}.tete nav{gap:2px 14px}.tete .ligne{font-size:13px;letter-spacing:.06em}}
+@media (max-width:480px){.btn{width:100%;justify-content:space-between}.btn.cta{max-width:none}.fiche dl div{grid-template-columns:1fr;gap:2px}.tete nav{gap:2px 14px}.tete .ligne{font-size:13px;letter-spacing:.06em}}
 </style>
 </head>
 <body>
-<aside class="bandeau" data-bandeau aria-label="Les prochains cours"><div class="page"><a href="ia-au-quotidien/#resa" data-umami-event="bandeau"><span data-b-texte>En janvier au Lab · 4 cours débutants, du mercredi 6 au mercredi 27 janvier</span> <b>Je réserve <span aria-hidden="true">→</span></b></a></div></aside><header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="./">Isaxio Lab</a><nav aria-label="Menu"><a href="#formules">Les formules</a><a href="gratuit/">Gratuit</a><a href="#nous">Qui nous sommes</a><a href="#contact">Nous écrire</a><a href="https://axio-assistant.com/">Axio ↗</a></nav><button class="menu-b" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-p"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header><div class="menu-p" id="menu-p" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="menu-h page"><a class="marque" href="./">Isaxio Lab</a><button class="menu-f" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><nav class="page" aria-label="Menu principal"><a href="#formules">Les formules</a><a href="gratuit/">Gratuit</a><a href="#nous">Qui nous sommes</a><a href="#contact">Nous écrire</a><a href="https://axio-assistant.com/">Axio ↗</a></nav><div class="page menu-bas"><a class="btn clair" href="ia-au-quotidien/#resa" data-umami-event="menu-mobile-cours">Je choisis mon mercredi <span aria-hidden="true">→</span></a></div></div><script src="menu-mobile.js"></script>
+<aside class="bandeau" data-bandeau aria-label="Les prochains cours"><div class="page"><a href="ia-au-quotidien/#resa" data-umami-event="bandeau"><span data-b-texte>En janvier au Lab · 4 cours débutants, du mercredi 6 au mercredi 27 janvier</span> <b>Je réserve <span aria-hidden="true">→</span></b></a></div></aside><header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="./">Isaxio Lab</a><nav aria-label="Menu"><a href="#formules">Les formules</a><a href="gratuit/">Gratuit</a><a href="#nous">Qui on est</a><a href="pro/">Pour les pros</a><a href="#contact">M'écrire</a></nav><button class="menu-b" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-p"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header><div class="menu-p" id="menu-p" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="menu-h page"><a class="marque" href="./">Isaxio Lab</a><button class="menu-f" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><nav class="page" aria-label="Menu principal"><a href="#formules">Les formules</a><a href="gratuit/">Gratuit</a><a href="#nous">Qui on est</a><a href="pro/">Pour les pros</a><a href="#contact">M'écrire</a></nav><div class="page menu-bas"><a class="btn clair" href="ia-au-quotidien/#resa" data-umami-event="menu-mobile-cours">Je choisis mon mercredi <span aria-hidden="true">→</span></a></div></div><script src="menu-mobile.js"></script>
 <main>
   <section class="page" data-bloc>
     <div class="hero-s sombre">
@@ -145,8 +166,10 @@ main{overflow-x:clip}
         <p class="etq" data-m>Coaching IA · cours, programme et coaching</p>
         <h1 data-m>Ne passe pas à côté de l'IA. <mark class="sl">Prends-la en main.</mark></h1>
         <p class="chapo" data-m>Plus de peur, plus de jargon. En une heure, tu comprends comment ça marche. Ensuite, tu t'en sers tous les jours, pour toi, ta famille et ton travail.</p>
-        <div class="actions" data-m><a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="hero-cours">Je réserve mon cours · 29 € <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn clair" href="quiz/" data-umami-event="hero-quiz">Je fais le diagnostic gratuit</a></div>
+        <div class="actions" data-m><a class="btn rouge cta" href="https://buy.stripe.com/bJeeVfeB0fNP7eygi17wA06?client_reference_id=mercredi-2027-01-06" data-resa-date="2027-01-06" data-umami-event="hero-cours"><span class="cta-l" data-cta-libelle>Cours du mercredi 6 janvier, 12 h, en visio. 1 h, 29 €.</span><b>Je réserve <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></b></a></div>
+        <a class="lien-sec" href="quiz/" data-umami-event="hero-quiz">Pas sûr ? Fais le diagnostic gratuit, 2 minutes</a>
         <p class="preuve" data-m>15 ans de projets digitaux chez Accenture, Groupe M6, Canal+ et BPCE · Cours en petit groupe, en visio, le mercredi midi</p>
+        <nav class="ancres" aria-label="Aller à" data-m><a href="#sauras" data-umami-event="ancre-cote">Ne passe pas à côté</a><a href="#gratuit" data-umami-event="ancre-peur">N'en aie plus peur</a><a href="#formules" data-umami-event="ancre-main">Prends-la en main</a></nav>
       </div>
       <figure class="hero-fig" data-m>
         <div class="ecran"><video data-boucle muted loop playsinline preload="none" poster="media/accueil/train-poster.webp" width="540" height="972" aria-label="Extrait animé d'une vidéo d'Isaxio Lab : une voyageuse attend sur un quai, devant un train à l'arrêt"><source src="media/accueil/train.mp4" type="video/mp4"></video></div>
@@ -167,17 +190,10 @@ main{overflow-x:clip}
       <h2 class="t2" data-m>Tu vas la <mark class="sl">subir</mark>, ou la <mark class="sl">maîtriser</mark> ?</h2>
       <div>
         <p class="chapo" data-m>L'IA est déjà dans ton téléphone, ta boîte mail, les devoirs de tes enfants et les outils de ton entreprise. Elle ne va pas repartir. La question n'est plus de savoir si tu vas t'en servir. C'est de savoir si tu la subis, ou si tu la maîtrises.</p>
-        <div class="actions" data-m><a class="btn rouge" href="#formules" data-umami-event="question-formules">Je prends les choses en main <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
       </div>
     </div>
   </section>
 
-  <section class="page bloc" id="portes" data-bloc>
-    <p class="etq" data-m>Ton point de départ</p>
-    <h2 class="t2" data-m>Par où tu veux <mark class="sl">commencer</mark> ?</h2>
-    <div class="portes"><article class="boite porte" data-m><span class="porte-n">01</span><h3><a class="porte-a" href="ia-au-quotidien/" data-umami-event="porte-1-cours">Ne passe pas à côté</a></h3><p>Tu sens que ça bouge sans toi ? En une heure, tu rattrapes tout.</p><div class="porte-l"><a class="porte-s" href="ia-au-quotidien/" data-umami-event="porte-1-cours">Le cours du mercredi midi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></article><article class="boite porte" data-m><span class="porte-n">02</span><h3><a class="porte-a" href="gratuit/" data-umami-event="porte-2-gratuit">N'en aie plus peur</a></h3><p>Tes données, les arnaques, tes enfants : tu sais enfin ce qui est risqué et ce qui ne l'est pas.</p><div class="porte-l"><a class="porte-s" href="gratuit/" data-umami-event="porte-2-gratuit">Les checklists gratuites <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="porte-s" href="coaching/" data-umami-event="porte-2-coaching">Le coaching rien que pour toi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></article><article class="boite porte" data-m><span class="porte-n">03</span><h3><a class="porte-a" href="programme/" data-umami-event="porte-3-programme">Prends-la en main</a></h3><p>Au quotidien comme au travail, tu passes de spectateur à celui qu'on vient voir.</p><div class="porte-l"><a class="porte-s" href="programme/" data-umami-event="porte-3-programme">Le programme 4 semaines <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="porte-s" href="dirigeants/" data-umami-event="porte-3-dirigeants">Pour les dirigeants <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></article></div>
-    <p class="sous-portes" data-m><a href="dirigeants/" data-umami-event="portes-dirigeants">Tu diriges une entreprise ?</a><a href="cadeau/" data-umami-event="portes-cadeau">C'est pour tes parents ?</a></p>
-  </section>
 
   <section class="page bloc" id="change" data-bloc>
     <p class="etq" data-m>Ce qui change</p>
@@ -199,7 +215,7 @@ main{overflow-x:clip}
     <p class="etq" data-m>Après ton premier cours</p>
     <h2 class="t2" data-m>Ce que tu sauras <mark class="sl">faire</mark></h2>
     <ul class="sauras s8"><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Écrire un mail délicat en deux minutes, sans y passer ta soirée</span></li><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Comprendre un courrier administratif compliqué</span></li><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg><span>Résumer un long document avant une réunion</span></li><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><span>Préparer un rendez-vous important avec les bonnes questions</span></li><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Repérer quand l'IA se trompe, et vérifier sa réponse</span></li><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Savoir ce que tu ne lui donnes jamais</span></li><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>Repérer une arnaque à la voix clonée ou un faux SMS</span></li><li class="sv" data-m><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span>Organiser ta semaine, tes repas, tes vacances</span></li></ul>
-    <div class="actions sauras-bas" data-m><a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="sauras-cours">Je réserve mon cours · 29 € <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+    <div class="actions sauras-bas" data-m><a class="btn rouge cta" href="https://buy.stripe.com/bJeeVfeB0fNP7eygi17wA06?client_reference_id=mercredi-2027-01-06" data-resa-date="2027-01-06" data-umami-event="sauras-cours"><span class="cta-l" data-cta-libelle>Cours du mercredi 6 janvier, 12 h, en visio. 1 h, 29 €.</span><b>Je réserve <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></b></a></div>
   </section>
 
   <section class="page bloc" id="calcul" data-bloc>
@@ -217,7 +233,7 @@ main{overflow-x:clip}
         <p class="sim-sous">soit environ <span class="mono" data-r="j">5</span> journées.</p>
         <p class="sim-note">Estimation à partir de tes chiffres. Ça ne garantit aucun résultat.</p>
         <p class="sim-suite">Et ces heures, tu les passes à autre chose. Pour savoir par où commencer, le cours du mercredi dure une heure.</p>
-        <a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="simulateur-cours">Je choisis mon mercredi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <a class="btn rouge cta" href="https://buy.stripe.com/bJeeVfeB0fNP7eygi17wA06?client_reference_id=mercredi-2027-01-06" data-resa-date="2027-01-06" data-umami-event="simulateur-cours"><span class="cta-l" data-cta-libelle>Cours du mercredi 6 janvier, 12 h, en visio. 1 h, 29 €.</span><b>Je réserve <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></b></a>
       </div>
     </div>
   </section>
@@ -225,18 +241,12 @@ main{overflow-x:clip}
   <section class="page bloc" id="formules" data-bloc>
     <p class="etq" data-m>Les formules</p>
     <h2 class="t2" data-m>Choisis <mark class="sl">ta porte d'entrée</mark></h2>
-    <p class="chapo" data-m style="margin-top:18px">Tu débutes, tu veux aller vite, ou tu veux qu'on le fasse ensemble : il y a une formule pour ça.</p>
-    <input type="radio" name="couloir" id="c1" checked><input type="radio" name="couloir" id="c2"><input type="radio" name="couloir" id="c3">
-    <div class="onglets" role="group" aria-label="Choisis ton couloir" data-m>
-      <label for="c1">Pour toi</label>
-      <label for="c2">À offrir</label>
-      <label for="c3">Pour ton entreprise</label>
-    </div>
-    <div class="cartes volet v1 trio"><article class="boite carte">
+    <p class="chapo" data-m style="margin-top:18px">Tu débutes, tu veux aller vite, ou tu veux que je t'accompagne de près : il y a une formule pour ça.</p>
+    <div class="cartes c2 formules-acc" style="margin-top:clamp(22px,3vw,36px)"><article class="boite carte">
           <div class="haut-c"><span class="badge">Pour commencer</span><span class="prix-p">29 €<span class="vh"> le cours</span></span></div>
           <p class="nom-o"><a href="ia-au-quotidien/" data-umami-event="accueil-detail-cours-mercredi">Le cours du mercredi midi</a></p>
           <h3>En une heure, tu t'en sers seul</h3>
-          <p class="pro">Le cours pour débuter, en visio le mercredi midi. On part de zéro, et tu repars avec les bons réflexes.</p>
+          <p class="pro">Le cours pour débuter, en visio le mercredi midi. Tu pars de zéro, et tu repars avec les bons réflexes.</p>
           <p class="tr">Tout ce que tu reçois</p>
           <ul class="coches"><li>1 heure en direct avec tes questions</li><li>La fiche récap du cours</li><li>Les 3 checklists (données, voix clonée, jouets)</li><li>7 jours pour poser tes questions par message après le cours</li></ul>
           <div class="bas"><a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="accueil-cours-mercredi-paiement">Je réserve ma place · 29 € <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div><div class="pastilles" data-pastilles><a class="pastille" href="ia-au-quotidien/?mercredi=2027-01-06#resa" data-umami-event="pastille-date">mer. 6 janv.</a><a class="pastille" href="ia-au-quotidien/?mercredi=2027-01-13#resa" data-umami-event="pastille-date">mer. 13 janv.</a><a class="pastille" href="ia-au-quotidien/?mercredi=2027-01-20#resa" data-umami-event="pastille-date">mer. 20 janv.</a><a class="pastille" href="ia-au-quotidien/?mercredi=2027-01-27#resa" data-umami-event="pastille-date">mer. 27 janv.</a></div>
@@ -256,8 +266,7 @@ main{overflow-x:clip}
           <p class="tr">Tout ce que tu reçois</p>
           <ul class="coches"><li>Un questionnaire de préparation</li><li>1 heure en visio sur tes outils</li><li>3 usages installés ensemble</li><li>Ta fiche perso sous 24 h</li><li>7 jours pour poser tes questions par email</li></ul><p class="sous-c" data-m>Envie d'un vrai suivi ? <a href="coaching/#pack" data-umami-event="carte-pack">Le pack 3 coachings</a></p>
           <div class="bas"><a class="btn rouge" href="https://buy.stripe.com/5kQ28t8cCatv7eyaXH7wA02" data-umami-event="accueil-coaching-paiement">Je réserve mon coaching · 99 € <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </article></div>
-    <div class="cartes volet v2 seule"><article class="boite carte">
+        </article><article class="boite carte">
           <div class="haut-c"><span class="badge">À offrir</span><span class="prix-p">99 €<span class="vh"> la carte</span></span></div>
           <p class="nom-o"><a href="cadeau/" data-umami-event="accueil-detail-cadeau">La carte cadeau</a></p>
           <h3>Offre-leur une heure pour ne plus avoir peur de l'IA</h3>
@@ -266,38 +275,14 @@ main{overflow-x:clip}
           <ul class="coches"><li>La carte en PDF à son nom, valable 12 mois</li><li>Pour lui ou elle, une heure de coaching individuel en visio</li><li>La checklist voix clonée, à garder près du téléphone</li></ul>
           <div class="bas"><a class="btn rouge" href="https://buy.stripe.com/14A5kFdwWgRT42m5Dn7wA05" data-umami-event="accueil-cadeau-paiement">J'offre la carte · 99 € <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
         </article></div>
-    <div class="cartes volet v3"><article class="boite carte avant">
-          <div class="haut-c"><span class="badge">Offert</span></div>
-          <p class="nom-o"><a href="dirigeants/#scan" data-umami-event="accueil-detail-scan">Le scan IA de ta journée</a></p>
-          <h3>15 minutes pour savoir où l'IA te fait gagner du temps</h3>
-          <p class="pro">Offert, sans engagement. On regarde ta journée, et tu repars avec deux usages.</p>
-          <p class="tr">Tout ce que tu reçois</p>
-          <ul class="coches"><li>2 usages concrets possibles tout de suite</li><li>Ce qu'il ne faut surtout pas confier à une IA dans ton activité</li><li>Un compte rendu de 5 lignes le jour même</li></ul>
-          <div class="bas"><a class="btn rouge" href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20scan%20IA%20de%20ta%20journ%C3%A9e" data-umami-event="accueil-scan-ecris">Écris-moi en privé pour réserver <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </article><article class="boite carte">
-          <div class="haut-c"><span class="badge">Sur 1 mois</span><span class="prix-p txt">On en parle d'abord</span></div>
-          <p class="nom-o"><a href="dirigeants/" data-umami-event="accueil-detail-parcours-dirigeant">Le parcours dirigeant</a></p>
-          <h3>En un mois, l'IA travaille pour toi, pas l'inverse</h3>
-          <p class="pro">Quatre séances sur tes vrais dossiers, pour toi et ton équipe.</p>
-          <p class="tr">Tout ce que tu reçois</p>
-          <ul class="coches"><li>4 séances de 1 h 30 sur tes vrais dossiers</li><li>Ta carte des usages</li><li>La mini-charte de ton équipe</li><li>Ton plan à 90 jours</li><li>1 mois de questions par email entre les séances</li></ul>
-          <div class="bas"><a class="btn rouge" href="dirigeants/#scan" data-umami-event="accueil-parcours-dirigeant">Je commence par le scan offert <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </article><article class="boite carte">
-          <div class="haut-c"><span class="badge">Avec ton équipe</span><span class="prix-p txt">On en parle d'abord</span></div>
-          <p class="nom-o"><a href="equipes/" data-umami-event="accueil-detail-atelier-equipe">L'atelier d'équipe</a></p>
-          <h3>Une demi-journée, et toute l'équipe avance ensemble</h3>
-          <p class="pro">Un atelier sur vos vrais cas, et des règles que tout le monde a comprises.</p>
-          <p class="tr">Tout ce que tu reçois</p>
-          <ul class="coches"><li>Un atelier de 3 h 30 sur vos vrais cas</li><li>La charte de l'équipe mise en forme sous 5 jours</li><li>Une affiche des règles de l'équipe</li><li>Le support de l'atelier</li></ul>
-          <div class="bas"><a class="btn rouge" href="dirigeants/#scan" data-umami-event="accueil-atelier-equipe">Je commence par le scan offert <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
-        </article></div>
+    <div class="encart-pro" data-m><p>Tu diriges une équipe ?<small>Scan offert, accompagnement d'un mois, demi-journée d'équipe et Axio.</small></p><a class="btn clair" href="pro/" data-umami-event="accueil-encart-pro">C'est par ici <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
   </section>
 
   <section class="page bloc" id="gratuit" data-bloc>
-    <p class="etq" data-m>Gratuit · sans email obligatoire</p>
+    <p class="etq" data-m>Gratuit</p>
     <h2 class="t2" data-m>Commence <mark class="sl">gratuitement</mark></h2>
-    <p class="chapo" data-m style="margin-top:18px">Commence par là. Si ça te parle, on se retrouve un mercredi.</p>
-    <div class="cartes" style="margin-top:clamp(22px,3vw,36px)"><a class="boite carte" href="quiz/" data-umami-event="accueil-quiz" data-m>
+    <p class="chapo" data-m style="margin-top:18px">Commence par là. Si ça te parle, rejoins-moi un mercredi midi.</p>
+    <div class="cartes c2 gratuit-acc" style="margin-top:clamp(22px,3vw,36px)"><a class="boite carte" href="quiz/" data-umami-event="accueil-quiz" data-m>
           <p class="rub">8 questions, 2 minutes</p>
           <h3>Le quiz</h3>
           <p class="pro">En 2 minutes, savoir où tu en es avec l'IA et par quoi commencer.</p>
@@ -307,12 +292,23 @@ main{overflow-x:clip}
           <h3>La checklist voix clonée</h3>
           <p class="pro">Cinq réflexes contre l'arnaque à la voix clonée. À envoyer à tes parents.</p>
           <span class="va">Lire les 5 réflexes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-        </a><a class="boite carte" href="kits/" data-umami-event="accueil-kits" data-m>
-          <p class="rub">Liste d'attente</p>
-          <h3>Les kits, bientôt</h3>
-          <p class="pro">Quatre kits en préparation. Dis-nous lequel tu veux en premier.</p>
-          <span class="va">Choisir mon kit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-        </a></div>
+        </a><div class="boite carte carte-form" id="kits-inscription" data-m>
+          <p class="rub">Kits · liste d'attente</p>
+          <h3>Reçois le prochain kit en premier</h3>
+          <p class="pro">Quatre kits pour des situations de la vraie vie. Je te préviens dès que le premier sort.</p>
+          <form class="fx" id="f-kits" method="post" action="https://lab-isaxio-formulaires.isaxio.workers.dev" data-merci="Merci. Le kit qui récolte le plus de demandes sort en premier. Tu seras prévenu.">
+        <input type="hidden" name="source" value="kits">
+        <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset><legend>Le kit que tu veux en premier <small>(facultatif)</small></legend><label><input type="radio" name="kit" value="papiers"> L'IA pour tes papiers</label><label><input type="radio" name="kit" value="enfants"> L'IA et tes enfants</label><label><input type="radio" name="kit" value="parents"> Protéger tes parents</label><label><input type="radio" name="kit" value="entretien"> Préparer un entretien avec l'IA</label></fieldset>
+        <label for="f-kits-p">Prénom <input type="text" id="f-kits-p" name="prenom" autocomplete="given-name" required></label>
+        <label for="f-kits-e">Email <input type="email" id="f-kits-e" name="email" autocomplete="email" required></label>
+        <label class="coche" for="f-kits-n"><input type="checkbox" id="f-kits-n" name="consentement" value="oui" required> <span>J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)</span></label>
+        <button class="btn rouge" type="submit">Je m'inscris <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <p class="erreur" role="alert" hidden>Oups, ça n'est pas passé. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Les%20kits">Écris-moi en privé</a>.</p>
+        <p class="note">Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les <a href="confidentialite/">politique de confidentialité</a>.</p>
+      </form>
+      <p class="fx-merci" role="status" tabindex="-1" hidden></p>
+        </div></div>
     <div class="actions" data-m><a class="btn clair" href="gratuit/" data-umami-event="accueil-gratuit">Toutes les ressources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
   </section>
 
@@ -339,24 +335,24 @@ main{overflow-x:clip}
     </div>
     <div class="avance" aria-hidden="true"><u></u></div>
     <div class="defile" tabindex="0" role="region" aria-label="9 vidéos d'Isaxio Lab">
-      <article class="vid" data-m><figure><img src="media/accueil/affiches.webp" alt="Dessin : une passante regarde une affiche sur un marché de Noël" width="800" height="1000" loading="lazy"></figure>
-        <h3>Tu as vu les affiches du marché de Noël ?</h3><p>Comment repérer une affiche faite par l'IA, et pourquoi le dire change tout.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/ado.webp" alt="Dessin : un père devant la porte fermée d&#x27;une chambre, la nuit" width="800" height="1000" loading="lazy"></figure>
-        <h3>Ton ado se confie à ChatGPT ?</h3><p>Pourquoi ChatGPT peut se tromper sur un ton très sûr, et quoi en dire à ton ado.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/virer.webp" alt="Dessin : une salariée inquiète devant son ordinateur, dans un bureau" width="800" height="1000" loading="lazy"></figure>
-        <h3>Une IA peut-elle te virer ?</h3><p>Pourquoi une décision qui compte doit toujours passer par un humain.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/jouet.webp" alt="Dessin : un père emballe un ours en peluche au pied du sapin" width="800" height="1000" loading="lazy"></figure>
-        <h3>Un jouet qui parle à ton enfant ?</h3><p>Où partent les conversations d'un jouet qui parle, et quoi vérifier avant de l'offrir.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/train.webp" alt="Dessin : une voyageuse seule sur un quai, devant un train à l&#x27;arrêt" width="800" height="1000" loading="lazy"></figure>
-        <h3>T'as raté le train de l'IA ?</h3><p>Comment l'IA est arrivée dans ta poche, et pourquoi il n'est pas trop tard pour t'y mettre.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/devoirs.webp" alt="Dessin : un père inquiet regarde son fils faire ses devoirs sur un ordinateur" width="800" height="1000" loading="lazy"></figure>
-        <h3>Ton enfant fait ses devoirs avec ChatGPT ?</h3><p>La phrase à lui apprendre pour que l'IA l'aide à chercher, sans lui donner la réponse.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/croire.webp" alt="Dessin : une femme regarde une image sur son téléphone, l&#x27;air méfiant, dans son salon" width="800" height="1000" loading="lazy"></figure>
-        <h3>Peut-on encore croire ce qu'on voit ?</h3><p>Les fausses images ont 160 ans. Comment vérifier quand l'une d'elles te demande de l'argent ou une décision.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/bete.webp" alt="Dessin : un homme songeur devant son ordinateur portable, dans son bureau" width="800" height="1000" loading="lazy"></figure>
-        <h3>L'IA va-t-elle te rendre bête ?</h3><p>Pourquoi écrire ton idée en trois lignes avant de demander à l'IA t'aide à continuer de réfléchir.</p></article>
-      <article class="vid" data-m><figure><img src="media/accueil/emploi.webp" alt="Dessin : une femme travaille sur son ordinateur, sous une vieille photo de salle de dactylos" width="800" height="1000" loading="lazy"></figure>
-        <h3>L'IA va prendre ton travail ?</h3><p>Pourquoi l'IA prend des tâches plutôt qu'un métier entier, et ce que l'arrivée de l'ordinateur nous a déjà appris.</p></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="video-affiches"><figure><img src="media/accueil/affiches.webp" alt="Dessin : une passante regarde une affiche sur un marché de Noël" width="800" height="1000" loading="lazy"></figure>
+        <h3>Tu as vu les affiches du marché de Noël ?</h3><p>Comment repérer une affiche faite par l'IA, et pourquoi le dire change tout. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/DhLY8mJIP44/" target="_blank" rel="noopener" data-umami-event="video-ado"><figure><img src="media/accueil/ado.webp" alt="Dessin : un père devant la porte fermée d&#x27;une chambre, la nuit" width="800" height="1000" loading="lazy"></figure>
+        <h3>Ton ado se confie à ChatGPT ?</h3><p>Pourquoi ChatGPT peut se tromper sur un ton très sûr, et quoi en dire à ton ado. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/DhI0KlVhbtJ/" target="_blank" rel="noopener" data-umami-event="video-virer"><figure><img src="media/accueil/virer.webp" alt="Dessin : une salariée inquiète devant son ordinateur, dans un bureau" width="800" height="1000" loading="lazy"></figure>
+        <h3>Une IA peut-elle te virer ?</h3><p>Pourquoi une décision qui compte doit toujours passer par un humain. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/DhGPYtiPzIb/" target="_blank" rel="noopener" data-umami-event="video-jouet"><figure><img src="media/accueil/jouet.webp" alt="Dessin : un père emballe un ours en peluche au pied du sapin" width="800" height="1000" loading="lazy"></figure>
+        <h3>Un jouet qui parle à ton enfant ?</h3><p>Où partent les conversations d'un jouet qui parle, et quoi vérifier avant de l'offrir. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/DhDqlf0BILZ/" target="_blank" rel="noopener" data-umami-event="video-train"><figure><img src="media/accueil/train.webp" alt="Dessin : une voyageuse seule sur un quai, devant un train à l&#x27;arrêt" width="800" height="1000" loading="lazy"></figure>
+        <h3>T'as raté le train de l'IA ?</h3><p>Comment l'IA est arrivée dans ta poche, et pourquoi il n'est pas trop tard pour t'y mettre. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/DhBF202qB9K/" target="_blank" rel="noopener" data-umami-event="video-devoirs"><figure><img src="media/accueil/devoirs.webp" alt="Dessin : un père inquiet regarde son fils faire ses devoirs sur un ordinateur" width="800" height="1000" loading="lazy"></figure>
+        <h3>Ton enfant fait ses devoirs avec ChatGPT ?</h3><p>La phrase à lui apprendre pour que l'IA l'aide à chercher, sans lui donner la réponse. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/Dg-hEAOySn6/" target="_blank" rel="noopener" data-umami-event="video-croire"><figure><img src="media/accueil/croire.webp" alt="Dessin : une femme regarde une image sur son téléphone, l&#x27;air méfiant, dans son salon" width="800" height="1000" loading="lazy"></figure>
+        <h3>Peut-on encore croire ce qu'on voit ?</h3><p>Les fausses images ont 160 ans. Comment vérifier quand l'une d'elles te demande de l'argent ou une décision. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/Dg78MUINVT8/" target="_blank" rel="noopener" data-umami-event="video-bete"><figure><img src="media/accueil/bete.webp" alt="Dessin : un homme songeur devant son ordinateur portable, dans son bureau" width="800" height="1000" loading="lazy"></figure>
+        <h3>L'IA va-t-elle te rendre bête ?</h3><p>Pourquoi écrire ton idée en trois lignes avant de demander à l'IA t'aide à continuer de réfléchir. <span class="voir">Voir le reel</span></p></a></article>
+      <article class="vid" data-m><a href="https://www.instagram.com/reel/Dg5XYY3BFsK/" target="_blank" rel="noopener" data-umami-event="video-emploi"><figure><img src="media/accueil/emploi.webp" alt="Dessin : une femme travaille sur son ordinateur, sous une vieille photo de salle de dactylos" width="800" height="1000" loading="lazy"></figure>
+        <h3>L'IA va prendre ton travail ?</h3><p>Pourquoi l'IA prend des tâches plutôt qu'un métier entier, et ce que l'arrivée de l'ordinateur nous a déjà appris. <span class="voir">Voir le reel</span></p></a></article>
     </div>
     <a class="btn clair" data-m href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener" data-umami-event="accueil-instagram-videos">Voir toutes les vidéos sur Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
   </section>
@@ -364,18 +360,19 @@ main{overflow-x:clip}
   <section class="page bloc" id="questions" data-bloc>
     <p class="etq" data-m>Tes questions</p>
     <h2 class="t2" data-m style="margin-bottom:clamp(20px,3vw,36px)">Avant de <mark class="sl">te lancer</mark></h2>
-    <div class="faq"><details data-m><summary>Par quoi je commence ?</summary><p>Par le diagnostic. Il prend deux minutes et te dit où tu en es. Ensuite, le cours du mercredi midi si c'est pour toi, ou le scan offert si c'est pour ton entreprise.</p></details><details data-m><summary>Je n'y connais vraiment rien, c'est grave ?</summary><p>Au contraire. Le cours du mercredi midi est fait pour toi : on part de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet.</p></details><details data-m><summary>Je suis vraiment nul en informatique, c'est pour moi ?</summary><p>Oui. Il te faut un téléphone ou un ordinateur avec internet. On part de zéro et on va à ton rythme.</p></details><details data-m><summary>Combien ça coûte ?</summary><p>Le cours du mercredi coûte 29 €. Le programme 4 semaines coûte 297 €. Un coaching individuel coûte 99 €, la carte cadeau aussi. Pour les dirigeants et les équipes, on en parle d'abord, et les 15 minutes de scan sont offertes.</p></details><details data-m><summary>Je dirige une petite entreprise, par où je commence ?</summary><p>Par le scan offert : 15 minutes sur ta journée. Pour le réserver, écris-nous en privé à <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20scan%20offert">renaud@isaxio.com</a> et raconte-nous ce qui te pèse dans ta semaine.</p></details><details data-m><summary>C'est pour mes parents, ça marche ?</summary><p>Oui. La carte cadeau et la checklist voix clonée sont faites pour ça. La carte leur offre une heure en visio, à leur rythme. La checklist est gratuite, tu peux la leur envoyer dès maintenant.</p></details><details data-m><summary>Et mes données, dans tout ça ?</summary><p>On t'apprend ce qu'on ne donne jamais à une IA, et comment régler les outils pour garder la main.</p></details></div>
+    <div class="faq"><details data-m><summary>Par quoi je commence ?</summary><p>Par le cours du mercredi midi si tu débutes. Tu veux d'abord savoir où tu en es ? Le diagnostic gratuit prend deux minutes.</p></details><details data-m><summary>Je n'y connais vraiment rien, c'est grave ?</summary><p>Au contraire. Le cours du mercredi midi est fait pour toi : je pars de zéro, sans jargon. Il te faut juste un téléphone ou un ordinateur avec internet.</p></details><details data-m><summary>Je suis vraiment nul en informatique, c'est pour moi ?</summary><p>Oui. Il te faut un téléphone ou un ordinateur avec internet. Je pars de zéro et je vais à ton rythme.</p></details><details data-m><summary>Combien ça coûte ?</summary><p>Le cours du mercredi coûte 29 €. Le programme 4 semaines coûte 297 €. Un coaching individuel coûte 99 €, la carte cadeau aussi. Pour les dirigeants et les équipes, c'est sur devis, après un scan offert de 15 minutes.</p></details><details data-m><summary>Je dirige une petite entreprise, par où je commence ?</summary><p>Par le scan offert : 15 minutes sur ta journée, pour voir où l'IA te ferait gagner du temps. Tout est sur <a href="pro/" data-umami-event="faq-pro">la page pour les pros</a>.</p></details><details data-m><summary>C'est pour mes parents, ça marche ?</summary><p>Oui. La carte cadeau et la checklist voix clonée sont faites pour ça. La carte leur offre une heure en visio, à leur rythme. La checklist est gratuite, tu peux la leur envoyer dès maintenant.</p></details><details data-m><summary>Et mes données, dans tout ça ?</summary><p>Je t'apprends ce qu'il ne faut jamais donner à une IA, et comment régler tes outils pour garder la main.</p></details></div>
   </section>
 
   <section class="page bloc" id="contact" data-bloc>
     <div class="cloture sombre" data-cloture>
       <h2 class="t2" data-m>Dans un an, tu seras content <mark class="sl">d'avoir commencé aujourd'hui</mark>.</h2>
-      <p class="chapo" data-m>Prochain cours : mercredi <span data-prochain>6 janvier</span>, 12 h, en visio. Une heure, 29 €.</p>
-      <div class="actions" data-m><a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="cloture-cours">Je réserve mon cours <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn clair" href="quiz/" data-umami-event="cloture-quiz">Je fais le diagnostic gratuit</a></div><p class="petit" data-m>Une question ? Écris-nous en privé à <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Une%20question" data-umami-event="accueil-email">renaud@isaxio.com</a>.</p>
+      <p class="chapo" data-m>Une heure en visio, en petit groupe. Tu repars en sachant t'en servir seul.</p>
+      <div class="actions" data-m><a class="btn rouge cta" href="https://buy.stripe.com/bJeeVfeB0fNP7eygi17wA06?client_reference_id=mercredi-2027-01-06" data-resa-date="2027-01-06" data-umami-event="cloture-cours"><span class="cta-l" data-cta-libelle>Cours du mercredi 6 janvier, 12 h, en visio. 1 h, 29 €.</span><b>Je réserve <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></b></a></div><a class="lien-sec" href="quiz/" data-umami-event="cloture-quiz">Pas sûr ? Fais le diagnostic gratuit, 2 minutes</a><p class="petit" data-m>Une question ? Écris-moi en privé à <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Une%20question" data-umami-event="accueil-email">renaud@isaxio.com</a>.</p>
     </div>
   </section>
 </main>
-<aside class="barre-mob" data-barre hidden aria-label="Réserver"><span data-barre-texte>Prochain cours : <span data-prochain-court>mer. 6 janv.</span></span><a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="accueil-barre">Réserver</a></aside>
-<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="./">Accueil</a><a href="gratuit/">Gratuit</a><a href="ia-au-quotidien/">Le cours du mercredi midi</a><a href="programme/">Le programme 4 semaines</a><a href="cercle/" data-umami-event="pied-cercle">Le Cercle</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="ia-au-quotidien/cgv/">CGV</a></nav></div></footer><script>window.LAB_DATES={"fermees": ["2026-12-23", "2026-12-30"], "limite": [11, 30]};</script><script defer src="vente.js"></script><script src="lab.js"></script>
+<aside class="barre-mob" data-barre hidden aria-label="Réserver"><span data-barre-texte><span data-prochain-court>mer. 6 janv.</span>, 12 h, en visio · 29 €</span><a class="btn rouge" data-resa-date="2027-01-06" href="https://buy.stripe.com/bJeeVfeB0fNP7eygi17wA06?client_reference_id=mercredi-2027-01-06" data-umami-event="accueil-barre">Je réserve</a></aside>
+<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="./">Accueil</a><a href="gratuit/">Gratuit</a><a href="ia-au-quotidien/">Le cours du mercredi midi</a><a href="programme/">Le programme 4 semaines</a><a href="cercle/" data-umami-event="pied-cercle">Le Cercle</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="ia-au-quotidien/cgv/">CGV</a></nav></div></footer><script>window.LAB_DATES={"fermees": ["2026-12-23", "2026-12-30"], "limite": [11, 30], "debut": "2027-01-06"};</script><script defer src="vente.js"></script><script src="lab.js"></script>
+<script src="catalogue.js"></script>
 </body>
 </html>

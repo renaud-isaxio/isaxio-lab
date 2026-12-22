@@ -1,5 +1,8 @@
 // Isaxio Lab : le formulaire commun (signature, ressources, quiz, liste d'attente).
 (function () {
+  // déjà inscrit sur cet appareil : les checklists restent ouvertes
+  var ok = false; try { ok = localStorage.getItem('lab-ok') === '1'; } catch (x) {}
+  if (ok) document.querySelectorAll('[data-verrou]').forEach(function (v) { v.hidden = false; var f = document.querySelector('form[data-ouvre="' + v.id + '"]'); if (f) f.closest('.sous-form').hidden = true; });
   document.querySelectorAll('form.fx').forEach(function (f) {
     var merci = f.nextElementSibling, err = f.querySelector('.erreur'), b = f.querySelector('button[type=submit]');
     f.addEventListener('submit', function (e) {
@@ -10,6 +13,11 @@
       function fin() {
         merci.textContent = (f.dataset.merci || 'Merci.').replace('{prenom}', d.prenom || '');
         merci.hidden = false; f.hidden = true; merci.focus();
+        if (f.dataset.ouvre) {
+          var v = document.getElementById(f.dataset.ouvre); if (v) v.hidden = false;
+        }
+        try { localStorage.setItem('lab-ok', '1'); } catch (x) {}
+        f.dispatchEvent(new CustomEvent('fx-ok', { bubbles: true }));
       }
       // champ piège rempli : c'est un robot, on fait comme si de rien n'était et on n'envoie rien
       if (d.site_web) { fin(); return; }

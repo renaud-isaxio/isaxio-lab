@@ -76,21 +76,30 @@
     $('r-fiche').href = '../media/ressources/fiche-profil-' + P.cle + '.pdf'; $('r-fiche-nom').textContent = '« ' + P.nom + ' »';
     $('r-img').src = img; $('r-img').alt = 'Image de partage : je suis ' + P.nom + ' face à l\'IA';
     $('r-dl').href = img;
-    document.querySelectorAll('#q-res input[name=profil]').forEach(function (i) { i.value = P.cle; });
-    document.querySelectorAll('#q-res input[name=couloir]').forEach(function (i) { i.value = couloir === 'equipe' ? 'entreprise' : couloir; });
+    document.querySelectorAll('#quiz input[name=profil]').forEach(function (i) { i.value = P.cle; });
+    document.querySelectorAll('#quiz input[name=couloir]').forEach(function (i) { i.value = couloir === 'equipe' ? 'entreprise' : couloir; });
     res.dataset.profil = P.cle; res.dataset.couloir = couloir;
-    jeu.hidden = true; res.hidden = false;
-    $('quiz').scrollIntoView({ block: 'start' });
-    $('r-nom').focus({ preventScroll: true });
+    jeu.hidden = true;
+    var deja = false; try { deja = localStorage.getItem('lab-ok') === '1'; } catch (x) {}
+    var porte = $('q-porte');
+    if (porte && !deja && porte.querySelector('form')) { porte.hidden = false; $('quiz').scrollIntoView({ block: 'start' }); $('q-porte-t').focus({ preventScroll: true }); }
+    else montreRes();
     if (window.umami && umami.track) umami.track('quiz-termine'); // sans le profil ni le couloir : les réponses restent dans le navigateur
   }
 
+  function montreRes() {
+    var porte = $('q-porte'); if (porte) porte.hidden = true;
+    res.hidden = false;
+    $('quiz').scrollIntoView({ block: 'start' });
+    $('r-nom').focus({ preventScroll: true });
+  }
+  if ($('q-porte')) $('q-porte').addEventListener('fx-ok', function () { setTimeout(montreRes, 900); });
   $('q-go').addEventListener('click', function () { intro.hidden = true; jeu.hidden = false; montre(0); });
   jeu.addEventListener('submit', function (e) { e.preventDefault(); suite(); });
   $('q-retour').addEventListener('click', function () {
     if (n === 0) { jeu.hidden = true; intro.hidden = false; $('q-go').focus(); } else montre(n - 1);
   });
-  $('q-refaire').addEventListener('click', function () { rep = []; res.hidden = true; jeu.hidden = false; montre(0); });
+  $('q-refaire').addEventListener('click', function () { rep = []; res.hidden = true; if ($('q-porte')) $('q-porte').hidden = true; jeu.hidden = false; montre(0); });
   $('r-copie').addEventListener('click', function () {
     var u = location.origin + location.pathname, ok = $('r-copie-ok');
     var fin = function (t) { ok.textContent = t; };

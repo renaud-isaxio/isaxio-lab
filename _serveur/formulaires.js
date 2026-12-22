@@ -31,7 +31,7 @@ function ressource(d) {
     case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
     case 'gratuit-charte': return { lien: SITE + 'charte-ia-equipe-modele.pdf', nom: "le modèle de charte d'équipe" };
     case 'cercle': return { lien: 'https://lab.isaxio.com/cercle/', nom: 'ta place sur la liste des membres fondateurs du Cercle Isaxio (' + (FORMULES[d.formule] || 'formule à choisir') + ')' };
-    case 'kits': return { lien: 'https://lab.isaxio.com/kits/', nom: 'ta place sur la liste d\'attente du kit « ' + (KITS[d.kit] || 'choisi') + ' »' };
+    case 'kits': return { lien: 'https://lab.isaxio.com/kits/', nom: KITS[d.kit] ? 'ta place sur la liste d\'attente du kit « ' + KITS[d.kit] + ' »' : 'ta place sur la liste d\'attente des kits' };
   }
 }
 
@@ -75,6 +75,7 @@ export async function traiter(req, env) {
   try {
     await resend('/contacts', env.RESEND_API_KEY, { email, first_name: prenom, unsubscribed: false, properties: proprietes });
     await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
+    if (env.SEGMENT_INSCRITS) await resend('/contacts/' + encodeURIComponent(email) + '/segments/' + env.SEGMENT_INSCRITS, env.RESEND_API_KEY, {}).catch(() => {});
   } catch (e) {
     return reponse({ ok: false }, 502, ORIGINE);
   }
