@@ -35,6 +35,27 @@
   "alt": "Dessin : une voyageuse seule sur un quai, devant un train à l'arrêt"
  },
  {
+  "fichier": "devoirs",
+  "publie_le": "2026-12-16",
+  "titre": "Ton enfant fait ses devoirs avec ChatGPT ?",
+  "apprend": "La phrase à lui apprendre pour que l'IA l'aide à chercher, sans lui donner la réponse.",
+  "alt": "Dessin : un père inquiet regarde son fils faire ses devoirs sur un ordinateur"
+ },
+ {
+  "fichier": "croire",
+  "publie_le": "2026-12-15",
+  "titre": "Peut-on encore croire ce qu'on voit ?",
+  "apprend": "Les fausses images ont 160 ans. Comment vérifier quand l'une d'elles te demande de l'argent ou une décision.",
+  "alt": "Dessin : une femme regarde une image sur son téléphone, l'air méfiant, dans son salon"
+ },
+ {
+  "fichier": "bete",
+  "publie_le": "2026-12-14",
+  "titre": "L'IA va-t-elle te rendre bête ?",
+  "apprend": "Pourquoi écrire ton idée en trois lignes avant de demander à l'IA t'aide à continuer de réfléchir.",
+  "alt": "Dessin : un homme songeur devant son ordinateur portable, dans son bureau"
+ },
+ {
   "fichier": "emploi",
   "publie_le": "2026-12-13",
   "titre": "L'IA va prendre ton travail ?",
