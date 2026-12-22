@@ -4,11 +4,11 @@
   "duree_min": 75,
   "bonus_fin": null,
   "bonus_texte": "",
-  "lien": "",
-  "prix": null
+  "lien": "https://buy.stripe.com/8x25kFfF41WZdCW4zj7wA01",
+  "prix": 297
  },
  "passage_pack": {
-  "lien": "",
+  "lien": "https://buy.stripe.com/eVqcN7dwWfNP56q2rb7wA04",
   "prix": 150
  }
 }

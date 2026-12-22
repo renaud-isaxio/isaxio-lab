@@ -31,7 +31,7 @@ const plusJours = (iso, n) => new Date(new Date(iso.slice(0, 10) + 'T12:00:00Z')
 // ───────── les textes (passés par contenu-humain puis humanizer)
 export function textes(type, p, x = {}) {
   const salut = `Salut ${esc(p || 'à toi')},`;
-  const facture = 'Ta facture arrive dans un email séparé, envoyé par Stripe.';
+  const facture = 'Une question sur ton paiement ? Réponds simplement à cet email.';
   const questions = ['Réponds simplement à cet email avec trois lignes :', '1. Ce que tu veux faire avec l\'IA.<br>2. Ce qui t\'inquiète.<br>3. L\'appareil que tu utilises (téléphone, ordinateur, les deux).'];
   switch (type) {
     case 'cours': return [`C'est réservé : ton cours du ${x.date}`, [salut,

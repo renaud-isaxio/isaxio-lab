@@ -285,7 +285,7 @@
    "en_avant": false,
    "prix": 29,
    "prix_actuel_affiche": 20,
-   "lien_stripe": "",
+   "lien_stripe": "https://buy.stripe.com/bJeeVfeB0fNP7eygi17wA06",
    "places": null,
    "garantie": "Si à la fin de l'heure tu estimes n'avoir rien appris d'utile, écris-nous dans les 24 heures et on te rembourse.",
    "bonus": {
@@ -375,7 +375,7 @@
    ],
    "prix": 297,
    "prix_actuel_affiche": null,
-   "lien_stripe": "",
+   "lien_stripe": "https://buy.stripe.com/8x25kFfF41WZdCW4zj7wA01",
    "afficher_prix": true,
    "places": 12,
    "garantie": "Si après le premier live tu n'es pas convaincu, écris-nous dans les 48 heures et on te rembourse en entier.",
@@ -545,7 +545,7 @@
    ],
    "prix": 99,
    "prix_actuel_affiche": 59,
-   "lien_stripe": "",
+   "lien_stripe": "https://buy.stripe.com/5kQ28t8cCatv7eyaXH7wA02",
    "places": null,
    "garantie": null,
    "bonus": {
@@ -666,7 +666,7 @@
    ],
    "prix": 99,
    "prix_actuel_affiche": 59,
-   "lien_stripe": "",
+   "lien_stripe": "https://buy.stripe.com/14A5kFdwWgRT42m5Dn7wA05",
    "places": null,
    "garantie": null,
    "bonus": {
@@ -1252,7 +1252,7 @@
    },
    "prix": 249,
    "prix_actuel_affiche": null,
-   "lien_stripe": "",
+   "lien_stripe": "https://buy.stripe.com/aFa6oJ64ubxz42m3vf7wA03",
    "places": null,
    "garantie": null,
    "bonus": {
@@ -1283,7 +1283,7 @@
    "note": "Proposé seulement après un coaching (page merci et email). Jamais en vitrine.",
    "prix": 150,
    "prix_actuel_affiche": null,
-   "lien_stripe": "",
+   "lien_stripe": "https://buy.stripe.com/eVqcN7dwWfNP56q2rb7wA04",
    "afficher_prix": true,
    "places": null,
    "garantie": null,

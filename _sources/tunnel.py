@@ -119,17 +119,19 @@ def fabrique(R, K, ecris, par_id, CFG, PRIX, FL, rc):
 
     # ───────── pages merci (après un paiement Stripe), une seule étape suivante chacune
     rm = "../../"   # les pages merci sont à deux niveaux
-    def merci(chemin, titre, phrase, suite=""):
+    def merci(chemin, titre, phrase, suite="", acces=""):
         ecris(chemin, titre + " · Isaxio Lab", phrase, f'''
   <section class="page o-couv merci-p" data-bloc>
     {V.etiquette("Merci")}
     <h1 class="titre" data-m>{V.surligne(typo(titre))}</h1>
-    <p class="chapo" data-m>{T(phrase)}</p>
+    <p class="chapo" data-m>{T(phrase)}</p>{acces}
   </section>{suite}''')
 
     p = par_id["programme"]
     bonus = K.bloc_bonus(p, "bonus-c grand")
-    merci("/merci/cours/", "C'est [réservé].", "Le lien Google Meet est dans ton email. Prépare une question que tu veux poser, on y répond en direct.", f'''
+    meet = CFG.get("LIEN_MEET", "")
+    acces = (f'<p class="chapo" data-m style="margin-top:14px">{T("Ton lien Google Meet, à garder :")} <a class="lien-fort" href="{A(meet)}" target="_blank" rel="noopener" data-umami-event="merci-cours-meet">{meet.replace("https://", "")}</a></p>' if meet else "")
+    merci("/merci/cours/", "C'est [réservé].", "Le lien Google Meet est aussi dans ton email. Prépare une question que tu veux poser, on y répond en direct.", f'''
   <section class="page bloc" data-bloc>
     <div class="boite suite-m" data-m>
       {V.etiquette("Et si tu allais plus loin ?")}
@@ -138,7 +140,7 @@ def fabrique(R, K, ecris, par_id, CFG, PRIX, FL, rc):
       {bonus}
       <div class="actions"><a class="btn rouge" href="{rm}programme/" data-umami-event="merci-cours-programme">Voir le programme {FL}</a></div>
     </div>
-  </section>''')
+  </section>''', acces=acces)
 
     nom_ics = ics(R, K, p)
     if nom_ics:

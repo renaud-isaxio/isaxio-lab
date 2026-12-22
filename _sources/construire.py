@@ -342,6 +342,7 @@ _c = _P["cours-mercredi"]
 if _c.get("lien_stripe"):
     cours = re.sub(r"var LIEN_STRIPE='[^']*'", "var LIEN_STRIPE='" + _c["lien_stripe"] + "'", cours)
     cours = re.sub(r"(Réserver · |<b>)\d+&#8239;€", lambda m: m.group(1) + str(_c["prix"]) + "&#8239;€", cours)
+    cours = re.sub(r"(Pour les débutants\. )\d+&nbsp;€", lambda m: m.group(1) + str(_c["prix"]) + "&nbsp;€", cours)
 open(R + '/ia-au-quotidien/index.html', 'w', encoding='utf-8').write(cours)
 
 # ───────────────────────── pages du catalogue (offres, gratuit, quiz, kits, anciennes adresses)

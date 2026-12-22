@@ -104,18 +104,18 @@ export function emails(type, prenom, lien, extra = {}) {
     `Salut ${p},`, 'Merci pour ton achat. Voilà ton guide :', `<a href="${lien}">Télécharger le guide (PDF)</a>`,
     'Le lien marche pendant 7 jours. Télécharge le PDF et garde-le, il est à toi.',
     'Tu as demandé à recevoir le guide tout de suite et reconnu que tu perdais ton droit de rétractation.',
-    'Ta facture arrive dans un email séparé, envoyé par Stripe.',
+    'Une question sur ton paiement ? Réponds simplement à cet email.',
     'Si un passage coince, réponds à cet email. C\'est Renaud qui lit.', sign]];
   if (type === 'kit') return ['Ta précommande du kit « Protéger tes parents »', [
     `Salut ${p},`, 'Merci, ta précommande est enregistrée.',
     'Le kit sort le vendredi 19 février 2027. Tu le reçois ce jour-là par email, avec les 3 vidéos.',
     'Ton bonus de prévente : une séance de questions-réponses en visio de 30 minutes, le mercredi 24 février 2027 à 18 h 30. Le lien arrive avec le kit.',
     'Si on ne tient pas la date du 19 février, on te rembourse en entier, sans que tu aies à le demander. Et tu peux changer d\'avis pendant 14 jours après ton achat : réponds simplement à cet email.',
-    'Ta facture arrive dans un email séparé, envoyé par Stripe.', sign]];
+    'Une question sur ton paiement ? Réponds simplement à cet email.', sign]];
   if (type === 'cadeau') return ['Ta carte cadeau « Offre l\'IA à tes parents »', [
     `Salut ${p},`, 'Merci pour ce cadeau.',
     `Renaud t'envoie la carte sous 24 h, par email${extra.beneficiaire ? ', au prénom de ' + esc(extra.beneficiaire) : ''}. Tu pourras l'imprimer ou la transférer.`,
-    'Ta facture arrive dans un email séparé, envoyé par Stripe.',
+    'Une question sur ton paiement ? Réponds simplement à cet email.',
     'Une question ? Réponds simplement à cet email.', sign]];
 }
 
