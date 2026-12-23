@@ -808,6 +808,15 @@ def fabrique(R, o_):
           <p class="r-toutes"><a href="{rc}#formules" data-umami-event="quiz-toutes-formules">Voir toutes les formules</a></p>
         </div>
       </div>
+      <div class="boite r-boite r-lettre">
+        <div>
+          <p class="o-fil">Pour continuer chaque semaine</p>
+          <h3 class="r-h" style="margin-top:6px">{T("La lettre du jeudi")}</h3>
+          <p>{T("Chaque jeudi à 8 h, je prends une grande question sur l'IA, celle qu'on entend au dîner ou au bureau, et je la démêle avec toi. Des faits vérifiés, un réflexe à tester le soir même et mon avis franc.")}</p>
+          <p class="note">{T("Gratuit, par email, sur Substack. Tu te désinscris en un clic.")}</p>
+        </div>
+        <a class="btn" href="https://isaxiolab.substack.com/subscribe?utm_source=lab&amp;utm_medium=quiz" target="_blank" rel="noopener" data-umami-event="quiz-substack">{T("Je reçois la lettre du jeudi")} {FL}</a>
+      </div>
       <div class="r-bas">
         <div class="boite r-boite">
           <h3 class="r-h" style="margin-top:0">Ta fiche <span id="r-fiche-nom"></span></h3>
