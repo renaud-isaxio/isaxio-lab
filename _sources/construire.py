@@ -49,7 +49,7 @@ def haut(racine, titre, desc, url, css, extra=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700..900;1,6..96,600..800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700..900;1,6..96,600..800&display=swap"></noscript>
 <link rel="stylesheet" href="{racine}lab.css">
 <link rel="stylesheet" href="{racine}vente.css">
-{extra}<script defer src="https://cloud.umami.is/script.js" data-website-id="991af07d-b9c7-4dd4-945d-59c8b4f9254d"></script>
+{extra}<script defer src="https://cloud.umami.is/script.js" data-website-id="29bf7d10-8da7-42fb-9bdd-e0039ee287e5"></script>
 <style>{css}</style>
 </head>
 <body>
