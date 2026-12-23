@@ -77,6 +77,7 @@ export async function traiter(req, env) {
     await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
     if (env.SEGMENT_INSCRITS) await resend('/contacts/' + encodeURIComponent(email) + '/segments/' + env.SEGMENT_INSCRITS, env.RESEND_API_KEY, {}).catch(() => {});
   } catch (e) {
+    await alerte(env, 'formulaire', `${d.source} · ${e.message}`);
     return reponse({ ok: false }, 502, ORIGINE);
   }
   return reponse({ ok: true }, 200, ORIGINE);
@@ -84,6 +85,7 @@ export async function traiter(req, env) {
 
 import { stripe, telecharger } from './boutique.js';
 import { tacheDuMatin } from './achats.js';
+import { alerte, verifierSite, resumeDuMatin } from './veille.js';
 
 // aiguillage : / = formulaires du site, /stripe = paiements de la boutique, /telecharger = lien personnel du guide ou du kit
 export default {
@@ -94,6 +96,9 @@ export default {
     if (chemin === '/') return traiter(req, env);
     return new Response('Introuvable', { status: 404 });
   },
-  // chaque matin : les suivis du cours et les rappels du programme qui entrent dans la fenêtre de 30 jours de Resend
-  scheduled(ev, env, ctx) { ctx.waitUntil(tacheDuMatin(env)); },
+  // toutes les heures : le site répond-il ? À 7 h UTC en plus : les suivis du cours et du programme (fenêtre de 30 jours de Resend) et le résumé du matin
+  scheduled(ev, env, ctx) {
+    if (ev.cron === '0 7 * * *') ctx.waitUntil(Promise.allSettled([tacheDuMatin(env), resumeDuMatin(env)]));
+    else ctx.waitUntil(verifierSite(env));
+  },
 };

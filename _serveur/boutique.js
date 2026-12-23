@@ -9,6 +9,7 @@
 // Variables (wrangler.toml) : LIEN_GUIDE, LIEN_KIT, LIEN_CADEAU, LIEN_COURS, LIEN_PROGRAMME, LIEN_COACHING, LIEN_PACK, LIEN_PASSAGE = identifiants plink_… des liens de paiement Stripe.
 // Cours, programme, coaching, pack et passage au pack : voir achats.js (brief du 22/12/2026).
 
+import { alerte } from './veille.js';
 import { suiteAchat } from './achats.js';
 const BASE = 'https://lab-isaxio-formulaires.isaxio.workers.dev';
 const DE = 'Renaud · Isaxio Lab <renaud@isaxio.com>';
@@ -171,6 +172,7 @@ export async function stripe(req, env) {
     // 3. la séquence de bienvenue seulement si la personne a accepté les emails dans Stripe
     if (optin) await api(env, 'POST', '/events/send', { event: 'lab.boutique.optin', email, payload: { produit: type } }, s.id + '-optin');
   } catch (e) {
+    await alerte(env, 'paiement', e.message);
     return new Response('erreur ' + e.message, { status: 500 }); // Stripe réessaiera, et les clés d'idempotence évitent les doublons
   }
   return new Response('ok', { status: 200 });

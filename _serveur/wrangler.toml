@@ -9,7 +9,7 @@ preview_urls = false
 
 # chaque matin à 7 h (UTC) : programme les suivis du cours et les rappels du programme (voir achats.js)
 [triggers]
-crons = ["0 7 * * *"]
+crons = ["0 7 * * *", "30 * * * *"]
 
 [observability]
 enabled = false

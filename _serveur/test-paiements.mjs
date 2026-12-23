@@ -96,3 +96,42 @@ ok(veilles1.length === 3 && veilles2.length === 1 && veilles2[0].startsWith('202
   const tout = sj + pa.join(' ');
   ok(!/[—;]/.test(tout.replace(/&[a-z]+;/g, '')) && !/patron/i.test(tout) && /29 €/.test(tout) && /6 janvier/.test(tout), 'relance : texte sans tiret long ni point-virgule, date et prix justes');
 }
+
+// surveillance (23/12/2026) : résumé du matin, alerte d'erreur, vérification du site
+{
+  const { resumeDuMatin, alerte, verifierSite } = await import('./veille.js');
+  const env = { RESEND_API_KEY: 're_test', ALERTE_A: 'alertes@example.com' };
+  const maint = Date.parse('2027-01-07T07:00:00Z');
+  const envoyes = [];
+  const faux = async (url, o = {}) => {
+    const u = String(url);
+    if (u.endsWith('/emails') && o.method === 'POST') { envoyes.push({ corps: JSON.parse(o.body), cle: o.headers['Idempotency-Key'] }); return new Response('{"id":"e"}', { status: 200 }); }
+    if (u.includes('/contacts?')) return new Response(JSON.stringify({ has_more: false, data: [
+      { id: 'c1', first_name: 'Léa', created_at: '2027-01-06 18:00:00.1+00', unsubscribed: false },
+      { id: 'c2', first_name: 'Marc', created_at: '2027-01-06 09:00:00.1+00', unsubscribed: false },
+      { id: 'c0', first_name: 'Ancien', created_at: '2027-01-01 09:00:00.1+00', unsubscribed: false }] }));
+    if (u.endsWith('/contacts/c1')) return new Response(JSON.stringify({ properties: { SOURCE: { value: 'quiz' }, PROFIL: { value: 'curieux' } } }));
+    if (u.endsWith('/contacts/c2')) return new Response(JSON.stringify({ properties: { SOURCE: { value: 'kits' }, KIT: { value: 'parents' } } }));
+    if (u.includes('/emails?')) return new Response(JSON.stringify({ data: [
+      { subject: '[Lab] cours : Léa Martin', created_at: '2027-01-06 20:00:00.1+00', last_event: 'delivered' },
+      { subject: 'Ta ressource est là', created_at: '2027-01-06 18:00:01.1+00', last_event: 'bounced' },
+      { subject: '[Lab] Erreur : formulaire', created_at: '2027-01-06 18:00:01.1+00', last_event: 'delivered' },
+      { subject: '[Lab] coaching : Vieux', created_at: '2027-01-02 18:00:01.1+00', last_event: 'delivered' }] }));
+    if (u.startsWith('https://lab.isaxio.com')) return new Response(u.includes('/quiz/') ? 'erreur' : 'Isaxio mercredi quiz', { status: u.includes('/quiz/') ? 404 : 200 });
+    return new Response('{}', { status: 404 });
+  };
+  const res = await resumeDuMatin(env, faux, maint);
+  const m = envoyes[0];
+  ok(res.inscrits === 2 && res.achats === 1 && res.nonRemis === 1 && m.corps.to[0] === 'alertes@example.com' && m.cle === 'resume-2027-01-07'
+    && /Léa : quiz \(profil curieux\)/.test(m.corps.html) && /Marc : liste des kits \(kit parents\)/.test(m.corps.html) && !/Ancien|Vieux|Erreur/.test(m.corps.html) && m.corps.subject === '[Lab] Ce matin : 2 inscrits, 1 achat',
+    'résumé du matin : inscrits et achats des 24 dernières heures, emails non remis, un seul par jour');
+  envoyes.length = 0;
+  await alerte(env, 'paiement', '/emails 500', faux, maint);
+  ok(envoyes.length === 1 && envoyes[0].cle === 'alerte-paiement-2027-01-07T07' && /Stripe va réessayer/.test(envoyes[0].corps.html), 'alerte : erreur de paiement signalée tout de suite, une fois par heure au plus');
+  envoyes.length = 0;
+  const ko = await verifierSite(env, faux, maint, async () => {});
+  ok(ko.length === 1 && /quiz/.test(ko[0]) && envoyes.length === 1 && envoyes[0].cle === 'site-ko-2027-01-07-1', 'site : page en panne repérée après une seconde chance, une alerte toutes les 6 h au plus');
+  envoyes.length = 0;
+  await alerte({ RESEND_API_KEY: 're_test' }, 'formulaire', 'x', faux, maint);
+  ok(envoyes.length === 0, 'sans adresse ALERTE_A posée, rien ne part');
+}
