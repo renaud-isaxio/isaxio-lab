@@ -26,7 +26,7 @@
       d.page = location.pathname;
       b.disabled = true;
       fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); fin(); })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); try { if (window.umami && umami.track) umami.track('email-laisse', { page: location.pathname }); } catch (x) {} fin(); })
         .catch(function () { b.disabled = false; err.hidden = false; });
     });
   });
