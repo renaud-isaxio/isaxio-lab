@@ -1,7 +1,7 @@
 {
  "_lisez_moi": "Réglages du site. FORM_ENDPOINT : adresse qui reçoit les formulaires (vide = les formulaires sont remplacés par « Écris-moi en privé » (lien vers EMAIL)). SCAN_URL : page de réservation du scan (vide = « Écris-moi en privé »). EMAIL : adresse derrière chaque « Écris-moi en privé ». BOUTIQUE_OUVERTE : faux = la boutique reste en brouillon (aucun lien vers /boutique/). À passer à vrai seulement quand Renaud écrit « CGV validées, boutique ouverte ». GARANTIE : false tant que Renaud n'a pas écrit « garantie validée » (et que la garantie n'est pas dans les CGV). CERCLE_PRIX_A_VIE : false tant que Renaud n'a pas écrit « prix fondateur à vie » (affiche alors le bloc des membres fondateurs sur /cercle/). PLACES_PAR_MERCREDI : vide tant que Renaud n'a pas fixé de plafond, sinon un nombre (affiche « N places par mercredi »). PROCHAIN_COURS : date du prochain cours (AAAA-MM-JJ). Aucun cours n'est proposé avant cette date, partout sur le site (bouton principal, bandeau, page du cours, relances). Les mercredis suivants s'enchaînent tout seuls. SCAN_URL : lien de ta page de rendez-vous Google Agenda pour le scan offert (vide = email en secours).",
  "FORM_ENDPOINT": "https://lab-isaxio-formulaires.isaxio.workers.dev",
- "SCAN_URL": "",
+ "SCAN_URL": "https://calendar.app.google/uzcoU8jedZNicQbf7",
  "INSTAGRAM": "https://www.instagram.com/isaxio.lab/",
  "EMAIL": "renaud@isaxio.com",
  "PROCHAIN_COURS": "2027-01-06",

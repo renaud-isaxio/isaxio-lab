@@ -157,6 +157,8 @@ def CTA_COURS(racine, evt):
 def bouton_carte(o, racine, FL, PRIX, CFG, evt, classe="btn rouge", par_id=None):
     """Le bouton qui paie directement (« Je réserve ma place · 29 € »), sinon « Écris-moi en privé pour réserver »."""
     pt = prix_texte(o, PRIX)
+    if o.get("vers_scan") and CFG.get("SCAN_URL"):  # 23/12 : tout chemin vers le scan ouvre directement l'agenda
+        return f'<a class="{classe}" href="{A(CFG["SCAN_URL"])}" target="_blank" rel="noopener" data-umami-event="{evt}-{o["id"]}">{T(o["bouton_paiement"])} {FL}</a>'
     if o.get("vers_scan"):
         return f'<a class="{classe}" href="{lien(racine, "/pro/#scan")}" data-umami-event="{evt}-{o["id"]}">{T(o["bouton_paiement"])} {FL}</a>'
     r = o.get("cta_reservation")
