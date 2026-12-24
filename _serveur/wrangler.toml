@@ -28,7 +28,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "lab-isaxio-kits"
-database_id = "c692284a-8084-4adf-a7da-3140b166a3ea"
+database_id = "A-REMPLIR"
 migrations_dir = "migrations"
 
 [vars]
