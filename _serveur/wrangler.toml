@@ -28,7 +28,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "lab-isaxio-kits"
-database_id = "A-REMPLIR"
+database_id = "c692284a-8084-4adf-a7da-3140b166a3ea"
 migrations_dir = "migrations"
 
 [vars]
@@ -36,10 +36,10 @@ migrations_dir = "migrations"
 LIEN_GUIDE = ""
 LIEN_KIT = ""
 # kits (brief du 24/12/2026) : à remplir avec les identifiants plink_… AVANT d'ouvrir la vente, sinon rien n'est livré
-LIEN_KIT_PAPIERS = ""
-LIEN_KIT_DEVOIRS = ""
-LIEN_KIT_BUDGET = ""
-LIEN_PACK_KITS = ""
+LIEN_KIT_PAPIERS = "plink_1UqDDVRvbcpI0XTjUmDLpvho"
+LIEN_KIT_DEVOIRS = "plink_1UqDEPRvbcpI0XTjNi5QeiKp"
+LIEN_KIT_BUDGET = "plink_1UqDFIRvbcpI0XTjHWSNaz90"
+LIEN_PACK_KITS = "plink_1UqDG6RvbcpI0XTjqBFeubXl"
 LIEN_CADEAU = "plink_1UpQkORvbcpI0XTjP34KQ8uV"
 # offres du tunnel (brief du 22/12/2026) : identifiants plink_… des nouveaux liens Stripe, à remplir quand Renaud les a créés
 LIEN_COURS = "plink_1UpQkjRvbcpI0XTjcZFdh8Vd"

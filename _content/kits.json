@@ -1,9 +1,9 @@
 {
  "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
- "pack": {"id": "pack-kits", "nom": "Le pack 3 kits", "prix": 27, "lien_stripe": "", "phrase": "Papiers, devoirs et budget, tous les trois dans ton espace."},
+ "pack": {"id": "pack-kits", "nom": "Le pack 3 kits", "prix": 27, "lien_stripe": "https://buy.stripe.com/cNi8wR78y8ln0Qa5Dn7wA0a", "phrase": "Papiers, devoirs et budget, tous les trois dans ton espace."},
  "kits": [
   {
-   "id": "papiers", "page": "/kits/papiers-et-courriers/", "nom": "L'IA pour tes papiers et courriers", "court": "Papiers et courriers", "prix": 14, "lien_stripe": "", "nb": 12,
+   "id": "papiers", "page": "/kits/papiers-et-courriers/", "nom": "L'IA pour tes papiers et courriers", "court": "Papiers et courriers", "prix": 14, "lien_stripe": "https://buy.stripe.com/aFaaEZfF459beH02rb7wA07", "nb": 12,
    "titre": "Tes papiers, [sans y passer la soirée]",
    "sous_titre": "12 situations de la vraie vie, du courrier incompréhensible à la facture à contester. L'IA prépare, tu vérifies, tu signes.",
    "carte": "Comprendre un courrier, comparer deux devis, contester une facture, résilier un abonnement.",
@@ -14,7 +14,7 @@
    "desc": "12 fiches avec les prompts à copier pour comprendre un courrier, comparer des devis, contester une facture ou résilier. 14 € TTC, accès immédiat."
   },
   {
-   "id": "devoirs", "page": "/kits/devoirs-et-enfants/", "nom": "Devoirs et révisions avec l'IA", "court": "Devoirs et enfants", "prix": 14, "lien_stripe": "", "nb": 13,
+   "id": "devoirs", "page": "/kits/devoirs-et-enfants/", "nom": "Devoirs et révisions avec l'IA", "court": "Devoirs et enfants", "prix": 14, "lien_stripe": "https://buy.stripe.com/28EcN7fF459b6au7Lv7wA08", "nb": 13,
    "titre": "L'IA l'aide. [Elle ne fait pas ses devoirs.]",
    "sous_titre": "13 situations pour que ton enfant réfléchisse vraiment, et pour poser des règles à la maison sans dispute.",
    "carte": "Aider aux devoirs sans donner la réponse, réviser avec un quiz, parler des compagnons IA, choisir un jouet.",
@@ -25,7 +25,7 @@
    "desc": "13 fiches pour les parents : aider aux devoirs sans donner la réponse, réviser, parler des compagnons IA, régler les contrôles parentaux. 14 € TTC."
   },
   {
-   "id": "budget", "page": "/kits/budget-familial/", "nom": "Ton budget familial clair en 20 minutes", "court": "Budget familial", "prix": 12, "lien_stripe": "", "nb": 10,
+   "id": "budget", "page": "/kits/budget-familial/", "nom": "Ton budget familial clair en 20 minutes", "court": "Budget familial", "prix": 12, "lien_stripe": "https://buy.stripe.com/9B6cN7eB0dFHbuOgi17wA09", "nb": 10,
    "titre": "Ton budget clair [en 20 minutes]",
    "sous_titre": "Un tableur prêt à remplir et 10 situations pour voir où part l'argent, sans jamais donner ton relevé de compte à une IA.",
    "carte": "Un tableur, le tri de tes dépenses, la chasse aux abonnements oubliés, un plan d'épargne qui tient.",
