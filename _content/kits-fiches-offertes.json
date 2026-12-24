@@ -1,0 +1,66 @@
+{
+ "papiers": {
+  "numero": 1,
+  "t": "Comprendre un courrier administratif",
+  "situation": "Tu as relu ce courrier trois fois et tu ne sais toujours pas si tu dois faire quelque chose.",
+  "donne": "Le texte du courrier, recopié ou pris en photo.",
+  "masque": "L'en-tête, ton nom, ton adresse, ton numéro fiscal ou de sécurité sociale, tes références.",
+  "prompt": "J'ai reçu un courrier de [l'organisme]. J'ai remplacé mes informations personnelles par des étiquettes.\n\nVoici le texte :\n[colle le texte du courrier]\n\nExplique-le-moi en cinq phrases simples. Puis réponds à ces trois questions :\n1. Est-ce que je dois faire quelque chose ?\n2. Avant quelle date ?\n3. Que se passe-t-il si je ne fais rien ?\n\nSi une information n'est pas dans le courrier, écris « pas indiqué dans le courrier » au lieu de deviner.",
+  "avant": "« Suite à l'examen de votre situation, un indu de 212 € a été constaté. À défaut d'observation de votre part sous deux mois, cette somme sera retenue sur vos prochains versements. »",
+  "apres": "On t'a versé 212 € de trop. Tu as deux mois pour dire que tu n'es pas d'accord. Si tu ne réponds pas, la somme sera retirée de tes prochains versements. Comment contester : pas indiqué dans cet extrait, regarde au dos du courrier.",
+  "relance": "Quelles questions précises dois-je poser à l'organisme si je l'appelle ?",
+  "verif": [
+   "La date limite et le montant, sur le courrier lui-même.",
+   "Ce que l'IA dit de tes droits, sur service-public.fr ou sur le site de l'organisme."
+  ],
+  "piege": "Un courrier qui réclame un paiement urgent peut être une arnaque. N'utilise pas le numéro écrit dessus. Cherche celui de l'organisme sur son site officiel."
+ },
+ "devoirs": {
+  "numero": 1,
+  "t": "Aider aux devoirs sans faire à la place",
+  "situation": "Ton enfant bloque sur un exercice, tu es fatigué, et l'IA donnerait la réponse en deux secondes.",
+  "donne": "Sa classe, la matière, l'énoncé.",
+  "masque": "Son prénom, son école, le nom de l'enseignant.",
+  "prompt": "Tu aides un enfant de [âge] ans, en classe de [classe]. Il travaille sur cet exercice :\n[recopie l'énoncé]\n\nTes règles :\n- Ne donne jamais la réponse, même s'il la demande.\n- Pose une seule question à la fois, courte.\n- S'il se trompe, dis ce qui est juste dans son idée, puis donne un indice.\n- S'il bloque deux fois, montre un exemple différent, avec d'autres nombres ou d'autres mots.\n- À la fin, demande-lui d'expliquer comment il a trouvé.\n\nCommence par lui demander ce qu'il a compris de l'énoncé.",
+  "avant": "« Combien font 3/4 + 1/8 ? » Réponse de l'IA : « 7/8. » Exercice fini, rien d'appris.",
+  "apres": "« Avant d'additionner, regarde les nombres du bas : 4 et 8. Est-ce que tu peux couper tes quarts en morceaux plus petits pour avoir des huitièmes ? » L'enfant trouve 6/8, puis 7/8.",
+  "relance": "C'est encore trop difficile pour lui. Reviens une étape en arrière avec des parts de pizza.",
+  "verif": [
+   "Fais l'exercice de ton côté : l'IA peut se tromper en maths.",
+   "Que la méthode ressemble à celle du cahier."
+  ],
+  "piege": "Au bout de quelques échanges, l'IA oublie parfois sa consigne et donne la réponse. Reste à côté. Si ça arrive, recolle les règles."
+ },
+ "budget": {
+  "numero": 4,
+  "t": "Traquer les abonnements qui ne servent plus",
+  "situation": "4,99 € ici, 9,99 € là : tu ne sais plus combien tu en as.",
+  "donne": "Le type d'abonnement, le prix par mois, ta dernière utilisation.",
+  "masque": "Tes identifiants et tes numéros de contrat.",
+  "prompt": "Voici mes abonnements :\n[type, prix par mois, dernière utilisation]\n\nFais un tableau avec le coût par an de chacun.\nClasse-les en trois groupes : je garde, je réduis, j'arrête, en te basant sur ma dernière utilisation.\nSignale ceux qui font double emploi.\nPour chaque arrêt, dis-moi ce que je dois vérifier dans le contrat avant de résilier.",
+  "avant": "« Bof, c'est que 7,99 €. »",
+  "apres": "Vidéo 2, 7,99 € par mois, pas ouvert depuis quatre mois : 7,99 x 12 = 95,88 € par an. À vérifier avant d'arrêter : la date d'engagement.",
+  "relance": "Écris le message de résiliation pour celui-là, en cinq lignes.",
+  "verif": [
+   "Le coût par an, dans l'onglet Abonnements du tableur.",
+   "Les paiements annuels, invisibles sur un relevé d'un mois. Remonte sur un an."
+  ],
+  "piege": "Avant de supprimer un stockage en ligne, récupère tes photos et tes documents. Après, c'est trop tard."
+ },
+ "email": {
+  "numero": 6,
+  "t": "Écrire un mail délicat",
+  "situation": "Au voisin, au syndic, à l'école : trop sec, tu te fâches. Trop gentil, rien ne bouge.",
+  "donne": "À qui tu écris, ce que tu veux obtenir, ce que tu veux éviter.",
+  "masque": "Les noms. Écris « mon voisin » ou « la directrice ».",
+  "prompt": "J'écris à [mon voisin, le syndic, l'enseignante] au sujet de [le problème].\n\nNotre relation : [bonne, tendue, on ne se connaît pas]\nCe que je veux obtenir : [résultat précis]\nCe que je veux éviter : [vexer, avoir l'air de menacer]\n\nÉcris deux versions de six phrases maximum : une chaleureuse, une plus ferme.\nChaque version commence par un fait, pas par un reproche, et finit par une demande précise.",
+  "avant": "« Votre chien aboie toute la journée, c'est insupportable, faites quelque chose ! »",
+  "apres": "« Bonjour, vous n'êtes peut-être pas au courant : votre chien aboie souvent entre 9 h et midi quand il est seul. Je travaille de chez moi et j'ai du mal à me concentrer. Est-ce qu'on peut en parler cette semaine ? »",
+  "relance": "Garde le sens, mais avec des mots plus simples. Je parle comme ça : [colle deux phrases que tu as écrites].",
+  "verif": [
+   "Que tu pourrais dire ce mail à voix haute.",
+   "Qu'il contient une seule demande."
+  ],
+  "piege": "N'envoie rien quand tu es en colère. Même bien tourné, le mail garde ton intention. Relis-le le lendemain."
+ }
+}

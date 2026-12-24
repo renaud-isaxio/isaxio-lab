@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lab.isaxio.com/</loc></url>
+  <url><loc>https://lab.isaxio.com/kits/</loc></url>
+  <url><loc>https://lab.isaxio.com/kits/papiers-et-courriers/</loc></url>
+  <url><loc>https://lab.isaxio.com/kits/devoirs-et-enfants/</loc></url>
+  <url><loc>https://lab.isaxio.com/kits/budget-familial/</loc></url>
   <url><loc>https://lab.isaxio.com/pro/</loc></url>
   <url><loc>https://lab.isaxio.com/voix-clonee/</loc></url>
   <url><loc>https://lab.isaxio.com/donnees/</loc></url>
   <url><loc>https://lab.isaxio.com/enfants/</loc></url>
   <url><loc>https://lab.isaxio.com/quiz/</loc></url>
   <url><loc>https://lab.isaxio.com/gratuit/</loc></url>
-  <url><loc>https://lab.isaxio.com/kits/</loc></url>
   <url><loc>https://lab.isaxio.com/ia-au-quotidien/</loc></url>
   <url><loc>https://lab.isaxio.com/programme/</loc></url>
   <url><loc>https://lab.isaxio.com/coaching/</loc></url>
@@ -15,4 +18,5 @@
   <url><loc>https://lab.isaxio.com/dirigeants/</loc></url>
   <url><loc>https://lab.isaxio.com/equipes/</loc></url>
   <url><loc>https://lab.isaxio.com/cercle/</loc></url>
+  <url><loc>https://lab.isaxio.com/cgv/</loc></url>
 </urlset>

@@ -7,7 +7,9 @@ Tout push sur `main` publie le site en une minute : travailler sur une branche. 
 
 - `/` accueil, `/ia-au-quotidien/` (cours du mercredi, Stripe, CGV, mentions légales, merci) : la page du cours et ses pages légales sont écrites à la main. Le générateur n'y remplit que deux emplacements (`<!--garantie-->`, `<!--places-->`).
 - Catalogue, fabriqué à partir de `_content/offres.json` : `/gratuit/`, `/quiz/`, `/kits/`, `/seance/`, `/cadeau/`, `/dirigeants/` (scan en haut, `#scan`), `/equipes/`.
-- Brouillons, construits mais liés nulle part et hors `sitemap.xml` : `/cohorte/`, `/soiree/`, `/boutique/`.
+- Brouillons, construits mais liés nulle part et hors `sitemap.xml` : `/cohorte/`, `/soiree/`.
+- Kits (`_sources/kits.py`, données dans `_content/kits.json`) : `/kits/`, trois pages produit, `/kits/merci/`, `/kits/retrouver/`, `/kits/fiche-offerte/`. `/boutique/…` renvoie vers `/kits/`. Le contenu payant n'est jamais dans ce dépôt.
+- `/cgv/` (`_sources/cgv.py`) : conditions communes à toutes les offres. `/ia-au-quotidien/cgv/` y renvoie.
 - Anciennes adresses : une page minimale `noindex` renvoie vers l'accueil (`redirection()` dans `_sources/catalogue.py`). Le contenu retiré le 22/12/2026 est rangé dans `_archives/` (voir son `LISEZ-MOI.md`).
 
 ## La source de données
@@ -15,7 +17,7 @@ Tout push sur `main` publie le site en une minute : travailler sur une branche. 
 - `_content/offres.json` : une entrée par offre ou ressource. `statut` vaut `live`, `waitlist` ou `draft`. Les cartes de l'accueil et les pages en sortent.
 - `_content/videos.json` : section « L'IA expliquée en une minute » de l'accueil, une entrée par vidéo publiée (image 800 × 1000 dans `media/accueil/<fichier>.webp`). Complété tout seul le soir de chaque publication par `lab_videos.py` (dossier du Radar, hors dépôt).
 - `_content/quiz.json` : questions, profils, offres recommandées par couloir.
-- `_content/config.json` : `FORM_ENDPOINT` (adresse qui reçoit les formulaires, vide = « Écris-moi en privé sur Instagram » à la place), `SCAN_URL` (page de réservation du scan, vide = « Écris-moi en privé »), `GARANTIE` (satisfait ou remboursé, faux tant que Renaud ne l'a pas validée), `PLACES_PAR_MERCREDI` (vide tant qu'aucun plafond n'est fixé), `BOUTIQUE_OUVERTE`.
+- `_content/config.json` : `FORM_ENDPOINT` (adresse qui reçoit les formulaires, vide = « Écris-moi en privé sur Instagram » à la place), `SCAN_URL` (page de réservation du scan, vide = « Écris-moi en privé »), `GARANTIE` (satisfait ou remboursé, faux tant que Renaud ne l'a pas validée), `PLACES_PAR_MERCREDI` (vide tant qu'aucun plafond n'est fixé), `MEDIATEUR` (nom et site du médiateur de la consommation, obligatoire avant la vente des kits).
 - `_content/prix-internes.json` : jamais dans le dépôt (il est public). Un prix ne s'affiche que si `afficher_prix` vaut `true` **et** que `cta_paiement.url` est rempli dans `offres.json`.
 
 Les dossiers qui commencent par `_` ne sont pas servis par GitHub Pages.
@@ -30,6 +32,7 @@ Les dossiers qui commencent par `_` ne sont pas servis par GitHub Pages.
 
     python3 -m http.server 4391 --bind 127.0.0.1
     python3 _sources/controles.py .                                      # prix, mots interdits, brouillons, noindex, PDF
+    python3 _sources/controles.py . --branche                            # idem, sans compter ce qui bloque seulement la mise en ligne
     PW=... node _sources/captures.mjs http://127.0.0.1:4391 _captures / /gratuit/ ...   # captures mobile et ordinateur, liens, ancres
     PW=... node _sources/test-quiz.mjs http://127.0.0.1:4391 _captures  # profils, égalités, clavier
 

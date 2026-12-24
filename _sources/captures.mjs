@@ -6,6 +6,7 @@ const { chromium } = require(process.env.PW || 'playwright');
 const [,, base, dossier, ...pages] = process.argv;
 fs.mkdirSync(dossier, { recursive: true });
 const b = await chromium.launch();
+const plan = await (await fetch(base + '/sitemap.xml')).text().then(t => [...t.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]));
 const vus = new Map(); let soucis = 0;
 for (const [nom, w, h] of [['mobile', 375, 800], ['ordinateur', 1280, 900]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce', deviceScaleFactor: 1 });
@@ -29,7 +30,8 @@ for (const [nom, w, h] of [['mobile', 375, 800], ['ordinateur', 1280, 900]]) {
     await p.screenshot({ path: dossier + '/' + nomf, fullPage: true });
     const pb = [];
     if (info.deborde > 0) pb.push('déborde de ' + info.deborde + ' px');
-    if (info.robots !== 'noindex,nofollow') pb.push('robots = ' + info.robots);
+    const attendu = plan.includes('https://lab.isaxio.com' + pg) ? 'index,follow' : 'noindex,nofollow';
+    if (info.robots !== attendu) pb.push('robots = ' + info.robots + ', attendu ' + attendu);
     if (info.h1 !== 1) pb.push(info.h1 + ' h1');
     if (info.sansAlt) pb.push(info.sansAlt + ' image(s) sans alt');
     if (err.length) pb.push(...err);

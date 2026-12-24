@@ -5,7 +5,7 @@
 body{font:500 17px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 .page{max-width:780px;margin:0 auto;padding:14px clamp(16px,4vw,32px) 80px}
 .page::before{content:"";display:block;height:15px;border-top:7px solid var(--ink);border-bottom:2px solid var(--ink);margin-bottom:22px}
-.retour{display:inline-block;font-weight:800;font-stretch:88%;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--red);text-decoration:none;margin-bottom:22px}
+.retour{display:inline-block;font-weight:800;font-stretch:88%;font-size:14px;letter-spacing:.09em;text-transform:uppercase;color:#b82a20;text-decoration:none;margin-bottom:22px}
 .retour:hover{text-decoration:underline}
 h1{font-weight:880;font-stretch:76%;text-transform:uppercase;font-size:clamp(40px,7vw,72px);line-height:.9;letter-spacing:-.015em}
 .maj{margin-top:12px;font-size:15px;font-weight:600;color:var(--g1)}

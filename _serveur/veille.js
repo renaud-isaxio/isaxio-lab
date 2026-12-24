@@ -9,7 +9,7 @@
 const DE = 'Isaxio Lab · veille <veille@isaxio.com>';
 const LAB = 'https://lab.isaxio.com';
 const PAGES = [['/', 'Isaxio'], ['/ia-au-quotidien/', 'mercredi'], ['/quiz/', 'quiz']];
-const SOURCES = { quiz: 'quiz', kits: 'liste des kits', 'gratuit-donnees': 'checklist données', 'gratuit-voix': 'checklist voix clonée', 'gratuit-jouet': 'checklist jouet', 'gratuit-charte': 'charte', cercle: 'Cercle' };
+const SOURCES = { quiz: 'quiz', kits: 'liste des kits', 'kits-fiche': 'fiche gratuite des kits', 'gratuit-donnees': 'checklist données', 'gratuit-voix': 'checklist voix clonée', 'gratuit-jouet': 'checklist jouet', 'gratuit-charte': 'charte', cercle: 'Cercle' };
 const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 async function api(env, f, methode, chemin, corps, cle) {
@@ -30,9 +30,9 @@ export async function alerte(env, type, detail, f = fetch, maintenant = Date.now
   try {
     const heure = new Date(maintenant).toISOString().slice(0, 13);
     await prevenir(env, f, `[Lab] Erreur : ${type}`, [
-      `Une erreur vient de se produire sur ${type === 'paiement' ? 'la réception d\'un paiement Stripe' : 'un formulaire de lab.isaxio.com'}.`,
+      `Une erreur vient de se produire sur ${type.startsWith('paiement') ? 'la réception d\'un paiement Stripe' : type === 'espace' ? 'l\'espace privé des kits' : 'un formulaire de lab.isaxio.com'}.`,
       `Détail technique : ${esc(String(detail || '').slice(0, 300))}`,
-      type === 'paiement' ? 'Stripe va réessayer tout seul. Si l\'erreur revient, regarde le webhook dans Stripe et les journaux du Worker dans Cloudflare.'
+      type.startsWith('paiement') ? 'Stripe va réessayer tout seul. Si l\'erreur revient, regarde le webhook dans Stripe et les journaux du Worker dans Cloudflare.'
         : 'La personne a vu un message d\'erreur et peut réessayer. Si ça se répète, regarde les journaux du Worker dans Cloudflare.',
       'Tu ne recevras pas d\'autre alerte de ce type avant une heure.'], `alerte-${type}-${heure}`);
   } catch { /* une alerte qui échoue ne casse jamais la réponse */ }

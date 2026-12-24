@@ -3,7 +3,7 @@
   // déjà inscrit sur cet appareil : les checklists restent ouvertes
   var ok = false; try { ok = localStorage.getItem('lab-ok') === '1'; } catch (x) {}
   if (ok) document.querySelectorAll('[data-verrou]').forEach(function (v) { v.hidden = false; var f = document.querySelector('form[data-ouvre="' + v.id + '"]'); if (f) f.closest('.sous-form').hidden = true; });
-  document.querySelectorAll('form.fx').forEach(function (f) {
+  document.querySelectorAll('form.fx:not([data-retrouver])').forEach(function (f) {
     var merci = f.nextElementSibling, err = f.querySelector('.erreur'), b = f.querySelector('button[type=submit]');
     f.addEventListener('submit', function (e) {
       e.preventDefault();

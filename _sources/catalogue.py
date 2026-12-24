@@ -3,13 +3,14 @@
 Appelé par construire.py. Aucun prix interne ne sort d'ici tant que afficher_prix vaut false."""
 import json, sys, os, re, html as H
 import vente as V
+import kits as KT
 
 DATES = []
 TEMOINS = []
 
 SITE = "https://lab.isaxio.com"
 NBSP = " "
-MENTION = "Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans les "
+MENTION = "Zéro spam. Ton email sert seulement à t'envoyer ce que tu as demandé. Désinscription en un clic. Détails dans la "
 CASE = "J'accepte de recevoir ce que j'ai demandé, puis quelques emails d'Isaxio Lab (désinscription en un clic)"
 MERCI = "C'est noté, {prenom}. Regarde ta boîte mail (et les indésirables, au cas où)."
 COULOIR = {"toi": "Pour toi", "entreprise": "Pour ton entreprise", "commun": "Gratuit"}
@@ -20,11 +21,11 @@ NOUS = [
 
 
 COURS = {}       # l'offre du cours du mercredi (remplie par charge)
-OUVERTE = False   # BOUTIQUE_OUVERTE de config.json : les liens vers /boutique/ n'existent qu'à l'ouverture
 
 
 def charge(R):
-    global TEMOINS, OUVERTE, COURS
+    global TEMOINS, COURS
+    KT.charge(R)
     def lis(nom):
         return json.load(open(f"{R}/_content/{nom}.json", encoding="utf-8"))
     offres = lis("offres")["offres"]
@@ -32,7 +33,6 @@ def charge(R):
     chemin = f"{R}/_content/prix-internes.json"
     prix = json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else {}
     cfg = lis("config")
-    OUVERTE = bool(cfg.get("BOUTIQUE_OUVERTE"))
     COURS = next(o for o in offres if o["id"] == "cours-mercredi")
     return offres, cfg, lis("quiz"), prix
 
@@ -128,8 +128,8 @@ def bloc_garantie(o, CFG):
 
 
 def menu(racine):
-    return [(racine + "#formules", "Les formules"), (racine + "gratuit/", "Gratuit")] + ([(racine + "boutique/", "Boutique")] if OUVERTE else []) + [
-            (racine + "#nous", "Qui on est"), (racine + "pro/", "Pour les pros"), (racine + "#contact", "M'écrire")]
+    return [(racine + "kits/", "Les kits"), (racine + "#formules", "Les formules"), (racine + "gratuit/", "Gratuit"),
+            (racine + "pro/", "Pour les pros"), (racine + "#contact", "M'écrire")]
 
 
 # ───────────────────────── composants
@@ -292,6 +292,17 @@ def bloc_sauras(o):
   </section>'''
 
 
+def indexe(R, publiees):
+    """Seules les pages du plan du site sont ouvertes aux moteurs de recherche. Brouillons, pages merci et espace privé restent en noindex."""
+    for p in publiees:
+        f = R + p + "index.html"
+        doc = open(f, encoding="utf-8").read()
+        doc = doc.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="index,follow">')
+        if 'rel="canonical"' not in doc:
+            doc = doc.replace('<meta name="robots" content="index,follow">', f'<meta name="robots" content="index,follow">\n<link rel="canonical" href="{SITE}{p}">', 1)
+        open(f, "w", encoding="utf-8").write(doc)
+
+
 def redirection(R, chemin, cible="/"):
     """Ancienne adresse : page minimale, noindex, qui renvoie tout de suite ailleurs (l'accueil par défaut).
     /manifeste/ et /regles/ (manifeste retiré le 22/12/2026), /seance/ → /coaching/, /cohorte/ → /programme/."""
@@ -352,8 +363,9 @@ def bloc_quiz(racine, FL):
     return f'''
   <section class="page bloc" data-bloc>
     <div class="o-quiz"><div>
-      <p class="phrase" data-m>Pas encore sûr{NBSP}? <i>Fais le quiz.</i></p>
-      <a class="btn clair" data-m href="{racine}quiz/" data-umami-event="bas-quiz">Faire le quiz (2{NBSP}min) {FL}</a>
+      <p class="phrase" data-m>Tu hésites encore{NBSP}? <i>Fais le quiz.</i></p>
+      <div class="hesite" data-m><a class="btn clair" href="{racine}quiz/" data-umami-event="bas-quiz">Faire le quiz (2{NBSP}min) {FL}</a>
+      <a class="lien-lettre" href="{KT.LAB_LETTRE}bas" target="_blank" rel="noopener" data-umami-event="bas-lettre">Ou reçois la lettre du jeudi, gratuite</a></div>
     </div></div>
   </section>'''
 
@@ -433,6 +445,16 @@ def corps_offre(o, racine, FL, PRIX, CFG, num=False, apres_recois="", avant_faq=
     return s + bloc_quiz(racine, FL)
 
 
+def suite_kit(ident, racine, FL):
+    """Après une checklist débloquée : le kit qui prolonge le sujet."""
+    K = sys.modules[__name__]
+    if ident == "checklist-jouet":
+        return KT.lien_kit(K, racine, FL, "devoirs", "checklist-jouet", "Et pour les devoirs, les écrans et les compagnons IA ?")
+    if ident == "checklist-donnees":
+        return KT.lien_kit(K, racine, FL, "papiers", "checklist-donnees", "Tes papiers avec l'IA, sans rien dévoiler.")
+    return KT.lien_vote(K, racine, FL, "checklist-voix", "On prépare un kit pour protéger tes parents.", "Vote pour lui, il sortira plus vite.")
+
+
 def fiche_checklist(o, racine, FL, CFG, h="h2", ident=None):
     """Checklist gratuite (brief refonte) : titre et intro visibles, les points et le PDF se débloquent contre un prénom et un email.
     Le PDF part aussi par email (fonction serveur, source gratuit-…). Sans adresse d'envoi, rien n'est verrouillé."""
@@ -457,6 +479,7 @@ def fiche_checklist(o, racine, FL, CFG, h="h2", ident=None):
       {apres}
       <p class="pied-c">{T(c["pied"])}</p>
       <div class="actions"><a class="btn" href="{pdf}" download data-umami-event="pdf-{o["fichier"]}">Télécharger le PDF {FL}</a></div>
+      {suite_kit(o["id"], racine, FL)}
       </div>
     </article>'''
 
@@ -482,38 +505,23 @@ def accueil_formules(offres, FL, PRIX, CFG):
     {V.etiquette("Les formules")}
     <h2 class="t2" data-m>Choisis <mark class="sl">ta porte d'entrée</mark></h2>
     <p class="chapo" data-m style="margin-top:18px">{T("Tu débutes, tu veux aller vite, ou tu veux que je t'accompagne de près : il y a une formule pour ça.")}</p>
+    {KT.bloc_accueil(sys.modules[__name__], FL)}
     <div class="cartes c2 formules-acc" style="margin-top:clamp(22px,3vw,36px)">{cartes}</div>
     <div class="encart-pro" data-m><p>{T("Tu diriges une équipe ?")}<small>{T("Scan offert, accompagnement d'un mois, demi-journée d'équipe et Axio.")}</small></p><a class="btn clair" href="pro/" data-umami-event="accueil-encart-pro">{T("C'est par ici")} {FL}</a></div>
   </section>
 '''
 
 
-def ligne_boutique(racine, evt, texte, page):
-    """Lien vers la boutique, seulement quand elle est ouverte (« CGV validées, boutique ouverte »)."""
-    if not OUVERTE:
-        return ""
-    return f'<p class="note" data-m style="margin-top:18px"><a href="{racine}{page}" data-umami-event="{evt}">{T(texte)}</a></p>'
-
-
 def accueil_gratuit(offres, FL, CFG):
     par_id = {o["id"]: o for o in offres}
-    k = par_id["kits"]
-    form = formulaire(CFG, "", FL, "kits", "Je m'inscris", k["merci"], sans="Écris-moi le kit qui t'intéresse en privé.",
-                      choix={"nom": "kit", "legende": "Le kit que tu veux en premier", "facultatif": True, "options": [(x["id"], x["nom"]) for x in k["kits"]]})
-    kits = f'''<div class="boite carte carte-form" id="kits-inscription" data-m>
-          <p class="rub">{T(k["format"])}</p>
-          <h3>{T(k["nom_carte"])}</h3>
-          <p class="pro">{T("Quatre kits pour des situations de la vraie vie. Je te préviens dès que le premier sort.")}</p>
-          {form}
-        </div>'''
-    cartes = "".join(carte_ressource(par_id[i], "", FL) for i in ("quiz", "checklist-voix") if par_id[i]["statut"] in ("live", "waitlist")) + kits
+    cartes = "".join(carte_ressource(par_id[i], "", FL) for i in ("quiz", "checklist-voix") if par_id[i]["statut"] in ("live", "waitlist"))
     return f'''
   <section class="page bloc" id="gratuit" data-bloc>
     {V.etiquette("Gratuit")}
     <h2 class="t2" data-m>Commence <mark class="sl">gratuitement</mark></h2>
     <p class="chapo" data-m style="margin-top:18px">{T("Commence par là. Si ça te parle, rejoins-moi un mercredi midi.")}</p>
     <div class="cartes c2 gratuit-acc" style="margin-top:clamp(22px,3vw,36px)">{cartes}</div>
-    <div class="actions" data-m><a class="btn clair" href="gratuit/" data-umami-event="accueil-gratuit">Toutes les ressources {FL}</a></div>{ligne_boutique("", "accueil-boutique", "Tu préfères avancer seul ? La boutique : un guide pour les pros, un kit pour protéger tes parents.", "boutique/")}
+    <div class="actions" data-m><a class="btn clair" href="gratuit/" data-umami-event="accueil-gratuit">Toutes les ressources {FL}</a></div>
   </section>
 '''
 
@@ -578,8 +586,7 @@ def fabrique(R, o_):
     # /cadeau/
     o = par_id["cadeau"]
     lr = o["lien_ressource"]
-    voix = f'<p class="o-avant" data-m style="margin:22px 0 14px">{T(lr["texte"])}</p><a class="btn clair" data-m href="{A(lien(rc, lr["url"]))}" data-umami-event="cadeau-voix">{T(lr["label"])} {FL}</a>' + \
-        ligne_boutique(rc, "cadeau-kit", "Tu préfères leur laisser un guide ? Le kit « Protéger tes parents », 15 € en prévente.", "boutique/kit-parents/")
+    voix = f'<p class="o-avant" data-m style="margin:22px 0 14px">{T(lr["texte"])}</p><a class="btn clair" data-m href="{A(lien(rc, lr["url"]))}" data-umami-event="cadeau-voix">{T(lr["label"])} {FL}</a>'
     ecris("/cadeau/", "Offre l'IA à tes parents · la carte cadeau d'Isaxio Lab", o["promesse"],
           couverture(o, **kw, second=f'<a class="btn clair" href="{A(lien(rc, lr["url"]))}" data-umami-event="cadeau-voix-haut">{T(lr["label"])}</a>') + corps_offre(o, num=True, apres_recois=voix, **kw))
 
@@ -602,6 +609,7 @@ def fabrique(R, o_):
       <div class="boite nous-o" data-m>{nous}</div>
     </div>
   </section>'''
+    qui_on_est += KT.bloc_metiers(sys.modules[__name__], rc, FL, "dirigeants")
     corps = f'''
   <section class="page o-couv" id="scan" data-bloc>
     {V.etiquette(typo(s["etiquette"]))}
@@ -648,6 +656,7 @@ def fabrique(R, o_):
     <div class="cartes" style="margin-top:clamp(22px,3vw,36px)">{cartes_pro}</div>
     <p class="r-toutes" data-m style="margin-top:18px"><a href="{rc}dirigeants/">Le détail du mois avec ton équipe</a> · <a href="{rc}equipes/">Le détail de la demi-journée</a></p>
   </section>
+{KT.bloc_metiers(sys.modules[__name__], rc, FL, "pro").lstrip()}
   <section class="page bloc" id="axio" data-bloc>
     {V.etiquette("Axio")}
     <div class="encart-pro" data-m><p>{T("Axio, des assistants IA pour les petites entreprises")}<small>{T("Quand tu veux passer à l'action : des assistants qui s'occupent des tâches qui reviennent, comme les mails, les devis, les relances ou les rendez-vous.")}</small></p><a class="btn clair" href="https://axio-assistant.com/" data-umami-event="pro-axio">{T("Découvrir Axio")} {FL}</a></div>
@@ -685,9 +694,7 @@ def fabrique(R, o_):
     blocs = bloc_lien(par_id["quiz"], rc, FL, "Quiz · 2 minutes")
     for i in ("checklist-donnees", "checklist-voix", "checklist-jouet"):
         blocs += fiche_checklist(par_id[i], rc, FL, CFG)
-        if i == "checklist-voix" and OUVERTE:
-            blocs += f'<div data-bloc>{ligne_boutique(rc, "gratuit-kit", "Pour aller plus loin avec tes parents : le kit « Protéger tes parents », 10 situations, 15 € en prévente.", "boutique/kit-parents/")}</div>'
-    blocs += bloc_lien(par_id["kits"], rc, FL, "Les kits · liste d'attente")
+    blocs += f'<div data-bloc>{KT.lien_kit(sys.modules[__name__], rc, FL, "papiers", "gratuit", "Envie d un kit complet ?".replace("d un", "d" + chr(39) + "un"))}</div>'
     ch = par_id["charte-modele"]
     if ch["statut"] == "live":
         lignes = "".join(f"<li data-m><span class=\"gros\">{k}</span><div><b>{T(x)}</b></div></li>" for k, x in enumerate(ch["modele"], 1))
@@ -714,28 +721,6 @@ def fabrique(R, o_):
     for chemin in ("/regles/", "/manifeste/"):
         redirection(R, chemin)
 
-    # /kits/
-    o = par_id["kits"]
-    cartes = "".join(
-        (f'<article class="boite carte" data-m><p class="rub">En prévente · 15{NBSP}€</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul>'
-         f'<div class="bas"><a class="btn rouge" href="{rc}boutique/kit-parents/" data-umami-event="kits-parents-prevente">Le précommander {FL}</a></div></article>'
-         if OUVERTE and k["id"] == "parents" else
-         f'<article class="boite carte" data-m><p class="rub">Bientôt</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul></article>')
-        for k in o["kits"])
-    form = formulaire(CFG, rc, FL, "kits", o["bouton_formulaire"], o["merci"], sans="Écris-moi son nom en privé.", caches=(),
-                      choix={"nom": "kit", "legende": "Le kit que tu veux en premier", "facultatif": True, "options": [(k["id"], k["nom"]) for k in o["kits"]]})
-    ecris("/kits/", "Des kits pour des situations de la vraie vie · Isaxio Lab", o["promesse"], f'''
-  <section class="page o-couv" data-bloc>
-    <p class="o-fil" data-m>Bientôt · liste d'attente</p>
-    <h1 class="titre" data-m>{T(o["nom"])}</h1>
-    <p class="chapo" data-m>{T(o["sous_titre"])}</p>
-  </section>
-  <section class="page bloc" data-bloc>
-    {entete("Les quatre kits", "En préparation")}
-    <h2 class="vh">Les quatre kits</h2>
-    <div class="cartes c4">{cartes}</div>
-  </section>''' + section("La liste d'attente", "Un seul choix", T(o["question"]), form, "attente") + bloc_quiz(rc, FL))
-
     # /quiz/
     live = {x["id"] for x in offres if x["statut"] == "live"}
     profils, utiles = {}, []
@@ -750,6 +735,11 @@ def fabrique(R, o_):
     for i, a in donnees["accroches"].items():
         donnees["accroches"][i] = typo(a) if isinstance(a, str) else {k: typo(v) for k, v in a.items()}
     gabarits = "".join(f'<template id="o-{i}">{carte_offre(par_id[i], rc, FL, PRIX, CFG, quiz=True)}</template>' for i in utiles)
+    moi = sys.modules[__name__]   # un kit suggéré sous l'offre principale, selon le profil
+    phrases = {"I": ("devoirs", "Pour cadrer l'IA à la maison, à ton rythme :"), "C": ("papiers", "Pour t'entraîner entre-temps, sur tes vrais papiers :"),
+               "D": ("papiers", "Pour gagner du temps dès ce soir :"), "A": ("budget", "Pour un usage auquel tu n'as pas pensé :")}
+    gabarits += "".join(f'<template id="k-{l}">{KT.lien_kit(moi, rc, FL, i, "quiz", t)}</template>' for l, (i, t) in phrases.items())
+    gabarits += f'<template id="k-pro">{KT.lien_vote(moi, rc, FL, "quiz", "Pas prêt pour un appel ? On prépare des kits par métier.", "Artisans, coachs, agents immobiliers.")}</template>'
     form = formulaire(CFG, rc, FL, "quiz", "Voir mon profil", "Merci {prenom}. Ton profil s'affiche, et ta fiche arrive par email.",
                       sans="Je te l'envoie en message privé.", caches=("profil", "couloir"))
     secret = "Tes réponses restent dans ton navigateur. Seuls ton profil et ton couloir partent avec ton prénom et ton email." \
@@ -805,6 +795,7 @@ def fabrique(R, o_):
         <div>
           <h3 class="r-h">Par où commencer</h3>
           <div id="r-offre"></div>
+          <div id="r-kit"></div>
           <p class="r-toutes"><a href="{rc}#formules" data-umami-event="quiz-toutes-formules">Voir toutes les formules</a></p>
         </div>
       </div>
@@ -839,17 +830,19 @@ def fabrique(R, o_):
     import tunnel
     pages.update(tunnel.fabrique(R, sys.modules[__name__], ecris, par_id, CFG, PRIX, FL, rc))
 
-    # la boutique (brouillon tant que BOUTIQUE_OUVERTE est faux)
-    import boutique as B
-    pages.update(B.fabrique(R, o_, sys.modules[__name__], offres, CFG, PRIX, SITE))
+    # la boutique de kits et les conditions de vente (brief du 24/12/2026)
+    KT.fabrique(R, sys.modules[__name__], ecris, offres, CFG, FL, SITE)
 
     # plan du site : seulement les pages publiées (live et waitlist)
-    publiees = ["/", "/pro/"] + [th["chemin"] for th in THEMES]
+    publiees = ["/", "/kits/"] + [k["page"] for k in KT.D["kits"]] + ["/pro/"] + [th["chemin"] for th in THEMES]
     for x in offres:
         p = x.get("page", "").split("#")[0]
         if p and x["statut"] in ("live", "waitlist") and p not in publiees and not p.startswith("/merci/"):
             publiees.append(p)
+    publiees.append("/cgv/")
     plan = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
         "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in publiees) + "</urlset>\n"
     open(R + "/sitemap.xml", "w", encoding="utf-8").write(plan)
+    open(R + "/robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    indexe(R, publiees)
     return pages, publiees

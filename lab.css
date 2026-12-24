@@ -49,7 +49,7 @@ section{scroll-margin-top:84px}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--red)}
 .btn:hover svg{transform:translateX(4px)}
 .btn:active{transform:none;box-shadow:none}
-.btn.rouge{background:var(--red);border-color:var(--red);color:#fff}
+.btn.rouge{background:var(--red2);border-color:var(--red2);color:#fff}
 .btn.rouge:hover{box-shadow:5px 5px 0 var(--ink)}
 .btn.clair{background:transparent;color:var(--ink)}
 .pil{display:inline-block;font-weight:750;font-size:15px;padding:7px 14px 6px;border:2.5px solid var(--ink);border-radius:9px;background:var(--card)}

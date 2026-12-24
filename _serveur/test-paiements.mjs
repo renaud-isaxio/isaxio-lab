@@ -49,7 +49,7 @@ t.push(await paiement('coaching 99 €', { amount_total: 9900 }));
 t.push(await paiement('carte cadeau 99 €', { amount_total: 9900, custom_fields: [{ key: 'beneficiaire', label: { custom: 'Prénom de la personne' }, text: { value: 'Mamie' } }] }));
 t.push(await paiement('pack 249 €', { amount_total: 24900 }));
 t.push(await paiement('passage au pack 150 €', { amount_total: 15000 }));
-t.push(await paiement('guide 29 € (boutique, sans date)', { amount_total: 2900 }));
+t.push(await paiement('cours 29 € (sans date transmise)', { amount_total: 2900 }));
 Date.now = vraiNow;
 
 // vérifications
@@ -61,7 +61,7 @@ ok(sujets(t[2]).length === 1 && t[2].filter((x) => x.annule).length === 2, 'prog
 ok(sujets(t[3])[0] === 'Ton coaching est réservé', 'coaching : confirmation et questionnaire');
 ok(/carte cadeau/i.test(sujets(t[4])[0]), 'carte cadeau 99 € : reconnue grâce au prénom du bénéficiaire');
 ok(sujets(t[5])[0] === 'Ton pack 3 coachings est réservé' && sujets(t[6])[0] === 'Tu passes au pack 3 coachings', 'pack et passage au pack');
-ok(/guide/i.test(sujets(t[7])[0] || ''), 'guide de la boutique : toujours reconnu');
+ok(/cours/i.test(sujets(t[7])[0] || ''), 'cours payé sans date : toujours reconnu au montant');
 const tous = t.flat().filter((x) => x.texte).map((x) => x.sujet + ' ' + x.texte).join(' ');
 ok(!/[—;]/.test(tous.replace(/&[a-z]+;/g, '')) && !/patron|manifeste|OPCO/i.test(tous), 'textes : pas de tiret long, pas de point-virgule, aucun mot interdit');
 

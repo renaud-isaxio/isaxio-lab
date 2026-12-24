@@ -89,7 +89,8 @@ def fabrique(R, K, ecris, par_id, CFG, PRIX, FL, rc):
   </section>''' + apres
              + V.cloture("Dans 4 semaines, [tu t'en serviras tous les jours].", T(o["phrase_carte"]), "", ident="reserver",
                          plus=K.bloc_prix(o, rc, FL, PRIX, CFG) + K.bloc_garantie(o, CFG))
-             + V.barre_mobile(T(o["nom_carte"]) + (f" · {T(K.prix_texte(o))}" if K.prix_texte(o) else ""), "#reserver", "Réserver" if K.prix_texte(o) else "On en parle", "programme-barre"))
+             + V.barre_mobile(T(o["nom_carte"]) + (f" · {T(K.prix_texte(o))}" if K.prix_texte(o) else ""), "#reserver", "Réserver" if K.prix_texte(o) else "On en parle", "programme-barre")
+             + K.bloc_quiz(rc, FL))
     ecris("/programme/", "Programme « Prends l'IA en main » · 4 semaines en petit groupe · Isaxio Lab", o["sous_titre"].replace("« ", "").replace(" »", ""), corps)
 
     # ───────── /cercle/ (liste d'attente des membres fondateurs)

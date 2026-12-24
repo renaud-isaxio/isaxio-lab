@@ -11,3 +11,7 @@ node_modules/
 __pycache__/
 _serveur/.wrangler/
 _serveur/prive/*.pdf
+
+# contenu payant des kits (servi seulement par le Worker, aux acheteurs) : jamais dans le dépôt public
+_serveur/prive/kits/
+_serveur/.dev.vars

@@ -13,7 +13,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lab.isaxio.com/ia-au-quotidien/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,6 +151,7 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
 @media (max-width:860px){.barre-mob:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-weight:750;font-size:15px;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
 .barre-mob a{flex:none;background:var(--red2);color:#fff;text-decoration:none;border-radius:10px;padding:11px 14px 10px;font-weight:800;font-stretch:88%;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
 body.avec-barre{padding-bottom:84px}}
+.hesite{margin:28px 0 8px;font-size:17px;line-height:1.5}.hesite a{color:var(--red2);font-weight:700}
 </style>
 </head>
 <body>
@@ -229,7 +231,7 @@ body.avec-barre{padding-bottom:84px}}
 
     <div class="total" aria-live="polite"><b>29&#8239;€</b><span>pour une séance</span></div>
     <a class="btn" id="reserver" href="#" aria-disabled="true" data-umami-event="ia-quotidien-reserver">Choisis d'abord un mercredi</a>
-    <p class="sur">Paiement sécurisé par Stripe : carte bancaire ou Apple Pay. En réservant, tu acceptes les <a href="cgv/">conditions générales de vente</a>.</p>
+    <p class="sur">Paiement sécurisé par Stripe : carte bancaire ou Apple Pay. En réservant, tu acceptes les <a href="../cgv/">conditions générales de vente</a>.</p>
     <!--garantie--><!--/garantie-->
     <!--programme--><p class="voir-prog"><a href="../programme/" data-umami-event="ia-quotidien-programme">Voir le programme 4 semaines <span aria-hidden="true">→</span></a></p><!--/programme-->
     <p class="q">Une question ? Écris-moi en privé : <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20cours%20du%20mercredi">renaud@isaxio.com</a></p>
@@ -246,7 +248,8 @@ body.avec-barre{padding-bottom:84px}}
     <h2 id="pro-titre">Tu diriges une petite entreprise ?</h2>
     <p>Avec Karim, on accompagne aussi les dirigeants et leurs équipes. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Pour%20mon%20entreprise" data-umami-event="ia-quotidien-dirigeants">Écris-moi en privé</a>, on en parle.</p>
   </section>
-  <footer class="legal"><span>Bertrand Conseil</span><a href="cgv/">Conditions générales de vente</a><a href="mentions-legales/">Mentions légales et données personnelles</a></footer>
+  <!--hesite--><p class="hesite">Tu hésites encore&nbsp;? <a href="../quiz/" data-umami-event="ia-quotidien-quiz">Fais le quiz gratuit (2&nbsp;min)</a>, <a href="../kits/" data-umami-event="ia-quotidien-kits">avance seul avec un kit</a> ou <a href="https://isaxiolab.substack.com/subscribe?utm_source=lab&amp;utm_medium=cours" target="_blank" rel="noopener" data-umami-event="ia-quotidien-lettre">reçois la lettre du jeudi</a>.</p><!--/hesite-->
+  <footer class="legal"><span>Bertrand Conseil</span><a href="../cgv/">Conditions générales de vente</a><a href="mentions-legales/">Mentions légales et données personnelles</a></footer>
 </main>
 
 <script>

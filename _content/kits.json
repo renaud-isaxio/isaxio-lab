@@ -1,0 +1,56 @@
+{
+ "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
+ "pack": {"id": "pack-kits", "nom": "Le pack 3 kits", "prix": 27, "lien_stripe": "", "phrase": "Papiers, devoirs et budget, tous les trois dans ton espace."},
+ "kits": [
+  {
+   "id": "papiers", "page": "/kits/papiers-et-courriers/", "nom": "L'IA pour tes papiers et courriers", "court": "Papiers et courriers", "prix": 14, "lien_stripe": "", "nb": 12,
+   "titre": "Tes papiers, [sans y passer la soirée]",
+   "sous_titre": "12 situations de la vraie vie, du courrier incompréhensible à la facture à contester. L'IA prépare, tu vérifies, tu signes.",
+   "carte": "Comprendre un courrier, comparer deux devis, contester une facture, résilier un abonnement.",
+   "ce_soir": ["Comprendre ce qu'un courrier te demande, et avant quelle date", "Écrire une réclamation claire, sans t'énerver", "Repérer ce que cachent deux devis", "Savoir comment on sort d'un contrat avant de le signer", "Relancer quelqu'un qui ne répond pas", "Trier ta pile de papiers en une heure"],
+   "calcul": "Pense au dernier courrier qui t'a pris une soirée. Le kit coûte 14 €, une seule fois, et il te ressert à chaque nouveau courrier.",
+   "oui": ["Tu repousses tes papiers jusqu'au dernier moment.", "Tu as déjà un assistant sur ton téléphone, mais tu ne sais pas quoi lui écrire.", "Tu veux garder la main sur ce que tu envoies."],
+   "non": ["Tu as un litige devant un tribunal. Va voir un avocat ou un point-justice, c'est souvent gratuit.", "Tu cherches un logiciel qui envoie les courriers à ta place."],
+   "desc": "12 fiches avec les prompts à copier pour comprendre un courrier, comparer des devis, contester une facture ou résilier. 14 € TTC, accès immédiat."
+  },
+  {
+   "id": "devoirs", "page": "/kits/devoirs-et-enfants/", "nom": "Devoirs et révisions avec l'IA", "court": "Devoirs et enfants", "prix": 14, "lien_stripe": "", "nb": 13,
+   "titre": "L'IA l'aide. [Elle ne fait pas ses devoirs.]",
+   "sous_titre": "13 situations pour que ton enfant réfléchisse vraiment, et pour poser des règles à la maison sans dispute.",
+   "carte": "Aider aux devoirs sans donner la réponse, réviser avec un quiz, parler des compagnons IA, choisir un jouet.",
+   "ce_soir": ["Débloquer un exercice sans donner la réponse", "Transformer une leçon en quiz de dix questions", "Réexpliquer une règle avec un objet de la maison", "Faire un planning de révisions qui tient", "Parler à ton ado des amis virtuels", "Écrire vos cinq règles, à coller sur le frigo"],
+   "calcul": "Pense à la dernière soirée de devoirs qui a mal fini. Le kit coûte 14 €, une seule fois, pour toute la famille et toute l'année.",
+   "oui": ["Tu as un enfant à l'école, au collège ou au lycée.", "Tu ne veux ni tout interdire, ni tout laisser faire.", "Tu veux rester à côté de lui, pas le surveiller en cachette."],
+   "non": ["Tu cherches une appli qui fait les exercices.", "Ton enfant a besoin d'un suivi scolaire ou médical. Son enseignant ou un professionnel l'aidera mieux."],
+   "desc": "13 fiches pour les parents : aider aux devoirs sans donner la réponse, réviser, parler des compagnons IA, régler les contrôles parentaux. 14 € TTC."
+  },
+  {
+   "id": "budget", "page": "/kits/budget-familial/", "nom": "Ton budget familial clair en 20 minutes", "court": "Budget familial", "prix": 12, "lien_stripe": "", "nb": 10,
+   "titre": "Ton budget clair [en 20 minutes]",
+   "sous_titre": "Un tableur prêt à remplir et 10 situations pour voir où part l'argent, sans jamais donner ton relevé de compte à une IA.",
+   "carte": "Un tableur, le tri de tes dépenses, la chasse aux abonnements oubliés, un plan d'épargne qui tient.",
+   "ce_soir": ["Voir où part ton argent, catégorie par catégorie", "Trouver les abonnements que tu n'ouvres plus", "Préparer ton appel pour faire baisser une facture", "Prévoir les grosses dépenses de l'année", "Savoir combien mettre de côté chaque mois", "Parler d'argent à deux, calmement"],
+   "calcul": "Un seul abonnement oublié à 7,99 € par mois, c'est 95,88 € par an. Le kit coûte 12 €, une seule fois.",
+   "oui": ["Tu ne sais pas où passe l'argent à la fin du mois.", "Tu as déjà commencé un tableau, et tu l'as abandonné.", "Tu refuses de donner tes comptes à une IA, et tu as raison."],
+   "non": ["Tu cherches des conseils pour placer ton argent.", "Tu n'arrives plus à payer tes charges. Un Point conseil budget te recevra gratuitement."],
+   "desc": "Un tableur prêt à remplir et 10 fiches pour trier tes dépenses, couper les abonnements oubliés et épargner. 12 € TTC, accès immédiat."
+  }
+ ],
+ "a_venir": [
+  {"id": "entretien", "gamme": "vie", "nom": "CV, LinkedIn et entretien sans mentir", "exemples": ["Décortiquer une offre d'emploi", "Adapter ton CV sans rien inventer", "T'entraîner à l'oral avec la voix"]},
+  {"id": "mails", "gamme": "vie", "nom": "Boîte mail zen", "exemples": ["Résumer un long échange", "Répondre à un mail délicat", "Lui apprendre à écrire comme toi"]},
+  {"id": "parents", "gamme": "vie", "nom": "Protéger tes parents", "exemples": ["La voix clonée au téléphone", "Les faux SMS : colis, amende, compte bloqué", "En parler avec eux sans les vexer"]},
+  {"id": "artisans", "gamme": "metier", "nom": "L'IA pour les artisans et le bâtiment", "exemples": ["Relancer un devis sans réponse", "Écrire un compte rendu de chantier", "Répondre à un avis Google"]},
+  {"id": "coachs", "gamme": "metier", "nom": "L'IA pour les coachs, formateurs et consultants", "exemples": ["Écrire une proposition claire", "Résumer une séance", "Publier avec ta vraie voix"]},
+  {"id": "immobilier", "gamme": "metier", "nom": "L'IA pour les agents immobiliers", "exemples": ["Une annonce sans clichés", "Le compte rendu de visite", "Répondre sur tes honoraires"]}
+ ],
+ "retractation": ["Je demande l'accès immédiat à mon achat, avant la fin du délai de rétractation de 14 jours.", "Je reconnais que je perds alors mon droit de rétractation."],
+ "conseils": "J'accepte aussi de recevoir quelques conseils et offres d'Isaxio Lab par email (facultatif, désinscription en un clic).",
+ "faq": [
+  {"q": "Quel outil IA faut-il ?", "r": "Celui que tu as déjà : ChatGPT, Claude, Gemini ou Le Chat de Mistral. La version gratuite suffit pour toutes les fiches."},
+  {"q": "Comment je reçois le kit ?", "r": "Par email, juste après le paiement. Tu cliques sur ton lien personnel et ton kit s'ouvre en ligne, sur ton téléphone ou ton ordinateur. Tu peux aussi l'imprimer. Le lien a expiré ? Tu en demandes un nouveau sur la page « Retrouver mes kits »."},
+  {"q": "Et si je n'y arrive pas seul ?", "r": "Réponds à l'email de livraison, c'est moi qui lis. Et si tu préfères pratiquer en direct, il y a le cours du mercredi midi, une heure en visio, à 29 €."},
+  {"q": "J'ai une facture avec la TVA ?", "r": "Oui. Elle arrive par email après le paiement. Le prix affiché comprend la TVA."},
+  {"q": "Je peux changer d'avis après l'achat ?", "r": "Non, parce que tu demandes l'accès tout de suite. C'est pour ça qu'il y a deux cases à cocher avant de payer, et une fiche entière à lire gratuitement sur cette page."}
+ ]
+}

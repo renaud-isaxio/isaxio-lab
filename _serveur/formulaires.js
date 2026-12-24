@@ -7,10 +7,11 @@
 
 const ORIGINE = 'https://lab.isaxio.com';
 const SITE = 'https://lab.isaxio.com/media/ressources/';
-const SOURCES = ['quiz', 'kits', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte', 'cercle'];
+const SOURCES = ['quiz', 'kits', 'kits-fiche', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte', 'cercle'];
 const FORMULES = { essentiel: 'Essentiel', pro: 'Pro' }; // le Cercle Isaxio (liste d'attente des membres fondateurs)
 const PROFILS = { inquiet: "L'inquiet", curieux: 'Le curieux', deborde: 'Le débordé', accro: "L'accro" };
-const KITS = { papiers: "L'IA pour tes papiers", enfants: "L'IA et tes enfants", parents: 'Protéger tes parents', entretien: "Préparer un entretien avec l'IA" };
+const KITS = { parents: 'Protéger tes parents', entretien: 'CV, LinkedIn et entretien sans mentir', mails: 'Boîte mail zen', artisans: "L'IA pour les artisans et le bâtiment",
+  coachs: "L'IA pour les coachs, formateurs et consultants", immobilier: "L'IA pour les agents immobiliers" }; // les kits à venir (liste d'attente)
 const EVENEMENT = 'lab.inscription'; // nom de l'événement qui déclenche l'automatisation « Bienvenue » dans Resend
 
 // limite simple : 5 envois par adresse IP et par heure, par instance (suffisant contre un robot bête, sans rien stocker)
@@ -31,6 +32,7 @@ function ressource(d) {
     case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
     case 'gratuit-charte': return { lien: SITE + 'charte-ia-equipe-modele.pdf', nom: "le modèle de charte d'équipe" };
     case 'cercle': return { lien: 'https://lab.isaxio.com/cercle/', nom: 'ta place sur la liste des membres fondateurs du Cercle Isaxio (' + (FORMULES[d.formule] || 'formule à choisir') + ')' };
+    case 'kits-fiche': return { lien: 'https://lab.isaxio.com/kits/fiche-offerte/', nom: 'ta fiche gratuite « Écrire un mail délicat »' };
     case 'kits': return { lien: 'https://lab.isaxio.com/kits/', nom: KITS[d.kit] ? 'ta place sur la liste d\'attente du kit « ' + KITS[d.kit] + ' »' : 'ta place sur la liste d\'attente des kits' };
   }
 }
@@ -85,20 +87,22 @@ export async function traiter(req, env) {
 
 import { stripe, telecharger } from './boutique.js';
 import { tacheDuMatin } from './achats.js';
+import { espace, menage } from './espace.js';
 import { alerte, verifierSite, resumeDuMatin } from './veille.js';
 
-// aiguillage : / = formulaires du site, /stripe = paiements de la boutique, /telecharger = lien personnel du guide ou du kit
+// aiguillage : / = formulaires du site, /stripe = paiements de la boutique, /telecharger = lien personnel d'un PDF, /espace = les kits en ligne
 export default {
-  fetch(req, env) {
+  fetch(req, env, ctx) {
     const chemin = new URL(req.url).pathname;
     if (chemin === '/stripe') return stripe(req, env);
     if (chemin === '/telecharger') return telecharger(req, env);
+    if (chemin === '/espace' || chemin.startsWith('/espace/')) return espace(req, env, ctx);
     if (chemin === '/') return traiter(req, env);
     return new Response('Introuvable', { status: 404 });
   },
   // toutes les heures : le site répond-il ? À 7 h UTC en plus : les suivis du cours et du programme (fenêtre de 30 jours de Resend) et le résumé du matin
   scheduled(ev, env, ctx) {
-    if (ev.cron === '0 7 * * *') ctx.waitUntil(Promise.allSettled([tacheDuMatin(env), resumeDuMatin(env)]));
+    if (ev.cron === '0 7 * * *') ctx.waitUntil(Promise.allSettled([tacheDuMatin(env), resumeDuMatin(env), menage(env)]));
     else ctx.waitUntil(verifierSite(env));
   },
 };

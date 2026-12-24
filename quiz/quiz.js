@@ -72,6 +72,8 @@
     var ids = P.offres[couloir] || [];   // une seule offre recommandée (brief du 22/12/2026)
     var o1 = $('r-offre'); o1.textContent = '';
     if (ids[0]) o1.appendChild(carte(ids[0], L));
+    var gk = document.getElementById('k-' + (couloir === 'toi' ? L : 'pro')), zk = $('r-kit');   // un kit en complément (brief du 24/12/2026)
+    if (zk) { zk.textContent = ''; if (gk) zk.appendChild(gk.content.cloneNode(true)); }
     var img = '../media/ressources/quiz-profil-' + P.cle + '.png';
     $('r-fiche').href = '../media/ressources/fiche-profil-' + P.cle + '.pdf'; $('r-fiche-nom').textContent = '« ' + P.nom + ' »';
     $('r-img').src = img; $('r-img').alt = 'Image de partage : je suis ' + P.nom + ' face à l\'IA';

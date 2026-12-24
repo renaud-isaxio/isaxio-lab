@@ -11,6 +11,7 @@
 
 import { alerte } from './veille.js';
 import { suiteAchat } from './achats.js';
+import { livrerKits, offrirKits, PRODUITS } from './espace.js';
 const BASE = 'https://lab-isaxio-formulaires.isaxio.workers.dev';
 const DE = 'Renaud · Isaxio Lab <renaud@isaxio.com>';
 const RENAUD = 'renaud@isaxio.com';
@@ -74,20 +75,22 @@ export async function verifierStripe(corps, entete, secret, maintenant = Math.fl
 export function produit(session, env) {
   const lien = session.payment_link;
   const par_lien = { LIEN_GUIDE: 'guide', LIEN_KIT: 'kit', LIEN_CADEAU: 'cadeau', LIEN_COURS: 'cours', LIEN_COURS_ANCIEN: 'cours', LIEN_PROGRAMME: 'programme',
-    LIEN_COACHING: 'coaching', LIEN_PACK: 'pack', LIEN_PASSAGE: 'passage' };
+    LIEN_COACHING: 'coaching', LIEN_PACK: 'pack', LIEN_PASSAGE: 'passage',
+    LIEN_KIT_PAPIERS: 'kit-papiers', LIEN_KIT_DEVOIRS: 'kit-devoirs', LIEN_KIT_BUDGET: 'kit-budget', LIEN_PACK_KITS: 'pack-kits' };
   for (const [v, t] of Object.entries(par_lien)) if (lien && env[v] && lien === env[v]) return t;
   // tant que les identifiants ne sont pas renseignés : la date du mercredi, puis le montant
   if (/^mercredi-\d{4}-\d{2}-\d{2}$/.test(String(session.client_reference_id || ''))) return 'cours';
   const aBeneficiaire = (session.custom_fields || []).some((c) => c.key === 'beneficiaire' || /pr[ée]nom/i.test(c.label?.custom || ''));
   if (session.amount_total === 9900) return aBeneficiaire ? 'cadeau' : 'coaching';
-  return { 2900: 'guide', 1500: 'kit', 5900: 'cadeau', 29700: 'programme', 24900: 'pack', 15000: 'passage' }[session.amount_total] || null;
+  // les kits ne se reconnaissent jamais au montant : deux kits ont le même prix (14 €)
+  return { 2900: 'cours', 29700: 'programme', 24900: 'pack', 15000: 'passage' }[session.amount_total] || null;
 }
 const SUITES = ['cours', 'programme', 'coaching', 'pack', 'passage'];
 
 async function api(env, methode, chemin, corps, cle) {
   const h = { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' };
   if (cle) h['Idempotency-Key'] = cle; // Stripe peut renvoyer le même événement : Resend n'envoie qu'une fois
-  const r = await fetch('https://api.resend.com' + chemin, { method: methode, headers: h, body: corps ? JSON.stringify(corps) : undefined });
+  const r = await fetch((env.RESEND_URL || 'https://api.resend.com') + chemin, { method: methode, headers: h, body: corps ? JSON.stringify(corps) : undefined });
   if (!r.ok && r.status !== 404) throw new Error(chemin + ' ' + r.status);
   return r;
 }
@@ -131,11 +134,29 @@ export async function stripe(req, env) {
   const type = produit(s, env);
   const d = s.customer_details || {};
   const email = String(d.email || '').toLowerCase(), nom = String(d.name || '').trim(), prenom = nom.split(/\s+/)[0] || '';
-  if (!type || !email) return new Response('produit ou email inconnu', { status: 200 });
+  if (!type || !email) { // argent encaissé, rien à livrer : Renaud doit le savoir
+    await alerte(env, 'paiement non reconnu ' + String(s.id).slice(-8), `produit ou email inconnu, rien n'a été livré, ${(s.amount_total || 0) / 100} €, ${s.id}, lien ${s.payment_link || 'aucun'}`);
+    return new Response('produit ou email inconnu', { status: 200 });
+  }
   const champ = (cle) => ((s.custom_fields || []).find((c) => c.key === cle || /pr[ée]nom/i.test(c.label?.custom || '')) || {}).text?.value || '';
   const beneficiaire = type === 'cadeau' ? champ('beneficiaire') : '';
   const optin = s.consent?.promotions === 'opt_in';
   try {
+    if (PRODUITS[type]) { // kits (brief du 24/12/2026) : espace privé, lien magique, emails J0, J+2, J+5, J+10 dans espace.js
+      const r = await api(env, 'GET', '/contacts/' + encodeURIComponent(email));
+      const pr = r.status === 404 ? {} : ((await r.json()).properties || {});
+      const val = (k) => { const x = pr[k]; return String((x && typeof x === 'object' ? x.value : x) || ''); };
+      const achats = val('ACHATS').split(',').filter(Boolean);
+      const res = await livrerKits(env, type, s, { email, prenom, nom, achats });
+      const props = { ACHAT: type, ACHAT_DATE: new Date().toISOString().slice(0, 10), ACHATS: [...new Set([...achats, type])].join(','),
+        PROMO_IDS: [...new Set([...val('PROMO_IDS').split(',').filter(Boolean), ...res.promo])].join(',') };
+      if (r.status !== 404) await api(env, 'PATCH', '/contacts/' + encodeURIComponent(email), { properties: props });
+      else await api(env, 'POST', '/contacts', { email, first_name: prenom, unsubscribed: !res.conseils, properties: { PRENOM: prenom, SOURCE: 'achat', ...props } });
+      if (res.conseils && env.SEGMENT_INSCRITS) await api(env, 'POST', '/contacts/' + encodeURIComponent(email) + '/segments/' + env.SEGMENT_INSCRITS).catch(() => {});
+      return new Response('ok', { status: 200 });
+    }
+    // le programme comprend tous les kits : même espace privé. Un souci ici ne doit pas bloquer l'email de bienvenue.
+    if (type === 'programme') await offrirKits(env, s, { email, prenom }).catch((e) => alerte(env, 'espace', 'kits du programme non ouverts, ' + s.id + ' : ' + e.message));
     if (SUITES.includes(type)) { // offres du tunnel (brief du 22/12/2026) : emails d'achat et suivis dans achats.js
       const r = await api(env, 'GET', '/contacts/' + encodeURIComponent(email));
       const pr = r.status === 404 ? {} : ((await r.json()).properties || {});

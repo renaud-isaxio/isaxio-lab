@@ -8,11 +8,10 @@ fichiers = subprocess.run(['git', '-C', R, 'ls-files', '-co', '--exclude-standar
 fichiers = [f for f in fichiers if f and os.path.exists(os.path.join(R, f))]
 fichiers = [f for f in fichiers if not f.startswith('_archives/')]   # archives (le manifeste) : hors du site publié, non contrôlées
 textes = [f for f in fichiers if re.search(r'\.(html|json|js|css|py|mjs|md|xml|svg|txt)$', f) or f == 'CNAME']
-NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|manifeste|quiz|kits|seance|coaching|programme|cercle|merci|cadeau|dirigeants|equipes|cohorte|soiree|boutique)/|_content/|catalogue\.|media/ressources/|sitemap)')
+NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|manifeste|quiz|kits|seance|coaching|programme|cercle|merci|cadeau|dirigeants|equipes|cohorte|soiree|boutique|cgv|pro)/|_content/|catalogue\.|media/ressources/|sitemap)')
 offres = json.load(open(R + '/_content/offres.json', encoding='utf-8'))['offres']
 CFG = json.load(open(R + '/_content/config.json', encoding='utf-8'))
 drafts = sorted({o['page'].split('#')[0] for o in offres if o['statut'] == 'draft' and o.get('page') and not o['page'].startswith('/gratuit')})
-if not json.load(open(R + '/_content/config.json', encoding='utf-8')).get('BOUTIQUE_OUVERTE'): drafts = sorted(set(drafts) | {'/boutique/'})
 
 def visible(s):
     s = re.sub(r'<(script|style|template)\b.*?</\1>', lambda m: m.group(0) if 'application/json' in m.group(0)[:80] or m.group(1) == 'template' else '', s, flags=re.S)
@@ -21,22 +20,26 @@ def visible(s):
 # 1. règle d'or des prix (brief du 22/12/2026) : un prix affiché = le prix du lien de paiement en place
 sys.path.insert(0, os.path.join(R, '_sources'))
 import catalogue as K
+import kits as KT
+KT.charge(R)
 par_id = {o['id']: o for o in offres}
 AFFICHES = {re.sub(r'\D', '', K.prix_texte(o)) for o in offres if o['statut'] != 'draft' and K.prix_texte(o)}
-BOUTIQUE = {str(o['prix_interne']) for o in offres if o.get('type') == 'produit' and o.get('prix_interne')}
+_kp = [k['prix'] for k in KT.D['kits']]
+KITS_PRIX = {str(x) for x in _kp + [KT.D['pack']['prix'], sum(_kp), sum(_kp) - KT.D['pack']['prix']]}   # prix des kits, total séparé, économie du pack
+EXEMPLES = {'7', '95'} | {re.sub(r'\D', '', m) for f in KT.FICHES.values() for m in re.findall(r'(\d[\d ]*)(?:,\d+)?\s*€', f['avant'] + f['situation'] + f['apres'])}   # montants inventés des fiches offertes
 CERCLE = {re.sub(r'\D', '', x) for fo in par_id['cercle']['formules'] for x in re.findall(r'\d[\d  ]*\s?€', fo['prix'])}
 PUBLICS = AFFICHES | CERCLE | {'0'}
 pages_html = [f for f in textes if f.endswith('.html') and not f.startswith(('_', '.'))]
 prix = {}
 for f in pages_html:
     v = visible(open(os.path.join(R, f), encoding='utf-8').read())
-    autorises = PUBLICS | (BOUTIQUE if f.startswith('boutique/') else set())
+    autorises = PUBLICS | KITS_PRIX | (EXEMPLES if f.startswith('kits/') else set()) | ({'100'} if f == 'cgv/index.html' else set())
     v = re.sub(r'[\d   ]+\s*€ de ton temps', '', v)   # résultat du simulateur d'heures, pas un prix
     for m in re.finditer(r'(\d[\d   ]*(?:,\d+)?)\s*(?:€|euros?\b)', v):
         n = re.sub(r'\D', '', m.group(1).split(',')[0])
         if n not in autorises: prix.setdefault(f, set()).add(m.group(0).strip())
 for f, v in sorted(prix.items()): print('   prix trouvé :', f, sorted(v))
-dis(all(f.startswith(('ia-au-quotidien/cgv/', 'ia-au-quotidien/mentions-legales/')) for f in prix), f'règle d\'or : seuls les prix des liens en place sont affichés {sorted(AFFICHES)} € (+ Cercle {sorted(CERCLE)} en prix membre fondateur, + boutique en brouillon)')
+dis(all(f.startswith('ia-au-quotidien/mentions-legales/') for f in prix), f'règle d\'or : seuls les prix des liens en place sont affichés {sorted(AFFICHES)} € (+ Cercle {sorted(CERCLE)} en prix membre fondateur, + kits {sorted(KITS_PRIX)})')
 for o in offres:
     if o['statut'] == 'draft' or not o.get('prix') or o.get('vers_scan'): continue
     if not o.get('lien_stripe') and str(o['prix']) not in AFFICHES:
@@ -45,7 +48,7 @@ for o in offres:
 cours = open(R + '/ia-au-quotidien/index.html', encoding='utf-8').read()
 c = par_id['cours-mercredi']
 dis(f"{c['prix'] if c.get('lien_stripe') else c['prix_actuel_affiche']}&#8239;€" in cours and (c.get('lien_stripe') or 'buy.stripe.com/8x23cxfF4eJL9mG8Pz7wA00' in cours), 'page du cours : le prix affiché est celui de son lien Stripe')
-internes = [str(v['prix']) for v in json.load(open(R + '/_content/prix-internes.json')).values() if isinstance(v, dict) and v.get('prix') and str(v['prix']) not in PUBLICS] if os.path.exists(R + '/_content/prix-internes.json') else []
+internes = [str(v['prix']) for v in json.load(open(R + '/_content/prix-internes.json')).values() if isinstance(v, dict) and v.get('prix') and str(v['prix']) not in PUBLICS | KITS_PRIX] if os.path.exists(R + '/_content/prix-internes.json') else []
 fuites = []
 for f in textes:
     if not NOUVEAU.match(f) or f.endswith('.svg') or f.startswith('_content/'): continue   # offres.json garde la future grille (prix, lien_stripe vide)
@@ -67,9 +70,15 @@ for f in textes:
     if ';' in v: pb.append(f'{v.count(";")} point(s)-virgule(s)')
     if NOUVEAU.match(f): dis(not pb, f'{f} : zéro « patron », OPCO, ABARCO, tiret long, point-virgule' + (' → ' + ', '.join(pb) if pb else ''))
     elif pb: print('   (page existante non modifiée)', f, ':', ', '.join(pb))
-    if not f.startswith('media/'): dis(bool(re.search(r'<meta name="robots" content="noindex,nofollow">', brut)), f'{f} : noindex,nofollow présent') if 'noindex,nofollow' not in brut else None
-sans = [f for f in textes if f.endswith('.html') and not f.startswith('.') and 'noindex,nofollow' not in open(os.path.join(R, f), encoding='utf-8').read()]
-dis(not sans, 'noindex,nofollow présent sur toutes les pages' + (' sauf ' + ', '.join(sans) if sans else ''))
+# indexation (choix de Renaud, 24/12/2026) : les pages du plan du site sont ouvertes, toutes les autres restent fermées
+_plan = {u.replace('https://lab.isaxio.com', '').lstrip('/') + 'index.html' for u in re.findall(r'<loc>(.*?)</loc>', open(R + '/sitemap.xml', encoding='utf-8').read())}
+mal = []
+for f in pages_html:
+    s = open(os.path.join(R, f), encoding='utf-8').read()
+    ouvert = 'content="index,follow"' in s
+    if ouvert != (f in _plan) or (not ouvert and 'noindex' not in s): mal.append(f)
+dis(not mal and all(os.path.exists(os.path.join(R, f)) for f in _plan), f'indexation : {len(_plan)} pages publiées ouvertes, brouillons, pages merci et adresses de renvoi fermés' + (' → ' + ', '.join(mal) if mal else ''))
+dis('Sitemap: https://lab.isaxio.com/sitemap.xml' in open(R + '/robots.txt').read(), 'robots.txt pointe vers le plan du site')
 
 # 3. pages brouillon : ni menu, ni plan du site, ni lien
 liens = []
@@ -77,7 +86,7 @@ for f in textes:
     if f.endswith(('.html', '.xml', '.js')) and not f.startswith('.'):
         s = open(os.path.join(R, f), encoding='utf-8').read()
         for d in drafts:
-            if f.startswith(d.strip('/') + '/') or (f.startswith('boutique/') and d.startswith('/boutique/')): continue
+            if f.startswith(d.strip('/') + '/'): continue
             if re.search(r'(href="[^"]*|lab\.isaxio\.com/|\'\.\./)' + d.strip('/') + r'/', s): liens.append((f, d))
 dis(not liens, f'pages brouillon {drafts} : aucun lien, absentes du menu et du plan du site' + (' → ' + str(liens) if liens else ''))
 dis(all(os.path.exists(R + d + 'index.html') for d in drafts), 'pages brouillon construites, accessibles par adresse directe')
@@ -120,9 +129,9 @@ plan = open(R + '/sitemap.xml', encoding='utf-8').read()
 dis('/manifeste/' not in plan and '/regles/' not in plan, 'les anciennes adresses ne sont pas dans le plan du site')
 dis(os.path.exists(R + '/_archives/manifeste/manifeste-source.html'), 'archives du manifeste rangées dans _archives/manifeste/ (hors du site publié)')
 # 6. tunnel (brief du 22/12/2026) : redirections, pages merci hors du plan du site, bonus, Cercle hors menu
-for ancien, cible in (('/seance/', '../coaching/'), ('/cohorte/', '../programme/')):
+for ancien, cible in (('/seance/', '../coaching/'), ('/cohorte/', '../programme/'), ('/boutique/', '../kits/'), ('/boutique/guide-tpe/', '../../kits/'), ('/ia-au-quotidien/cgv/', '../../cgv/')):
     doc = open(R + ancien + 'index.html', encoding='utf-8').read()
-    dis(f'content="0; url={cible}"' in doc and 'noindex' in doc, f'{ancien} renvoie vers {cible[2:]}')
+    dis(f'content="0; url={cible}"' in doc and 'noindex' in doc, f'{ancien} renvoie vers /{cible.replace('../', '')}')
 dis(not re.search(r'/merci/|/seance/|/cohorte/', plan), 'pages merci et anciennes adresses absentes du plan du site')
 for m in ('cours', 'programme', 'coaching', 'cadeau'):
     doc = open(R + f'/merci/{m}/index.html', encoding='utf-8').read()
@@ -143,11 +152,32 @@ def cible(h):
     if h.startswith('mailto:'): h = 'écrire : ' + re.sub(r'.*subject=([^&]*).*', r'\1', h)
     if 'scan' in h.lower(): return 'le scan offert'   # la section #scan et sa réservation : une seule action
     return re.sub(r'^(\.\./)+', '/', h)
-for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
+for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits', 'kits/papiers-et-courriers', 'kits/devoirs-et-enfants', 'kits/budget-familial', 'kits/merci', 'kits/retrouver'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
     doc = open(f'{R}/{p}/index.html' if p else f'{R}/index.html', encoding='utf-8').read()
     corps = re.search(r'<main.*?</main>', doc, re.S).group(0) + ''.join(re.findall(r'<aside class="barre-mob.*?</aside>', doc, re.S))
     corps = re.sub(r'<section class="page bloc" id="(formules|offres-pro)".*?</section>', '', corps, flags=re.S)   # les cartes de formules ont chacune leur bouton
     rouges = {cible(m.group(1)) for m in re.finditer(r'<a class="btn rouge[^"]*"[^>]*href="([^"]+)"', corps)}
     ancre = {x for x in rouges if x.startswith('#')}   # la barre mobile renvoie à la section du bouton principal
     dis(len(rouges - ancre) <= 1, f'/{p + "/" if p else ""} : un seul bouton principal → {sorted(rouges - ancre)}')
+# 8. la boutique de kits : le contenu payant reste hors du dépôt public, et rien ne part en ligne sans paiement ni médiateur
+dis(not [f for f in fichiers if f.startswith('_serveur/prive/') and not f.endswith(('LISEZ-MOI.txt', '.assetsignore'))], 'contenu payant (_serveur/prive) hors du dépôt')
+prive = os.path.join(R, '_serveur/prive/kits')
+if os.path.isdir(prive):
+    fuite = []
+    publics = {f: visible(open(os.path.join(R, f), encoding='utf-8').read()) if f.endswith('.html') else open(os.path.join(R, f), encoding='utf-8').read() for f in textes}
+    offertes = {f['t'] for f in KT.FICHES.values()}
+    for k in KT.D['kits']:
+        P = json.load(open(f'{prive}/{k["id"]}.json', encoding='utf-8'))
+        dis([f['t'] for f in P['fiches']] == KT.SOMMAIRES[k['id']] and len(P['fiches']) == k['nb'], f'{k["id"]} : le sommaire affiché est celui du kit livré ({k["nb"]} fiches)')
+        for fi in P['fiches']:
+            if fi['t'] in offertes: continue
+            for f, v in publics.items():
+                v = v.replace('\u202f', ' ').replace('\xa0', ' ')
+                if fi['piege'][:60] in v or fi['prompt'].split('\n')[-1][:60] in v: fuite.append(f'{fi["t"]} dans {f}')
+    dis(not fuite, 'aucune fiche payante lisible dans le dépôt public' + (' → ' + ', '.join(fuite[:5]) if fuite else ''))
+bloquants = ['lien Stripe manquant : ' + n for n in KT.manquants()] + ([] if CFG.get('MEDIATEUR') else ['médiateur de la consommation absent des CGV'])
+toml = open(R + '/_serveur/wrangler.toml', encoding='utf-8').read()
+bloquants += [f'{v} vide dans wrangler.toml (paiement non livré)' for v in ('LIEN_KIT_PAPIERS', 'LIEN_KIT_DEVOIRS', 'LIEN_KIT_BUDGET', 'LIEN_PACK_KITS') if re.search(v + r'\s*=\s*""', toml)] + (['base D1 pas encore créée (wrangler.toml)'] if 'A-REMPLIR' in toml else [])
+for x in bloquants: print('⛔ avant la mise en ligne :', x)
+if bloquants and '--branche' not in sys.argv: ko += len(bloquants)
 print(f'{ko} échec(s)' if ko else 'contrôles : tout est bon'); sys.exit(1 if ko else 0)

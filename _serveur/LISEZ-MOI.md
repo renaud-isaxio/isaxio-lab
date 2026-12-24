@@ -20,6 +20,15 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 - Variables `LIEN_GUIDE`, `LIEN_KIT`, `LIEN_CADEAU` dans wrangler.toml : identifiants plink_… des liens Stripe (sinon le produit est reconnu au montant).
 - PDF payants dans `prive/` (ignoré par git). `installer-boutique-resend.mjs` déjà lancé une fois (relançable sans doublon). `livrer-kit.mjs` pour le 19/02/2027.
 
+## Kits (24/12/2026) : espace privé, prêt sur la branche `boutique-kits`
+- `espace.js` : `/espace/…` (lien personnel par email, session de 30 jours, kits, tableur, « Retrouver mes kits »), livraison après paiement et emails J0, J+2, J+5, J+10. J+5 et J+10 seulement si la case facultative est cochée.
+- Le programme 4 semaines ouvre aussi les 3 kits.
+- Partage suspect : Renaud reçoit une alerte, l'accès n'est jamais coupé tout seul.
+- Contenu : `prive/kits/` (ignoré par git), fabriqué par `fabrique.py` dans `07 - Coaching/10 - Kits/sources`. À relancer avant un déploiement si un kit change.
+- Mise en service, dans l'ordre : `npx wrangler d1 create lab-isaxio-kits`, coller `database_id` dans wrangler.toml, `npx wrangler d1 migrations apply lab-isaxio-kits --remote`, remplir les 4 `LIEN_…` des kits, `npx wrangler deploy`, puis mettre le site en ligne.
+- Bancs : `node test-espace.mjs` et `node test-paiements.mjs` (aucun envoi réel).
+- `RESEND_URL`, `BASE_ESPACE` et `ORIGINE_SITE` ne servent qu'aux essais locaux (`.dev.vars`).
+
 ## Mettre à jour
 
 - Modifier la fonction : éditer `formulaires.js`, puis `cd _serveur && npx wrangler deploy`.

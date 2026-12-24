@@ -94,7 +94,7 @@
   }
 })();
 
-// Boutique : le bouton d'achat du guide reste inactif tant que les deux cases de renonciation ne sont pas cochées.
+// Boutique : le bouton d'achat d'un kit reste inactif tant que les deux cases de renonciation ne sont pas cochées.
 (function () {
   document.querySelectorAll('[data-retract]').forEach(function (b) {
     var cases = b.querySelectorAll('[data-case]'), btn = b.querySelector('[data-achat]'), aide = b.querySelector('[data-retract-aide]');
@@ -104,11 +104,12 @@
       var ok = Array.prototype.every.call(cases, function (c) { return c.checked; });
       if (ok) { btn.removeAttribute('aria-disabled'); btn.removeAttribute('tabindex'); } else { btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('tabindex', '-1'); }
       // Stripe garde la trace de l'accord : client_reference_id porte la date de la renonciation
-      if (ok && /^https:\/\/(buy|checkout)\.stripe\.com\//.test(base)) btn.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=renonciation-' + Date.now();
+      if (ok && /^https:\/\/(buy|checkout)\.stripe\.com\//.test(base)) btn.href = base + (base.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=renonciation-' + Date.now() + (b.querySelector('[data-conseils]:checked') ? '-conseils' : '');
       else btn.href = base;
-      if (aide) aide.textContent = ok ? 'Paiement par Stripe, on ne voit jamais ta carte.' : 'Coche les deux cases pour continuer. Paiement par Stripe, on ne voit jamais ta carte.';
+      if (aide) aide.textContent = ok ? 'Paiement par Stripe, on ne voit jamais ta carte.' : 'Coche les deux premières cases pour continuer. Paiement par Stripe, on ne voit jamais ta carte.';
     }
     cases.forEach(function (c) { c.addEventListener('change', maj); });
+    var cons = b.querySelector('[data-conseils]'); if (cons) cons.addEventListener('change', maj);
     btn.addEventListener('click', function (e) { if (btn.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
     maj();
   });
