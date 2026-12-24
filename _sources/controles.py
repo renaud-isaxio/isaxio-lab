@@ -159,7 +159,7 @@ for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching
     rouges = {cible(m.group(1)) for m in re.finditer(r'<a class="btn rouge[^"]*"[^>]*href="([^"]+)"', corps)}
     ancre = {x for x in rouges if x.startswith('#')}   # la barre mobile renvoie à la section du bouton principal
     dis(len(rouges - ancre) <= 1, f'/{p + "/" if p else ""} : un seul bouton principal → {sorted(rouges - ancre)}')
-# 8. la boutique de kits : le contenu payant reste hors du dépôt public, et rien ne part en ligne sans paiement ni médiateur
+# 8. la boutique de kits : le contenu payant reste hors du dépôt public, et rien ne part en ligne sans paiement
 dis(not [f for f in fichiers if f.startswith('_serveur/prive/') and not f.endswith(('LISEZ-MOI.txt', '.assetsignore'))], 'contenu payant (_serveur/prive) hors du dépôt')
 prive = os.path.join(R, '_serveur/prive/kits')
 if os.path.isdir(prive):
@@ -175,7 +175,7 @@ if os.path.isdir(prive):
                 v = v.replace('\u202f', ' ').replace('\xa0', ' ')
                 if fi['piege'][:60] in v or fi['prompt'].split('\n')[-1][:60] in v: fuite.append(f'{fi["t"]} dans {f}')
     dis(not fuite, 'aucune fiche payante lisible dans le dépôt public' + (' → ' + ', '.join(fuite[:5]) if fuite else ''))
-bloquants = ['lien Stripe manquant : ' + n for n in KT.manquants()] + ([] if CFG.get('MEDIATEUR') else ['médiateur de la consommation absent des CGV'])
+bloquants = ['lien Stripe manquant : ' + n for n in KT.manquants()]
 toml = open(R + '/_serveur/wrangler.toml', encoding='utf-8').read()
 bloquants += [f'{v} vide dans wrangler.toml (paiement non livré)' for v in ('LIEN_KIT_PAPIERS', 'LIEN_KIT_DEVOIRS', 'LIEN_KIT_BUDGET', 'LIEN_PACK_KITS') if re.search(v + r'\s*=\s*""', toml)] + (['base D1 pas encore créée (wrangler.toml)'] if 'A-REMPLIR' in toml else [])
 for x in bloquants: print('⛔ avant la mise en ligne :', x)

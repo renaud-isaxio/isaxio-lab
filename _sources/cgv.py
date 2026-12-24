@@ -1,5 +1,5 @@
 """/cgv/ : les conditions de vente de toutes les offres (brief du 24/12/2026, §8.5). Les prix viennent d'offres.json et de kits.json.
-Texte à faire relire (voir A-VALIDER-renaud.md). MEDIATEUR dans config.json : nom, adresse et site du médiateur. Vide = contrôle bloquant avant la vente."""
+Texte à faire relire (voir A-VALIDER-renaud.md). MEDIATEUR dans config.json : nom, adresse et site du médiateur. Vide = la phrase d'attente des CGV reste affichée (choix de Renaud du 24/12/2026, non bloquant)."""
 VERSION = "24 décembre 2026"
 
 

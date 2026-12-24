@@ -17,7 +17,7 @@ Tout push sur `main` publie le site en une minute : travailler sur une branche. 
 - `_content/offres.json` : une entrée par offre ou ressource. `statut` vaut `live`, `waitlist` ou `draft`. Les cartes de l'accueil et les pages en sortent.
 - `_content/videos.json` : section « L'IA expliquée en une minute » de l'accueil, une entrée par vidéo publiée (image 800 × 1000 dans `media/accueil/<fichier>.webp`). Complété tout seul le soir de chaque publication par `lab_videos.py` (dossier du Radar, hors dépôt).
 - `_content/quiz.json` : questions, profils, offres recommandées par couloir.
-- `_content/config.json` : `FORM_ENDPOINT` (adresse qui reçoit les formulaires, vide = « Écris-moi en privé sur Instagram » à la place), `SCAN_URL` (page de réservation du scan, vide = « Écris-moi en privé »), `GARANTIE` (satisfait ou remboursé, faux tant que Renaud ne l'a pas validée), `PLACES_PAR_MERCREDI` (vide tant qu'aucun plafond n'est fixé), `MEDIATEUR` (nom et site du médiateur de la consommation, obligatoire avant la vente des kits).
+- `_content/config.json` : `FORM_ENDPOINT` (adresse qui reçoit les formulaires, vide = « Écris-moi en privé sur Instagram » à la place), `SCAN_URL` (page de réservation du scan, vide = « Écris-moi en privé »), `GARANTIE` (satisfait ou remboursé, faux tant que Renaud ne l'a pas validée), `PLACES_PAR_MERCREDI` (vide tant qu'aucun plafond n'est fixé), `MEDIATEUR` (nom et site du médiateur de la consommation, affiché dans les CGV s'il est rempli).
 - `_content/prix-internes.json` : jamais dans le dépôt (il est public). Un prix ne s'affiche que si `afficher_prix` vaut `true` **et** que `cta_paiement.url` est rempli dans `offres.json`.
 
 Les dossiers qui commencent par `_` ne sont pas servis par GitHub Pages.
