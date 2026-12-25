@@ -1,5 +1,21 @@
 [
  {
+  "fichier": "table",
+  "publie_le": "2026-12-24",
+  "titre": "Ce soir à table, quelqu'un va parler d'IA",
+  "apprend": "Trois questions à garder en poche quand la conversation tourne autour de l'IA.",
+  "alt": "Dessin : une famille réunie autour d'un repas de Noël",
+  "reel": "https://www.instagram.com/reel/DhVsJQ5o0Uj/"
+ },
+ {
+  "fichier": "diplome",
+  "publie_le": "2026-12-23",
+  "titre": "Un diplôme, ça vaut encore quelque chose ?",
+  "apprend": "Le test de 30 secondes pour savoir si tu as appris, ou si l'IA a travaillé à ta place.",
+  "alt": "Dessin : une étudiante songeuse devant son ordinateur, sous un diplôme encadré",
+  "reel": "https://www.instagram.com/reel/DhTHWVxxzle/"
+ },
+ {
   "fichier": "google-enfant",
   "publie_le": "2026-12-22",
   "titre": "Qui a allumé l'IA sur le compte de ton enfant ?",
