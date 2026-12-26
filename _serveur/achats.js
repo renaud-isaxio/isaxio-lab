@@ -29,6 +29,9 @@ export function paris(isoDate, h, m = 0) {
 const plusJours = (iso, n) => new Date(new Date(iso.slice(0, 10) + 'T12:00:00Z').getTime() + n * JOUR).toISOString().slice(0, 10);
 
 // ───────── les textes (passés par contenu-humain puis humanizer)
+// demande d'avis (26/12/2026) : l'accord écrit est dans la réponse, à recopier dans _content/temoignages.json (champ accord = date)
+const AVIS = 'Un service : qu\'est-ce que tu fais maintenant avec l\'IA que tu ne faisais pas avant ? Réponds en une ou deux phrases, même si tu n\'as pas tout aimé. Si tu es d\'accord pour que je publie ta réponse sur le site avec ton prénom et ta ville, écris « d\'accord pour publier ». Sinon, je la garde pour moi.';
+
 export function textes(type, p, x = {}) {
   const salut = `Salut ${esc(p || 'à toi')},`;
   const facture = 'Une question sur ton paiement ? Réponds simplement à cet email.';
@@ -47,6 +50,7 @@ export function textes(type, p, x = {}) {
       x.fiche ? `Comme promis, ta fiche récap : ${lienA(x.fiche, 'la fiche du cours (PDF)')}` : 'Comme promis, ta fiche récap arrive aujourd\'hui, en réponse à cet email.',
       `Et les 3 checklists (données, voix clonée, jouets), à garder sous la main : ${lienA(LAB + '/gratuit/')}`,
       'Tu as encore 7 jours pour me poser tes questions. Réponds à cet email, c\'est moi qui lis.',
+      AVIS,
       ...(x.programme ? ['Tu as aimé l\'heure ? En 4 semaines, tu la prends vraiment en main. Un petit groupe, un live par semaine, des exercices sur tes vrais dossiers.', lienA(LAB + '/programme/', 'Voir le programme')] : []),
       'Renaud']];
     case 'cours-bonus': return [`Ton bonus pour le programme s'arrête le ${x.fin}`, [salut,
@@ -69,7 +73,7 @@ export function textes(type, p, x = {}) {
       facture, 'Renaud']];
     case 'passage': return ['Tu passes au pack 3 coachings', [salut, 'C\'est noté : tu as deux coachings de plus. On garde le même fonctionnement, ta fiche perso après chaque séance.',
       x.rdv ? `Pour choisir tes prochaines heures : ${lienA(x.rdv)}` : 'Je t\'écris pour fixer les prochaines dates.', facture, 'Renaud']];
-    case 'apres-coaching': return ['Et si on continuait ?', [salut, 'Merci pour cette heure. Ta fiche perso est dans l\'email précédent.',
+    case 'apres-coaching': return ['Et si on continuait ?', [salut, 'Merci pour cette heure. Ta fiche perso est dans l\'email précédent.', AVIS,
       `Si tu veux un vrai suivi, tu peux passer au pack 3 coachings pour ${x.prix} € de plus. Deux heures de plus, espacées comme tu veux : on installe, tu essaies, on ajuste.`,
       lienA(x.lien, 'Je passe au pack'), 'Et si tu préfères t\'arrêter là, aucun souci. Tu as toujours 7 jours pour me poser tes questions par email.', 'Renaud']];
   }

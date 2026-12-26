@@ -8,7 +8,7 @@ fichiers = subprocess.run(['git', '-C', R, 'ls-files', '-co', '--exclude-standar
 fichiers = [f for f in fichiers if f and os.path.exists(os.path.join(R, f))]
 fichiers = [f for f in fichiers if not f.startswith('_archives/')]   # archives (le manifeste) : hors du site publié, non contrôlées
 textes = [f for f in fichiers if re.search(r'\.(html|json|js|css|py|mjs|md|xml|svg|txt)$', f) or f == 'CNAME']
-NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|manifeste|quiz|kits|seance|coaching|programme|cercle|merci|cadeau|dirigeants|equipes|cohorte|soiree|boutique|cgv|pro)/|_content/|catalogue\.|media/ressources/|sitemap)')
+NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|manifeste|quiz|kits|seance|coaching|programme|cercle|merci|cadeau|dirigeants|equipes|cohorte|soiree|boutique|cgv|pro|atelier)/|_content/|catalogue\.|media/ressources/|sitemap)')
 offres = json.load(open(R + '/_content/offres.json', encoding='utf-8'))['offres']
 CFG = json.load(open(R + '/_content/config.json', encoding='utf-8'))
 drafts = sorted({o['page'].split('#')[0] for o in offres if o['statut'] == 'draft' and o.get('page') and not o['page'].startswith('/gratuit')})
@@ -83,7 +83,7 @@ dis('Sitemap: https://lab.isaxio.com/sitemap.xml' in open(R + '/robots.txt').rea
 # 3. pages brouillon : ni menu, ni plan du site, ni lien
 liens = []
 for f in textes:
-    if f.endswith(('.html', '.xml', '.js')) and not f.startswith('.'):
+    if f.endswith(('.html', '.xml', '.js')) and not f.startswith(('.', '_')):   # les dossiers en _ ne sont pas servis
         s = open(os.path.join(R, f), encoding='utf-8').read()
         for d in drafts:
             if f.startswith(d.strip('/') + '/'): continue

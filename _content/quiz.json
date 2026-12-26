@@ -176,6 +176,7 @@
  "profils": {
   "I": {
    "cle": "inquiet",
+   "reflexe": "proteger",
    "nom": "L'inquiet",
    "texte": "Tu te poses des questions, et tu as raison. L'IA arrive partout sans demander la permission. Bonne nouvelle : tu n'es pas en retard, et on peut s'en servir sans tout lui confier.",
    "conseils_titre": "Trois choses pour commencer",
@@ -206,6 +207,7 @@
   },
   "C": {
    "cle": "curieux",
+   "reflexe": "demander",
    "nom": "Le curieux",
    "texte": "Tu as envie de comprendre, et c'est la meilleure porte d'entrée. Il te manque juste une méthode pour poser les bonnes questions.",
    "conseils_titre": "Trois choses pour commencer",
@@ -236,6 +238,7 @@
   },
   "D": {
    "cle": "deborde",
+   "reflexe": "demander",
    "nom": "Le débordé",
    "texte": "Tu n'as pas le temps, et c'est justement pour ça que l'IA peut t'aider. Pas en apprenant un nouvel outil chaque semaine. En réglant une ou deux corvées précises.",
    "conseils_titre": "Trois choses pour commencer",
@@ -266,6 +269,7 @@
   },
   "A": {
    "cle": "accro",
+   "reflexe": "verifier",
    "nom": "Le déjà accro",
    "texte": "Tu t'en sers déjà beaucoup. Le risque maintenant, c'est de lui faire trop confiance ou de passer à côté de ce qu'elle fait vraiment bien.",
    "conseils_titre": "Trois choses pour aller plus loin",

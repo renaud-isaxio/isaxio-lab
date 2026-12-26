@@ -226,3 +226,32 @@ mark.sl{background:linear-gradient(transparent 8%,var(--sl) 8%,var(--sl) 92%,tra
 @media (prefers-reduced-motion:reduce){.cartes.trio .carte.avant{transform:none}}
 .prix-p.txt{font-size:13px;background:transparent;color:inherit;border:2px solid currentColor}
 .carte.avant .prix-p.txt{background:transparent;color:var(--paper)}
+
+/* méthode des 3 réflexes, parcours en 4 pas, règle des 48 h (26/12/2026) */
+.reflexes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(24px,3vw,40px)}
+.reflexes li{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.4vw,30px)}
+.rx-n{font-family:var(--serif);font-weight:800;font-size:clamp(54px,5vw,76px);line-height:.8;color:var(--red2)}
+.reflexes h3{font-weight:880;font-stretch:76%;text-transform:uppercase;font-size:clamp(32px,3.2vw,46px);line-height:.95;letter-spacing:-.01em}
+.reflexes p{font-size:clamp(17px,1.5vw,20px);line-height:1.4;font-weight:560}
+.reflexes .rx-ex{margin-top:auto;border-top:2px solid var(--ink);padding-top:12px;font-size:16px;color:var(--g1)}
+.rx-ex b{display:block;font-weight:800;font-stretch:88%;color:var(--ink)}
+.parcours{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,3vw,40px);border:3px solid var(--ink);border-radius:14px;background:var(--card);overflow:hidden}
+.parcours li{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px}
+.parcours li+li{border-left:2px solid var(--ink)}
+.pc-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc-h span{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:19px}
+.pc-h b{font-weight:800;font-size:17px}
+.parcours h3{font-weight:880;font-stretch:76%;text-transform:uppercase;font-size:clamp(26px,2.3vw,34px);line-height:.98}
+.parcours p{font-size:16px;line-height:1.4;font-weight:560}
+.parcours .pc-o{font-size:18px;font-weight:800}
+.parcours a{color:var(--red2);font-weight:800;text-underline-offset:3px}
+.parcours .ici{background:var(--ink);color:var(--paper)}
+.parcours .ici a{color:var(--rouge-clair)}
+.parcours .ici .pc-h span{background:var(--red2);color:#fff}
+.sous-t{margin-top:clamp(36px,5vw,64px)}
+.report{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.4;font-weight:600;max-width:40em}
+.report .ico{flex:none;width:21px;height:21px}
+.hero-s .actions .btn,.cloture .actions .btn{align-self:stretch}
+@media (max-width:1000px){.parcours{grid-template-columns:1fr 1fr}.parcours li:nth-child(3){border-left:0}.parcours li:nth-child(n+3){border-top:2px solid var(--ink)}}
+@media (max-width:860px){.reflexes{grid-template-columns:1fr}}
+@media (max-width:560px){.parcours{grid-template-columns:1fr}.parcours li+li{border-left:0;border-top:2px solid var(--ink)}}

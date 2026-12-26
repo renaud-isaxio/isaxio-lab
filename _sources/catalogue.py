@@ -6,6 +6,7 @@ import vente as V
 import kits as KT
 
 DATES = []
+BOUTON_DIAG = "Fais ton diagnostic IA gratuit (2 min)"   # le même libellé partout
 TEMOINS = []
 
 SITE = "https://lab.isaxio.com"
@@ -20,6 +21,7 @@ NOUS = [
 ]
 
 
+REPORTABLES = ("cours-mercredi", "coaching", "pack-coaching")   # les offres couvertes par la règle des 48 h (CGV, article 4)
 COURS = {}       # l'offre du cours du mercredi (remplie par charge)
 
 
@@ -30,6 +32,7 @@ def charge(R):
         return json.load(open(f"{R}/_content/{nom}.json", encoding="utf-8"))
     offres = lis("offres")["offres"]
     TEMOINS = lis("temoignages")["temoignages"]
+    V.METHODE.clear(); V.METHODE.update(lis("methode"))
     chemin = f"{R}/_content/prix-internes.json"
     prix = json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else {}
     cfg = lis("config")
@@ -128,7 +131,7 @@ def bloc_garantie(o, CFG):
 
 
 def menu(racine):
-    return [(racine + "kits/", "Les kits"), (racine + "#formules", "Les formules"), (racine + "gratuit/", "Gratuit"),
+    return [(racine + "quiz/", "Le diagnostic"), (racine + "kits/", "Les kits"), (racine + "#formules", "Les formules"), (racine + "gratuit/", "Gratuit"),
             (racine + "pro/", "Pour les pros"), (racine + "#contact", "M'écrire")]
 
 
@@ -198,6 +201,7 @@ def carte_offre(o, racine, FL, PRIX, CFG, quiz=False):
         pp = prix_texte(pack) if pack.get("lien_stripe") else None
         sous = f'<p class="sous-c" data-m>{T("Envie d" + chr(39) + "un vrai suivi ?")} <a href="{lien(racine, "/coaching/#pack")}" data-umami-event="carte-pack">{T("Le pack 3 coachings" + (", " + pp if pp else ""))}</a></p>'
     extra = bloc_bonus(o) + bloc_places(o, CFG) + bloc_garantie(o, CFG) + sous if not quiz else bloc_bonus(o)
+    regle = V.report(typo) if o["id"] in REPORTABLES else ""
     dates = V.pastilles_dates(racine, DATES) if o["id"] == "cours-mercredi" and DATES and not quiz else ""
     return f'''<article class="boite carte{avant}">
           <div class="haut-c"><span class="badge">{T(o.get("badge") or o.get("rubrique", ""))}</span>{pastille}</div>
@@ -206,7 +210,7 @@ def carte_offre(o, racine, FL, PRIX, CFG, quiz=False):
           <p class="pro">{T(o.get("phrase_carte") or o["promesse"])}</p>
           <p class="tr">Tout ce que tu reçois</p>
           <ul class="coches">{recois}</ul>{extra}
-          <div class="bas">{bouton_carte(o, racine, FL, PRIX, CFG, "quiz" if quiz else "accueil")}</div>{dates}
+          <div class="bas">{bouton_carte(o, racine, FL, PRIX, CFG, "quiz" if quiz else "accueil")}</div>{regle}{dates}
         </article>'''
 
 
@@ -223,7 +227,7 @@ def ecrire(CFG, sujet=""):
     """Lien « Écris-moi en privé » : un email à Renaud, avec un objet qui dit d'où vient la personne."""
     from urllib.parse import quote
     sujet = {"gratuit-donnees": "La checklist données", "gratuit-jouet": "La checklist jouet", "gratuit-voix": "La checklist voix clonée",
-             "kits": "Les kits", "quiz": "Le quiz"}.get(sujet, sujet)
+             "kits": "Les kits", "quiz": "Le diagnostic", "atelier": "L'atelier gratuit"}.get(sujet, sujet)
     return f'mailto:{CFG["EMAIL"]}' + (f'?subject={quote("Isaxio Lab · " + sujet)}' if sujet else "")
 
 
@@ -356,15 +360,15 @@ def bloc_prix(o, racine, FL, PRIX, CFG):
         gauche = f'<span class="mot">{T(o["session"]["nom"] + ", " + str(o["places"]) + " places.")}</span>'
     else:
         gauche = '<span class="mot">Sur devis.</span>'
-    return f'<div class="boite o-prix" data-m>{gauche}{bouton(o, racine, FL, PRIX, CFG)}</div>'
+    return f'<div class="boite o-prix" data-m>{gauche}{bouton(o, racine, FL, PRIX, CFG)}</div>' + (V.report(typo) if o["id"] in REPORTABLES else "")
 
 
 def bloc_quiz(racine, FL):
     return f'''
   <section class="page bloc" data-bloc>
     <div class="o-quiz"><div>
-      <p class="phrase" data-m>Tu hésites encore{NBSP}? <i>Fais le quiz.</i></p>
-      <div class="hesite" data-m><a class="btn clair" href="{racine}quiz/" data-umami-event="bas-quiz">Faire le quiz (2{NBSP}min) {FL}</a>
+      <p class="phrase" data-m>Tu hésites encore{NBSP}? <i>Fais ton diagnostic.</i></p>
+      <div class="hesite" data-m><a class="btn clair" href="{racine}quiz/" data-umami-event="bas-quiz">{T(BOUTON_DIAG)} {FL}</a>
       <a class="lien-lettre" href="{KT.LAB_LETTRE}bas" target="_blank" rel="noopener" data-umami-event="bas-lettre">Ou reçois la lettre du jeudi, gratuite</a></div>
     </div></div>
   </section>'''
@@ -386,7 +390,7 @@ def couverture(o, racine, FL, PRIX, CFG, fil=None, h="h1", second=None, preuve=N
     """Haut d'une page d'offre : étiquette, titre surligné, sous-titre, deux boutons, ligne de preuve, trois bénéfices, puis les bulles."""
     et = o.get("etiquette") or fil or f'{o.get("couloir_libelle") or COULOIR[o["couloir"]]} · {o["format"]}'
     if second is None:
-        second = f'<a class="btn clair" href="{racine}quiz/" data-umami-event="{o["id"]}-quiz">Je fais le diagnostic (2{NBSP}min)</a>'
+        second = f'<a class="btn clair" href="{racine}quiz/" data-umami-event="{o["id"]}-quiz">{T(BOUTON_DIAG)}</a>'
     return f'''
   <section class="page o-couv" data-bloc>
     {V.etiquette(typo(et))}
@@ -502,9 +506,11 @@ def accueil_formules(offres, FL, PRIX, CFG):
     cartes = "".join(carte_offre(par_id[i], "", FL, PRIX, CFG) for i in ("cours-mercredi", "programme", "coaching", "cadeau") if par_id[i]["statut"] == "live")
     return f'''
   <section class="page bloc" id="formules" data-bloc>
-    {V.etiquette("Les formules")}
-    <h2 class="t2" data-m>Choisis <mark class="sl">ta porte d'entrée</mark></h2>
-    <p class="chapo" data-m style="margin-top:18px">{T("Tu débutes, tu veux aller vite, ou tu veux que je t'accompagne de près : il y a une formule pour ça.")}</p>
+    {V.etiquette("Ton parcours")}
+    <h2 class="t2" data-m>Par où <mark class="sl">commencer</mark>{NBSP}?</h2>
+    <p class="chapo" data-m style="margin-top:18px">{T("Un pas après l'autre. Tu t'arrêtes quand tu veux.")}</p>
+    {parcours(par_id)}
+    <h3 class="t3 sous-t" data-m>{T("Le détail des formules")}</h3>
     {KT.bloc_accueil(sys.modules[__name__], FL)}
     <div class="cartes c2 formules-acc" style="margin-top:clamp(22px,3vw,36px)">{cartes}</div>
     <div class="encart-pro" data-m><p>{T("Tu diriges une équipe ?")}<small>{T("Scan offert, accompagnement d'un mois, demi-journée d'équipe et Axio.")}</small></p><a class="btn clair" href="pro/" data-umami-event="accueil-encart-pro">{T("C'est par ici")} {FL}</a></div>
@@ -512,9 +518,27 @@ def accueil_formules(offres, FL, PRIX, CFG):
 '''
 
 
+def parcours(par_id):
+    """L'échelle des offres en quatre pas (brief du 26/12/2026). Les prix suivent la règle d'or : prix_texte."""
+    px = lambda i: prix_texte(par_id[i])
+    a = lambda u, evt, t: f'<a href="{u}" data-umami-event="parcours-{evt}">{T(t)}</a>'
+    pas = [("Fais le point", "Gratuit", a("quiz/", "diagnostic", "Le diagnostic IA, 2 minutes"), "Tu sais où tu en es, et par quoi commencer."),
+           ("Lance-toi", px("cours-mercredi"), a("ia-au-quotidien/", "cours", "Le cours du mercredi midi"), T("Une heure en visio pour prendre les 3 réflexes. Tu préfères avancer seul ?") + " " + a("kits/", "kits", f"Les kits, dès {KT.mini()} €")),
+           ("Prends l'habitude", px("programme"), a("programme/", "programme", "Le programme de 4 semaines"), T("Un live par semaine, sur tes vrais dossiers. En tête-à-tête ?") + " " + a("coaching/", "coaching", "Le coaching" + (f", {px('coaching')}" if px("coaching") else ""))),
+           ("Reste à jour", "Bientôt", a("cercle/", "cercle", "Le Cercle Isaxio"), "Le rendez-vous du mois, quand tu sais déjà t'en servir.")]
+    lis = "".join(f'<li data-m{" class=" + chr(34) + "ici" + chr(34) if k == 2 else ""}><p class="pc-h"><span>{k}<i class="vh">.</i></span><b>{T(p or "Sur demande")}</b></p><h3>{T(t)}</h3><p class="pc-o">{l}</p><p>{d if "<a" in d else T(d)}</p></li>'
+                  for k, (t, p, l, d) in enumerate(pas, 1))
+    return f'<ol class="parcours">{lis}</ol>'
+
+
+def bloc_lettre(FL, evt):
+    return (f'<div class="encart-pro" data-m><p>{T("La lettre du jeudi")}<small>{T("Chaque jeudi à 8 h, une grande question sur l" + chr(39) + "IA, des faits vérifiés et un réflexe à tester le soir même. Gratuite, désinscription en un clic.")}</small></p>'
+            f'<a class="btn clair" href="{KT.LAB_LETTRE}{evt}" target="_blank" rel="noopener" data-umami-event="{evt}-lettre">{T("Je reçois la lettre")} {FL}</a></div>')
+
+
 def accueil_gratuit(offres, FL, CFG):
     par_id = {o["id"]: o for o in offres}
-    cartes = "".join(carte_ressource(par_id[i], "", FL) for i in ("quiz", "checklist-voix") if par_id[i]["statut"] in ("live", "waitlist"))
+    cartes = "".join(carte_ressource(par_id[i], "", FL) for i in ("quiz", "checklist-voix", "atelier-gratuit") if par_id[i]["statut"] in ("live", "waitlist"))
     return f'''
   <section class="page bloc" id="gratuit" data-bloc>
     {V.etiquette("Gratuit")}
@@ -522,6 +546,7 @@ def accueil_gratuit(offres, FL, CFG):
     <p class="chapo" data-m style="margin-top:18px">{T("Commence par là. Si ça te parle, rejoins-moi un mercredi midi.")}</p>
     <div class="cartes c2 gratuit-acc" style="margin-top:clamp(22px,3vw,36px)">{cartes}</div>
     <div class="actions" data-m><a class="btn clair" href="gratuit/" data-umami-event="accueil-gratuit">Toutes les ressources {FL}</a></div>
+    {bloc_lettre(FL, "accueil")}
   </section>
 '''
 
@@ -579,7 +604,7 @@ def fabrique(R, o_):
     </div>
   </section>'''
     ecris("/coaching/", "Coaching individuel · une heure rien que pour toi · Isaxio Lab", o["promesse"],
-          couverture(o, **kw, second=f'<a class="btn clair" href="#pack" data-umami-event="coaching-pack-haut">Voir le pack 3 coachings</a>') + corps_offre(o, **kw, avant_faq=pack,
+          couverture(o, **kw, second=f'<a class="btn clair" href="#pack" data-umami-event="coaching-pack-haut">Voir le pack 3 coachings</a>') + V.methode(typo) + corps_offre(o, **kw, avant_faq=pack,
             suite=f'<div class="o-suite" data-m><a class="btn clair" href="{rc}ia-au-quotidien/">Tu préfères un cours en groupe{NBSP}? Le mercredi midi {FL}</a></div>'))
     redirection(R, "/seance/", "/coaching/")
 
@@ -691,7 +716,7 @@ def fabrique(R, o_):
         ecris(o["page"], titre, o["promesse"], couverture(o, **kw) + corps_offre(o, num=(ident == "soiree"), **kw))
 
     # /gratuit/
-    blocs = bloc_lien(par_id["quiz"], rc, FL, "Quiz · 2 minutes")
+    blocs = bloc_lien(par_id["quiz"], rc, FL, "Diagnostic · 2 minutes")
     for i in ("checklist-donnees", "checklist-voix", "checklist-jouet"):
         blocs += fiche_checklist(par_id[i], rc, FL, CFG)
     blocs += f'<div data-bloc>{KT.lien_kit(sys.modules[__name__], rc, FL, "papiers", "gratuit", "Envie d un kit complet ?".replace("d un", "d" + chr(39) + "un"))}</div>'
@@ -729,7 +754,8 @@ def fabrique(R, o_):
         for ids in off.values():
             utiles += [i for i in ids if i not in utiles]
         profils[lettre] = {"cle": p["cle"], "nom": p["nom"], "texte": typo(p["texte"]), "ct": typo(p["conseils_titre"]),
-                           "conseils": [typo(c) for c in p["conseils"]], "action": typo(p["action"]), "offres": off}
+                           "conseils": [typo(c) for c in p["conseils"]], "action": typo(p["action"]), "offres": off,
+                           "reflexe": next({"nom": typo(x["nom"]), "t": typo(x["t"])} for x in V.METHODE["reflexes"] if x["id"] == p["reflexe"])}
     donnees = {"questions": [{"q": typo(q["q"]), "r": [[typo(t), v] for t, v in q["r"]]} for q in QUIZ["questions"]],
                "profils": profils, "accroches": {i: par_id[i].get("accroche_quiz") for i in utiles if par_id[i].get("accroche_quiz")}}
     for i, a in donnees["accroches"].items():
@@ -745,9 +771,9 @@ def fabrique(R, o_):
     secret = "Tes réponses restent dans ton navigateur. Seuls ton profil et ton couloir partent avec ton prénom et ton email." \
         if CFG.get("FORM_ENDPOINT") else "Tes réponses ne quittent pas ton navigateur."
     css_q = open(R + "/_sources/quiz.css", encoding="utf-8").read()
-    ecris("/quiz/", "Quel est ton profil face à l'IA ? · le quiz d'Isaxio Lab", par_id["quiz"]["promesse"], f'''
+    ecris("/quiz/", "Quel est ton profil face à l'IA ? · le diagnostic gratuit d'Isaxio Lab", par_id["quiz"]["promesse"], f'''
   <section class="page o-couv quiz" id="quiz">
-    <h1 class="vh">Quiz : {T(QUIZ["titre"])}</h1>
+    <h1 class="vh">Diagnostic IA gratuit : {T(QUIZ["titre"])}</h1>
     <div id="q-intro">
       <p class="etq">Diagnostic gratuit · 8 questions · 2 minutes</p>
       <p class="titre" aria-hidden="true">Quel est ton profil <mark class="sl">face à l'IA</mark>{NBSP}?</p>
@@ -758,7 +784,7 @@ def fabrique(R, o_):
       </div>
       <div class="actions"><button class="btn rouge" type="button" id="q-go" data-umami-event="quiz-commencer">Je commence le diagnostic {FL}</button></div>
       <p class="note" style="margin-top:18px">Tes réponses ne quittent pas ton navigateur.</p>
-      <noscript><p class="chapo" style="margin-top:18px">Ce quiz a besoin de JavaScript. Sans lui, va voir <a href="{rc}gratuit/">les ressources gratuites</a>.</p></noscript>
+      <noscript><p class="chapo" style="margin-top:18px">Ce diagnostic a besoin de JavaScript. Sans lui, va voir <a href="{rc}gratuit/">les ressources gratuites</a>.</p></noscript>
     </div>
     <form id="q-jeu" hidden>
       <div class="q-tete">
@@ -787,13 +813,15 @@ def fabrique(R, o_):
       <p class="chapo" id="r-texte"></p>
       <div class="r-grille">
         <div>
+          <h3 class="r-h">{T("Le réflexe à travailler en premier")}</h3>
+          <div class="r-reflexe"><b id="r-reflexe"></b><p id="r-reflexe-t"></p></div>
           <h3 class="r-h" id="r-ct"></h3>
           <ol class="o-pas num" id="r-conseils"></ol>
           <h3 class="r-h">Ta première action cette semaine</h3>
           <p class="q-action"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span id="r-action"></span></p>
         </div>
         <div>
-          <h3 class="r-h">Par où commencer</h3>
+          <h3 class="r-h">{T("Ta prochaine étape")}</h3>
           <div id="r-offre"></div>
           <div id="r-kit"></div>
           <p class="r-toutes"><a href="{rc}#formules" data-umami-event="quiz-toutes-formules">Voir toutes les formules</a></p>
@@ -816,16 +844,31 @@ def fabrique(R, o_):
         <div class="boite r-boite">
           <h3 class="r-h" style="margin-top:0">Partage ton profil</h3>
           <img id="r-img" alt="" width="1080" height="1350" loading="lazy">
-          <p class="r-liens"><a id="r-dl" download data-umami-event="quiz-image">Télécharger mon image</a> · <button class="lien" type="button" id="r-copie" data-umami-event="quiz-copie">Copier le lien du quiz</button></p>
+          <p class="r-liens"><a id="r-dl" download data-umami-event="quiz-image">Télécharger mon image</a> · <button class="lien" type="button" id="r-copie" data-umami-event="quiz-copie">Copier le lien du diagnostic</button></p>
           <p class="note" id="r-copie-ok" role="status" style="margin-top:10px"></p>
         </div>
       </div>
-      <p class="r-liens"><button class="lien" type="button" id="q-refaire">Refaire le quiz</button> · <a href="{rc}gratuit/">Toutes les ressources gratuites</a></p>
+      <p class="r-liens"><button class="lien" type="button" id="q-refaire">Refaire le diagnostic</button> · <a href="{rc}gratuit/">Toutes les ressources gratuites</a></p>
     </div>
   </section>
   {gabarits}
   <script type="application/json" id="q-donnees">{json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")}</script>''',
           css=css_q, scripts=f'<script src="quiz.js"></script>\n')
+
+    # /atelier/ : le rendez-vous gratuit du mois. Brouillon (lié nulle part) tant que statut = draft dans offres.json
+    at = par_id["atelier-gratuit"]
+    quand = (f'{date_fr(at["session"]["date"]).capitalize()} à {int(at["session"]["date"][11:13])} h' if at["session"].get("date") else "")
+    form_at = formulaire(CFG, rc, FL, "atelier", "Je m'inscris" if quand else "Préviens-moi de la date",
+                         "C'est noté, {prenom}. " + ("Je t'envoie le lien de la visio avant l'atelier." if quand else "Je t'écris dès que la date est fixée."), sans="Écris-moi en privé pour t'inscrire.")
+    ecris("/atelier/", "L'atelier gratuit, en direct · Isaxio Lab", at["promesse"], f'''
+  <section class="page o-couv" data-bloc>
+    {V.etiquette(typo("Gratuit · en direct · " + str(at["session"]["duree_min"]) + " minutes"))}
+    <h1 class="titre" data-m>{V.surligne(typo(at["titre_surligne"]))}</h1>
+    <p class="chapo" data-m>{T(at["sous_titre"])}</p>
+    <p class="phrase" data-m style="margin-top:22px">{T(quand or "La date arrive bientôt.")}</p>
+    <div class="actions" data-m><a class="btn rouge" href="#inscription" data-umami-event="atelier-haut">{T("Je m'inscris" if quand else "Préviens-moi de la date")} {FL}</a></div>
+  </section>''' + section("Au programme", at["format"], T(at["deroule_titre"]), deroule(at)) + V.methode(typo) +
+          section("Gratuit", "", T("Garde ta place" if quand else "Sois prévenu en premier"), form_at, "inscription") + section("Tes questions", "", T("Avant de t'inscrire"), bloc_faq(at)))
 
     import tunnel
     pages.update(tunnel.fabrique(R, sys.modules[__name__], ecris, par_id, CFG, PRIX, FL, rc))

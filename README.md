@@ -80,3 +80,11 @@ Le formulaire commun (`catalogue.js`) envoie en JSON vers `FORM_ENDPOINT` : `sou
 - TikTok : `https://lab.isaxio.com/?utm_source=tiktok`
 
 Pour une page thème, même principe : `https://lab.isaxio.com/voix-clonee/?utm_source=instagram&utm_campaign=voix-clonee`.
+
+## Méthode, diagnostic et parcours (26/12/2026)
+
+- **La méthode des 3 réflexes** (demander, vérifier, protéger) : textes dans `_content/methode.json`, affichés sur l'accueil, le cours, le programme, le coaching et l'atelier. Dans `quiz.json`, `reflexe` dit lequel travailler en premier selon le profil.
+- **Diagnostic** : un seul libellé, `BOUTON_DIAG` dans `catalogue.py`. L'appel principal reste le cours, le diagnostic est le bouton secondaire.
+- **Parcours en 4 pas** sur l'accueil : `parcours()` dans `catalogue.py`.
+- **Règle des 48 h** : `REPORT` dans `vente.py`, seulement pour le cours et les coachings (`REPORTABLES`), comme dans l'article 4 des CGV.
+- **Atelier gratuit** (`/atelier/`) : brouillon, lié nulle part. Pour l'ouvrir : remplir `session.date` et passer `statut` à `live` dans `offres.json`, redéployer le Worker, relancer `construire.py`.

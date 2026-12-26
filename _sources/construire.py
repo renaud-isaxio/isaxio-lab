@@ -23,7 +23,7 @@ def tete(racine, menu, marque_lien):
                f'<div class="page menu-bas"><a class="btn clair" href="{racine}ia-au-quotidien/#resa" data-umami-event="menu-mobile-cours">Je choisis mon mercredi <span aria-hidden="true">→</span></a></div></div>')
     return V.bandeau(racine, DATES) + f'''<header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="{marque_lien}">Isaxio Lab</a><nav aria-label="Menu">{liens}</nav><button class="menu-b" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-p">{trois}</button></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header>{panneau}<script src="{racine}menu-mobile.js"></script>'''
 def pied(racine):
-    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine or './'}">Accueil</a><a href="{racine}kits/">Les kits</a><a href="{racine}kits/retrouver/">Retrouver mes kits</a><a href="{racine}gratuit/">Gratuit</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="{racine}programme/">Le programme 4 semaines</a><a href="{racine}cercle/" data-umami-event="pied-cercle">Le Cercle</a><a href="https://isaxiolab.substack.com/" target="_blank" rel="noopener" data-umami-event="pied-substack">La lettre du jeudi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="{racine}cgv/">CGV</a></nav></div></footer>''' + V.script_dates(REGLES_DATES) + f'<script defer src="{racine}vente.js"></script>'
+    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine or './'}">Accueil</a><a href="{racine}quiz/">Le diagnostic gratuit</a><a href="{racine}kits/">Les kits</a><a href="{racine}kits/retrouver/">Retrouver mes kits</a><a href="{racine}gratuit/">Gratuit</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="{racine}programme/">Le programme 4 semaines</a><a href="{racine}cercle/" data-umami-event="pied-cercle">Le Cercle</a><a href="https://isaxiolab.substack.com/" target="_blank" rel="noopener" data-umami-event="pied-substack">La lettre du jeudi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="{racine}cgv/">CGV</a></nav></div></footer>''' + V.script_dates(REGLES_DATES) + f'<script defer src="{racine}vente.js"></script>'
 def haut(racine, titre, desc, url, css, extra=""):
     return f'''<!doctype html>
 <html lang="fr">
@@ -239,7 +239,7 @@ _ISO0 = _D0.isoformat() if _D0 else ""
 _LIEN_C = _P["cours-mercredi"].get("lien_stripe")
 def CTA(evt):
     return K.CTA_COURS("", evt)
-BTN_QUIZ = '<a class="lien-sec" href="quiz/" data-umami-event="{}-quiz">Pas sûr ? Fais le diagnostic gratuit, 2 minutes</a>'
+BTN_QUIZ = f'<a class="btn clair" href="quiz/" data-umami-event="{{}}-quiz">{K.T(K.BOUTON_DIAG)}</a>'
 ANCRES = ('<nav class="ancres" aria-label="Aller à" data-m><a href="#sauras" data-umami-event="ancre-cote">Ne passe pas à côté</a>'
           '<a href="#gratuit" data-umami-event="ancre-peur">N\'en aie plus peur</a><a href="#formules" data-umami-event="ancre-main">Prends-la en main</a></nav>')
 SIMU = re.sub(r'<a class="btn rouge" href="ia-au-quotidien/#resa" data-umami-event="simulateur-cours">.*?</a>', lambda m: CTA("simulateur"), V.simulateur_temps("", FL), flags=re.S)
@@ -254,9 +254,9 @@ tete("", K.menu(""), "./") + f'''
       <div>
         {V.etiquette("Coaching IA · cours, programme et coaching")}
         <h1 data-m>Ne passe pas à côté de l'IA. <mark class="sl">Prends-la en main.</mark></h1>
-        <p class="chapo" data-m>{K.T("Plus de peur, plus de jargon. En une heure, tu comprends comment ça marche. Ensuite, tu t'en sers tous les jours, pour toi, ta famille et ton travail.")}</p>
-        <div class="actions" data-m>{CTA("hero")}</div>
-        {BTN_QUIZ.format("hero")}
+        <p class="chapo" data-m>{K.T("Plus de peur, plus de jargon. En une heure, tu prends les 3 réflexes : demander, vérifier, protéger. Ensuite, tu t'en sers tous les jours, pour toi, ta famille et ton travail.")}</p>
+        <div class="actions" data-m>{CTA("hero")}{BTN_QUIZ.format("hero")}</div>
+        {V.report(K.typo)}
         <p class="preuve" data-m>{K.T(V.PREUVE)}</p>
         {ANCRES}
       </div>
@@ -285,6 +285,7 @@ tete("", K.menu(""), "./") + f'''
     <div class="paires" data-m>{paires}</div>
     <p class="bu-note" data-m style="margin-top:16px">Situations types, pas des témoignages.</p>
   </section>
+{V.methode(K.typo)}
 
   <section class="page bloc" id="sauras" data-bloc>
     {V.etiquette("Après ton premier cours")}
@@ -331,8 +332,8 @@ tete("", K.menu(""), "./") + f'''
     <h2 class="t2" data-m style="margin-bottom:clamp(20px,3vw,36px)">Avant de <mark class="sl">te lancer</mark></h2>
     <div class="faq">{faq_acc}</div>
   </section>
-{V.cloture("Dans un an, tu seras content [d'avoir commencé aujourd'hui].", K.T("Une heure en visio, en petit groupe. Tu repars en sachant t'en servir seul."), CTA("cloture"), ident="contact",
-    plus=BTN_QUIZ.format("cloture") + f'<p class="petit" data-m>Une question{K.NBSP}? Écris-moi en privé à <a href="{K.ecrire(CFG, "Une question")}" data-umami-event="accueil-email">{CFG["EMAIL"]}</a>.</p>')}
+{V.cloture("Dans un an, tu seras content [d'avoir commencé aujourd'hui].", K.T("Une heure en visio, en petit groupe. Tu repars en sachant t'en servir seul."), CTA("cloture") + BTN_QUIZ.format("cloture"), ident="contact",
+    plus=V.report(K.typo) + f'<p class="petit" data-m>Une question{K.NBSP}? Écris-moi en privé à <a href="{K.ecrire(CFG, "Une question")}" data-umami-event="accueil-email">{CFG["EMAIL"]}</a>.</p>')}
 </main>
 {V.barre_mobile(f'<span data-prochain-court>{V.court(DATES[0]) if DATES else ""}</span>, 12{K.NBSP}h, en visio' + (f' · {K.T(_pc)}' if _pc else ''), (f"{_LIEN_C}?client_reference_id=mercredi-{_ISO0}" if _LIEN_C and _D0 else "ia-au-quotidien/#resa"), "Je réserve", "accueil-barre").replace('class="btn rouge"', f'class="btn rouge" data-resa-date="{_ISO0}"', 1)}
 ''' + pied("") + '<script src="lab.js"></script>\n<script src="catalogue.js"></script>\n</body>\n</html>\n'
@@ -363,6 +364,9 @@ if _c.get("lien_stripe"):
     cours = re.sub(r"var LIEN_STRIPE='[^']*'", "var LIEN_STRIPE='" + _c["lien_stripe"] + "'", cours)
     cours = re.sub(r"(Réserver · |<b>)\d+&#8239;€", lambda m: m.group(1) + str(_c["prix"]) + "&#8239;€", cours)
     cours = re.sub(r"(Pour les débutants\. )\d+&nbsp;€", lambda m: m.group(1) + str(_c["prix"]) + "&nbsp;€", cours)
+# la méthode, et la règle des 48 h sous le bouton de réservation (brief du 26/12/2026) : textes de methode.json et des CGV
+cours = emplacement(cours, "methode", f'<p class="lab">{K.T(V.METHODE["nom"])}</p><ol>' + "".join(f'<li><b>{K.T(x["nom"])}</b> {K.T(x["t"])}</li>' for x in V.METHODE["reflexes"]) + "</ol>")
+cours = emplacement(cours, "report", f'<p class="report">{K.T(V.REPORT)}</p>')
 # /confidentialite/ renvoie vers la partie données personnelles des mentions légales : une ancre, sans toucher au texte
 _ml = R + '/ia-au-quotidien/mentions-legales/index.html'
 _m = open(_ml, encoding='utf-8').read()
@@ -376,7 +380,7 @@ if "var PREMIER_COURS=" not in cours:
     cours = cours.replace("var LIMITE_JOUR_MEME=", "var PREMIER_COURS='';\n  var LIMITE_JOUR_MEME=", 1)
     cours = cours.replace("if(DATES_FERMEES.indexOf(iso(d))<0)dates.push", "if(DATES_FERMEES.indexOf(iso(d))<0&&iso(d)>=PREMIER_COURS)dates.push", 1)
 # « Tu hésites encore ? » : quiz ou lettre, juste avant le pied de page (brief du 24/12/2026)
-cours = emplacement(cours, "hesite", f'<p class="hesite">Tu hésites encore&nbsp;? <a href="../quiz/" data-umami-event="ia-quotidien-quiz">Fais le quiz gratuit (2&nbsp;min)</a>, <a href="../kits/" data-umami-event="ia-quotidien-kits">avance seul avec un kit</a> ou <a href="{K.KT.LAB_LETTRE}cours" target="_blank" rel="noopener" data-umami-event="ia-quotidien-lettre">reçois la lettre du jeudi</a>.</p>')
+cours = emplacement(cours, "hesite", f'<p class="hesite">Tu hésites encore&nbsp;? <a href="../quiz/" data-umami-event="ia-quotidien-quiz">Fais ton diagnostic IA gratuit (2&nbsp;min)</a>, <a href="../kits/" data-umami-event="ia-quotidien-kits">avance seul avec un kit</a> ou <a href="{K.KT.LAB_LETTRE}cours" target="_blank" rel="noopener" data-umami-event="ia-quotidien-lettre">reçois la lettre du jeudi</a>.</p>')
 cours = re.sub(r"var PREMIER_COURS='[^']*';", f"var PREMIER_COURS='{_debut}';", cours)
 open(R + '/ia-au-quotidien/index.html', 'w', encoding='utf-8').write(cours)
 

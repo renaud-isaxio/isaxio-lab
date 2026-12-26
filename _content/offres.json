@@ -9,7 +9,7 @@
    "statut": "live",
    "page": "/quiz/",
    "nom": "Quel est ton profil face à l'IA ?",
-   "nom_carte": "Le quiz",
+   "nom_carte": "Le diagnostic IA",
    "promesse": "En 2 minutes, savoir où tu en es avec l'IA et par quoi commencer.",
    "sous_titre": "8 questions, 2 minutes, aucun piège.",
    "format": "8 questions, 2 minutes",
@@ -20,7 +20,7 @@
    "afficher_prix": false,
    "cta": {
     "type": "page",
-    "label": "Faire le quiz",
+    "label": "Fais ton diagnostic",
     "url": "/quiz/"
    },
    "cta_paiement": {
@@ -241,7 +241,7 @@
    "faq": [],
    "badge": "Pour commencer",
    "recois_carte": "Une heure en direct et tes questions dans le chat.",
-   "en_avant": false,
+   "en_avant": true,
    "prix": 29,
    "prix_actuel_affiche": 20,
    "lien_stripe": "https://buy.stripe.com/bJeeVfeB0fNP7eygi17wA06",
@@ -277,7 +277,7 @@
    "rubrique": "En petit groupe",
    "promesse": "Un petit groupe, un live par semaine, et des exercices sur tes vrais dossiers. À la fin, tu t'en sers tous les jours, sans y penser.",
    "format": "4 semaines · 4 lives de 75 min en petit groupe",
-   "en_avant": true,
+   "en_avant": false,
    "badge": "Le plus complet",
    "titre_carte": "En 4 semaines, l'IA fait partie de ta vie",
    "phrase_carte": "Un petit groupe, un live par semaine, et des exercices sur tes vrais dossiers. À la fin, tu t'en sers tous les jours, sans y penser.",
@@ -1366,6 +1366,59 @@
    },
    "prix": null,
    "prix_actuel_affiche": null
+  },
+  {
+   "id": "atelier-gratuit",
+   "type": "ressource",
+   "couloir": "commun",
+   "statut": "draft",
+   "_statut": "draft : page construite, liée nulle part. Pour ouvrir : session.date (AAAA-MM-JJTHH:MM), statut live, Worker redéployé (source atelier), puis construire.py",
+   "page": "/atelier/",
+   "nom": "L'atelier gratuit",
+   "nom_carte": "L'atelier gratuit, en direct",
+   "titre_surligne": "Fais répondre l'IA [à un courrier compliqué]",
+   "promesse": "45 minutes en direct pour voir l'IA répondre à un courrier compliqué, et poser tes questions.",
+   "sous_titre": "45 minutes en direct avec moi, en visio. Je prends un vrai modèle de courrier, on y répond ensemble avec l'IA, et tu poses tes questions.",
+   "format": "45 minutes en visio, gratuit",
+   "session": {
+    "date": "",
+    "duree_min": 45
+   },
+   "deroule_titre": "45 minutes, trois temps",
+   "deroule": [
+    {
+     "duree": "10 min",
+     "t": "Les 3 réflexes : demander, vérifier, protéger."
+    },
+    {
+     "duree": "20 min",
+     "t": "La démonstration en direct : un courrier compliqué, une réponse claire, et ce que je corrige."
+    },
+    {
+     "duree": "15 min",
+     "t": "Tes questions."
+    }
+   ],
+   "afficher_prix": false,
+   "cta": {
+    "type": "page",
+    "label": "Je m'inscris",
+    "url": "/atelier/"
+   },
+   "cta_paiement": {
+    "label": "",
+    "url": ""
+   },
+   "faq": [
+    {
+     "q": "C'est vraiment gratuit ?",
+     "r": "Oui. À la fin, je te dis en deux mots comment continuer si tu en as envie. Rien d'obligatoire."
+    },
+    {
+     "q": "Il faut déjà savoir s'en servir ?",
+     "r": "Non. Tu peux juste regarder."
+    }
+   ]
   }
  ],
  "_lisez_moi_prix": "Règle d'or des prix (brief du 22/12/2026) : tant que lien_stripe est vide, le site affiche prix_actuel_affiche (le prix du lien de paiement en place, ou rien). Le jour où Renaud donne le nouveau lien Stripe d'une offre, on le colle dans lien_stripe : le site affiche alors prix et le bouton paie directement. Une valeur par offre. Pour le cours, lien_stripe remplace aussi le lien de la page du cours (ia-au-quotidien). afficher_prix à false = « On en parle d'abord » (parcours et atelier : accord de Karim)."

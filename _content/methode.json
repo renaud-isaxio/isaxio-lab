@@ -1,0 +1,11 @@
+{
+ "_lisez_moi": "La méthode d'Isaxio Lab : trois réflexes, dans l'ordre. Affichée sur l'accueil, le cours, le programme, le coaching et dans le résultat du diagnostic (champ reflexe de quiz.json). Changer un texte ici le change partout.",
+ "nom": "La méthode des 3 réflexes",
+ "titre": "Trois réflexes, [et tu gardes la main]",
+ "phrase": "Les outils changent tous les mois. Ces trois réflexes restent, avec ChatGPT comme avec les autres. C'est ce que je t'apprends dans tous mes cours.",
+ "reflexes": [
+  {"id": "demander", "nom": "Demander", "t": "Tu lui donnes du contexte : qui tu es, pour qui c'est, ce que tu veux obtenir.", "ex": "« Écris à mon propriétaire. Le chauffage est en panne depuis lundi. Reste poli, mais ferme. »"},
+  {"id": "verifier", "nom": "Vérifier", "t": "Elle se trompe sans te prévenir. Un chiffre, une date, un nom : tu contrôles avant de t'en servir.", "ex": "Elle te donne une date limite ? Tu la cherches sur le courrier ou sur le site officiel."},
+  {"id": "proteger", "nom": "Protéger", "t": "Tes mots de passe, ta santé, tes numéros de carte : tu ne les donnes jamais à une IA.", "ex": "Avant de coller un courrier, tu enlèves ton nom, ton adresse et tes numéros."}
+ ]
+}

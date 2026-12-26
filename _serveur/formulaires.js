@@ -7,7 +7,7 @@
 
 const ORIGINE = 'https://lab.isaxio.com';
 const SITE = 'https://lab.isaxio.com/media/ressources/';
-const SOURCES = ['quiz', 'kits', 'kits-fiche', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte', 'cercle'];
+const SOURCES = ['quiz', 'kits', 'kits-fiche', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte', 'cercle', 'atelier'];
 const FORMULES = { essentiel: 'Essentiel', pro: 'Pro' }; // le Cercle Isaxio (liste d'attente des membres fondateurs)
 const PROFILS = { inquiet: "L'inquiet", curieux: 'Le curieux', deborde: 'Le débordé', accro: "L'accro" };
 const KITS = { parents: 'Protéger tes parents', entretien: 'CV, LinkedIn et entretien sans mentir', mails: 'Boîte mail zen', artisans: "L'IA pour les artisans et le bâtiment",
@@ -31,6 +31,7 @@ function ressource(d) {
     case 'gratuit-voix': return { lien: SITE + 'checklist-voix.pdf', nom: 'les 5 réflexes contre la voix clonée' };
     case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
     case 'gratuit-charte': return { lien: SITE + 'charte-ia-equipe-modele.pdf', nom: "le modèle de charte d'équipe" };
+    case 'atelier': return { lien: 'https://lab.isaxio.com/atelier/', nom: "ta place sur la liste de l'atelier gratuit" };
     case 'cercle': return { lien: 'https://lab.isaxio.com/cercle/', nom: 'ta place sur la liste des membres fondateurs du Cercle Isaxio (' + (FORMULES[d.formule] || 'formule à choisir') + ')' };
     case 'kits-fiche': return { lien: 'https://lab.isaxio.com/kits/fiche-offerte/', nom: 'ta fiche gratuite « Écrire un mail délicat »' };
     case 'kits': return { lien: 'https://lab.isaxio.com/kits/', nom: KITS[d.kit] ? 'ta place sur la liste d\'attente du kit « ' + KITS[d.kit] + ' »' : 'ta place sur la liste d\'attente des kits' };

@@ -115,6 +115,10 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;t
 .garantie{margin-top:14px;display:flex;gap:10px;align-items:flex-start;border:2.5px solid var(--ink);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.4;font-weight:560}
 .garantie svg{flex:none;width:24px;height:24px;color:var(--red2)}
 .garantie b{font-weight:850}
+.report{margin-top:12px;font-size:15px;line-height:1.4;font-weight:650;text-align:center}
+.methode{margin-top:34px;border:3px solid var(--ink);border-radius:14px;background:var(--card);padding:20px 22px 8px}
+.methode ol{list-style:none;padding:0;margin-top:6px}.methode li{padding:12px 0;font-size:18px;line-height:1.4}.methode li+li{border-top:2px solid var(--ink)}
+.methode li b{display:block;font-weight:850;font-stretch:84%;font-size:24px;line-height:1.1}
 .voir-prog{margin:14px 0 0;font-weight:800;font-size:15px}.voir-prog a{color:inherit}
 .cta-sauras{display:inline-block;margin-top:20px;font-weight:800;color:var(--red2)}
 .q{margin-top:22px;padding-top:16px;border-top:2px solid var(--ink);font-size:15px;color:var(--g1);font-weight:560;text-align:center}
@@ -174,6 +178,7 @@ body.avec-barre{padding-bottom:84px}}
         <li class="alerte"><span class="pt">Repérer ses erreurs et les arnaques, savoir quand ne pas lui faire confiance</span></li>
       </ol>
     </div>
+    <div class="methode"><!--methode--><p class="lab">La méthode des 3 réflexes</p><ol><li><b>Demander</b> Tu lui donnes du contexte : qui tu es, pour qui c'est, ce que tu veux obtenir.</li><li><b>Vérifier</b> Elle se trompe sans te prévenir. Un chiffre, une date, un nom : tu contrôles avant de t'en servir.</li><li><b>Protéger</b> Tes mots de passe, ta santé, tes numéros de carte : tu ne les donnes jamais à une IA.</li></ol><!--/methode--></div>
     <div class="axio">
       <img src="../media/axio-telephone.webp" alt="" width="120" loading="lazy">
       <p class="bulle">Tu n'as jamais utilisé l'IA ? Parfait, ce cours est fait pour toi. On part de zéro, ensemble.</p>
@@ -232,6 +237,7 @@ body.avec-barre{padding-bottom:84px}}
     <div class="total" aria-live="polite"><b>29&#8239;€</b><span>pour une séance</span></div>
     <a class="btn" id="reserver" href="#" aria-disabled="true" data-umami-event="ia-quotidien-reserver">Choisis d'abord un mercredi</a>
     <p class="sur">Paiement sécurisé par Stripe : carte bancaire ou Apple Pay. En réservant, tu acceptes les <a href="../cgv/">conditions générales de vente</a>.</p>
+    <!--report--><p class="report">Un empêchement ? Préviens-moi au moins 48 h avant : je reporte ta place ou je te rembourse.</p><!--/report-->
     <!--garantie--><!--/garantie-->
     <!--programme--><p class="voir-prog"><a href="../programme/" data-umami-event="ia-quotidien-programme">Voir le programme 4 semaines <span aria-hidden="true">→</span></a></p><!--/programme-->
     <p class="q">Une question ? Écris-moi en privé : <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Le%20cours%20du%20mercredi">renaud@isaxio.com</a></p>
@@ -248,7 +254,7 @@ body.avec-barre{padding-bottom:84px}}
     <h2 id="pro-titre">Tu diriges une petite entreprise ?</h2>
     <p>Avec Karim, on accompagne aussi les dirigeants et leurs équipes. <a href="mailto:renaud@isaxio.com?subject=Isaxio%20Lab%20%C2%B7%20Pour%20mon%20entreprise" data-umami-event="ia-quotidien-dirigeants">Écris-moi en privé</a>, on en parle.</p>
   </section>
-  <!--hesite--><p class="hesite">Tu hésites encore&nbsp;? <a href="../quiz/" data-umami-event="ia-quotidien-quiz">Fais le quiz gratuit (2&nbsp;min)</a>, <a href="../kits/" data-umami-event="ia-quotidien-kits">avance seul avec un kit</a> ou <a href="https://isaxiolab.substack.com/subscribe?utm_source=lab&amp;utm_medium=cours" target="_blank" rel="noopener" data-umami-event="ia-quotidien-lettre">reçois la lettre du jeudi</a>.</p><!--/hesite-->
+  <!--hesite--><p class="hesite">Tu hésites encore&nbsp;? <a href="../quiz/" data-umami-event="ia-quotidien-quiz">Fais ton diagnostic IA gratuit (2&nbsp;min)</a>, <a href="../kits/" data-umami-event="ia-quotidien-kits">avance seul avec un kit</a> ou <a href="https://isaxiolab.substack.com/subscribe?utm_source=lab&amp;utm_medium=cours" target="_blank" rel="noopener" data-umami-event="ia-quotidien-lettre">reçois la lettre du jeudi</a>.</p><!--/hesite-->
   <footer class="legal"><span>Bertrand Conseil</span><a href="../cgv/">Conditions générales de vente</a><a href="mentions-legales/">Mentions légales et données personnelles</a></footer>
 </main>
 

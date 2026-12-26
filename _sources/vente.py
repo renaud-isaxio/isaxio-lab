@@ -157,6 +157,31 @@ def sauras(items):
     return f'<ul class="sauras{" s8" if len(items) == 8 else ""}">{cartes}</ul>'
 
 
+REPORT = "Un empêchement ? Préviens-moi au moins 48 h avant : je reporte ta place ou je te rembourse."   # la règle des CGV (article 4), cours et coaching seulement
+METHODE = {}   # _content/methode.json (rempli par catalogue.charge)
+
+
+def report(typo, cls=""):
+    return f'<p class="report{(" " + cls) if cls else ""}" data-m>{icone("calendar-check")}<span>{esc(typo(REPORT))}</span></p>'
+
+
+def reflexes(typo):
+    """Les trois réflexes de la méthode, en trois cartes numérotées."""
+    return '<ol class="reflexes">' + "".join(
+        f'<li class="boite" data-m><span class="rx-n" aria-hidden="true">{k}</span><h3>{esc(typo(x["nom"]))}</h3><p>{esc(typo(x["t"]))}</p><p class="rx-ex"><b>Exemple</b>{esc(typo(x["ex"]))}</p></li>'
+        for k, x in enumerate(METHODE["reflexes"], 1)) + "</ol>"
+
+
+def methode(typo, suite=""):
+    return f'''
+  <section class="page bloc" id="methode" data-bloc>
+    {etiquette(METHODE["nom"])}
+    <h2 class="t2" data-m>{surligne(typo(METHODE["titre"]))}</h2>
+    <p class="chapo" data-m style="margin-top:18px">{esc(typo(METHODE["phrase"]))}</p>
+    {reflexes(typo)}{suite}
+  </section>'''
+
+
 def garantie(cfg, cls=""):
     """Le bloc « Satisfait ou remboursé », seulement si Renaud a écrit « garantie validée » (GARANTIE vaut true)."""
     if not cfg.get("GARANTIE"):

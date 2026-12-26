@@ -20,7 +20,7 @@ async function joue(p, rep, clavier) {
     await p.waitForSelector('#q-res:not([hidden])');
   }
   return p.evaluate(() => ({ nom: document.getElementById('r-nom').textContent, profil: document.getElementById('q-res').dataset.profil,
-    offre: document.querySelector('#r-offre .nom-o')?.textContent.replace(/\u00a0/g, ' '), cartes: document.querySelectorAll('#q-res .carte').length, toutes: !!document.querySelector('.r-toutes a[href$="#formules"]'), rouges: document.querySelectorAll('#q-res .btn.rouge').length,
+    offre: document.querySelector('#r-offre .nom-o')?.textContent.replace(/\u00a0/g, ' '), cartes: document.querySelectorAll('#q-res .carte').length, toutes: !!document.querySelector('.r-toutes a[href$="#formules"]'), rouges: document.querySelectorAll('#q-res .btn.rouge').length, reflexe: document.getElementById('r-reflexe').textContent,
     kit: document.querySelector('#r-kit a')?.getAttribute('href') || '', acc: document.querySelector('#r-offre .acc')?.textContent, img: document.getElementById('r-img').getAttribute('src'), prix: document.getElementById('q-res').innerText.match(/\d+\s?€/g) }));
 }
 const PORTES = [], FORMS = [];
@@ -34,7 +34,7 @@ const att = { toi: ['Le coaching individuel', 'Le cours du mercredi midi', 'Le c
               entreprise: ['Le scan IA de ta journée', 'Le scan IA de ta journée', 'Le scan IA de ta journée', 'Le parcours dirigeant'] };
 for (const [c, i8] of [['toi', 0], ['entreprise', 2], ['equipe', 3]]) for (const k of [0, 1, 2, 3]) {
   const r = await joue(p, [k, k, k, k, k, k, k, i8]); const voulu = att[c === 'toi' ? 'toi' : 'entreprise'][k];
-  dis(r.profil === ['inquiet', 'curieux', 'deborde', 'accro'][k] && r.offre === voulu && r.cartes === 1 && r.toutes && r.rouges === 1 && (c === 'toi' ? /kits\/[a-z-]+\/$/ : /kits\/#attente$/).test(r.kit),
+  dis(r.profil === ['inquiet', 'curieux', 'deborde', 'accro'][k] && r.offre === voulu && r.cartes === 1 && r.toutes && r.rouges === 1 && r.reflexe === ['Protéger', 'Demander', 'Demander', 'Vérifier'][k] && (c === 'toi' ? /kits\/[a-z-]+\/$/ : /kits\/#attente$/).test(r.kit),
       `${r.nom}, ${c} → ${r.offre} (${r.cartes} carte, ${r.rouges} bouton principal, kit ${r.kit}) · « ${r.acc || ''} » · prix visibles : ${r.prix}`);
 }
 dis(PORTES.length === 1 && PORTES[0] === true && FORMS.length === 1 && FORMS[0].source === 'quiz' && FORMS[0].consentement === 'oui' && FORMS[0].profil === 'inquiet' && FORMS[0].prenom === 'Test',

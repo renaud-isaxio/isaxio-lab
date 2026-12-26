@@ -75,7 +75,7 @@ def fabrique(R, K, ecris, par_id, CFG, PRIX, FL, rc):
       <a class="lien-fort" data-m href="{rc}cercle/" data-umami-event="programme-cercle">{T("Découvrir le Cercle")} {FL}</a></div>
     </div>
   </section>'''
-    corps = (K.couverture(o, **kw, second=question, preuve=o["preuve"]) + K.bloc_sauras(o)
+    corps = (K.couverture(o, **kw, second=question, preuve=o["preuve"]) + V.methode(typo) + K.bloc_sauras(o)
              + K.section(o["deroule_rub"], o["format"], T(o["deroule_titre"]), K.deroule(o, num=False)) + dates + recois
              + f'''
   <section class="page bloc" data-bloc>

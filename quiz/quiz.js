@@ -63,6 +63,7 @@
     $('r-nom').textContent = P.nom;
     $('r-texte').textContent = P.texte;
     $('r-ct').textContent = P.ct;
+    $('r-reflexe').textContent = P.reflexe.nom; $('r-reflexe-t').textContent = P.reflexe.t;   // un des trois réflexes de la méthode
     var ol = $('r-conseils'); ol.textContent = '';
     P.conseils.forEach(function (c, i) {
       var li = document.createElement('li'), s = document.createElement('span'), d = document.createElement('div');
