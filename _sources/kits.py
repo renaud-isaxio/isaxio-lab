@@ -1,7 +1,7 @@
 """La boutique de kits de lab.isaxio.com (brief du 24/12/2026) : /kits/, une page par kit, /kits/merci/, /kits/retrouver/, /kits/fiche-offerte/, /cgv/.
 Données de vente : _content/kits.json. Fiches lues gratuitement : _content/kits-fiches-offertes.json (fabriquées par 07 - Coaching/10 - Kits/sources/fabrique.py).
 Le contenu payant n'est jamais lu ici : il est servi par la fonction serveur (_serveur/espace.js)."""
-import json
+import datetime as dt, json
 import vente as V
 
 NB = " "
@@ -36,6 +36,18 @@ def prix(x):
     return str(x["prix"]) if x["prix"] else "{{PRIX}}"
 
 
+def lancement_actif(x):
+    """Prix de lancement réel : {"fin": dernier jour, "puis": prix ensuite}. Passé la date, controles.py exige le nouveau prix."""
+    l = x.get("lancement")
+    return l if l and dt.date.today().isoformat() <= l["fin"] else None
+
+
+def lancement(K, x, cls="lancement"):
+    """La phrase du prix de lancement. Le navigateur la retire aussi tout seul après la date (data-fin)."""
+    l = lancement_actif(x)
+    return f'<span class="{cls}" data-fin="{l["fin"]}">{K.T(f"Prix de lancement jusqu'au {K.date_fr(l['fin'])}, puis {l['puis']} €")}</span>' if l else ""
+
+
 def du_pack():
     return [k for k in D["kits"] if not k.get("hors_pack")]
 
@@ -67,12 +79,12 @@ def bloc_achat(K, x, evt):
     T = K.T
     if x["lien_stripe"] and x["prix"]:
         btn = (f'<a class="btn rouge" href="{K.A(x["lien_stripe"])}" data-achat data-kit-achat="{x["id"]}" data-prix="{x["prix"]}" aria-disabled="true" tabindex="-1">'
-               f'{T("Je le prends · " + str(x["prix"]) + " €")} {K.FLECHE}</a>')
+               f'{T("Je le prends · " + str(x["prix"]) + "\u00a0€")} {K.FLECHE}</a>')
     else:
         btn = f'<span class="btn rouge inactif" role="note" data-lien-manquant="{x["id"]}">Achat pas encore ouvert</span><!-- LIEN STRIPE À CRÉER APRÈS VALIDATION DU PRIX -->'
     cases = "".join(f'<label class="coche"><input type="checkbox" data-case> <span>{T(c)}</span></label>' for c in D["retractation"])
     return f'''<div class="boite o-prix achat" data-m data-retract>
-        <span class="gros">{prix(x)}{NB}€<small>TTC, une seule fois</small></span>
+        <span class="gros">{prix(x)}{NB}€<small>TTC, une seule fois{lancement(K, x)}</small></span>
         <div class="achat-d"><fieldset class="cases"><legend class="vh">Avant le paiement</legend>{cases}
         <label class="coche"><input type="checkbox" data-conseils> <span>{T(D["conseils"])}</span></label></fieldset>{btn}
         <p class="note" data-retract-aide>Coche les deux premières cases pour continuer. Paiement par Stripe, on ne voit jamais ta carte.</p></div>
@@ -141,7 +153,7 @@ def une_accueil(K, FL):
     """Tout en haut de l'accueil : le kit mis en avant. Jamais de prix barré : aucun prix plus élevé n'a été pratiqué."""
     return "".join(f'''<section class="page" aria-label="{K.A("Le kit à la une")}"><a class="une-k" href="{k["page"].lstrip("/")}" data-umami-event="accueil-une-{k["id"]}">
       <div><p class="badge">Nouveau kit</p><h2>{K.T(k["nom"])}</h2><p class="une-t">{K.T(f"{k['nb']} fiches prêtes à l'emploi pour tes papiers, ton budget, ta famille et ton travail. Accès immédiat.")}</p></div>
-      <div class="une-p"><p><b>{prix(k)}{NB}€</b><small>TTC, payé une seule fois</small></p><span class="btn">Je découvre le kit {FL}</span></div>
+      <div class="une-p"><p><b>{prix(k)}{NB}€</b><small>TTC, payé une seule fois</small></p>{lancement(K, k)}<span class="btn">Je découvre le kit {FL}</span></div>
     </a></section>''' for k in D["kits"] if k.get("accueil"))
 
 

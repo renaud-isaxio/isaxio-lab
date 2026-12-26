@@ -41,6 +41,7 @@
    "nom": "50 tâches que tu ne feras plus jamais à la main avec l'IA",
    "court": "50 tâches",
    "prix": 59,
+   "lancement": {"fin": "2027-01-31", "puis": 79},
    "accueil": true,
    "lien_stripe": "https://buy.stripe.com/00wdRbeB0bxzbuOe9T7wA0b",
    "nb": 50,

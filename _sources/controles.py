@@ -25,7 +25,7 @@ KT.charge(R)
 par_id = {o['id']: o for o in offres}
 AFFICHES = {re.sub(r'\D', '', K.prix_texte(o)) for o in offres if o['statut'] != 'draft' and K.prix_texte(o)}
 _kp = [k['prix'] for k in KT.du_pack()]
-KITS_PRIX = {str(x) for x in _kp + [k['prix'] for k in KT.D['kits'] if k['prix'] and k.get('hors_pack')] + [KT.D['pack']['prix'], sum(_kp), sum(_kp) - KT.D['pack']['prix']]}   # prix des kits, total séparé, économie du pack
+KITS_PRIX = {str(x) for x in _kp + [KT.lancement_actif(k)['puis'] for k in KT.D['kits'] if KT.lancement_actif(k)] + [k['prix'] for k in KT.D['kits'] if k['prix'] and k.get('hors_pack')] + [KT.D['pack']['prix'], sum(_kp), sum(_kp) - KT.D['pack']['prix']]}   # prix des kits, total séparé, économie du pack
 EXEMPLES = {'7', '95'} | {re.sub(r'\D', '', m) for f in KT.FICHES.values() for m in re.findall(r'(\d[\d ]*)(?:,\d+)?\s*€', f['avant'] + f['situation'] + f['apres'])}   # montants inventés des fiches offertes
 CERCLE = {re.sub(r'\D', '', x) for fo in par_id['cercle']['formules'] for x in re.findall(r'\d[\d  ]*\s?€', fo['prix'])}
 PUBLICS = AFFICHES | CERCLE | {'0'}
@@ -39,6 +39,8 @@ for f in pages_html:
         n = re.sub(r'\D', '', m.group(1).split(',')[0])
         if n not in autorises: prix.setdefault(f, set()).add(m.group(0).strip())
 for f, v in sorted(prix.items()): print('   prix trouvé :', f, sorted(v))
+_finis = [k['nom'] for k in KT.D['kits'] if k.get('lancement') and not KT.lancement_actif(k) and k['prix'] != k['lancement']['puis']]
+dis(not _finis, 'prix de lancement : tenu, ou remplacé par le prix annoncé' + (' → à passer au prix annoncé (nouveau lien Stripe) : ' + ', '.join(_finis) if _finis else ''))
 dis(all(f.startswith('ia-au-quotidien/mentions-legales/') for f in prix), f'règle d\'or : seuls les prix des liens en place sont affichés {sorted(AFFICHES)} € (+ Cercle {sorted(CERCLE)} en prix membre fondateur, + kits {sorted(KITS_PRIX)})')
 for o in offres:
     if o['statut'] == 'draft' or not o.get('prix') or o.get('vers_scan'): continue
