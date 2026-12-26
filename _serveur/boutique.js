@@ -76,7 +76,7 @@ export function produit(session, env) {
   const lien = session.payment_link;
   const par_lien = { LIEN_GUIDE: 'guide', LIEN_KIT: 'kit', LIEN_CADEAU: 'cadeau', LIEN_COURS: 'cours', LIEN_COURS_ANCIEN: 'cours', LIEN_PROGRAMME: 'programme',
     LIEN_COACHING: 'coaching', LIEN_PACK: 'pack', LIEN_PASSAGE: 'passage',
-    LIEN_KIT_PAPIERS: 'kit-papiers', LIEN_KIT_DEVOIRS: 'kit-devoirs', LIEN_KIT_BUDGET: 'kit-budget', LIEN_PACK_KITS: 'pack-kits' };
+    LIEN_KIT_PAPIERS: 'kit-papiers', LIEN_KIT_DEVOIRS: 'kit-devoirs', LIEN_KIT_BUDGET: 'kit-budget', LIEN_PACK_KITS: 'pack-kits', LIEN_KIT_TACHES: 'kit-taches' };
   for (const [v, t] of Object.entries(par_lien)) if (lien && env[v] && lien === env[v]) return t;
   // tant que les identifiants ne sont pas renseignés : la date du mercredi, puis le montant
   if (/^mercredi-\d{4}-\d{2}-\d{2}$/.test(String(session.client_reference_id || ''))) return 'cours';

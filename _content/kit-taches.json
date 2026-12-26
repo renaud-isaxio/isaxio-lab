@@ -1,0 +1,171 @@
+{
+ "_lisez_moi": "Fabriqué par 07 - Coaching/10 - Kits/sources/50-taches/fabrique_taches.py : le sommaire et les 4 fiches offertes, rien d'autre.",
+ "sommaire": [
+  {
+   "cat": "Papiers et démarches",
+   "fiches": [
+    "Comprendre un courrier de l'administration",
+    "Préparer ta déclaration de revenus",
+    "Comprendre un courrier de l'URSSAF (indépendants)",
+    "Répondre à la CAF après un changement de situation",
+    "Écrire un courrier de résiliation"
+   ]
+  },
+  {
+   "cat": "Argent, budget et remboursements",
+   "fiches": [
+    "Construire ton budget familial dans un tableur",
+    "Trier les dépenses d'un mois",
+    "Faire la chasse aux abonnements oubliés",
+    "Suivre tes remboursements de mutuelle et d'Assurance maladie",
+    "Prévoir les grosses dépenses de l'année"
+   ]
+  },
+  {
+   "cat": "Achats, contrats et litiges",
+   "fiches": [
+    "Comparer deux ou trois devis avant de signer",
+    "Régler un litige avec ton opérateur ou un fournisseur",
+    "Préparer un dossier pour le médiateur de la consommation",
+    "Comprendre un produit défectueux ou une commande qui pose problème",
+    "Relire un contrat ou des conditions générales avant de t'engager"
+   ]
+  },
+  {
+   "cat": "Famille, école et quotidien",
+   "fiches": [
+    "Organiser la semaine de la famille",
+    "Écrire un mot à l'école, à la crèche ou à la nounou",
+    "Planifier les repas de la semaine et la liste de courses",
+    "Préparer des vacances ou un week-end en famille",
+    "Organiser un anniversaire ou une fête de famille"
+   ]
+  },
+  {
+   "cat": "Santé et rendez-vous médicaux",
+   "fiches": [
+    "Préparer un rendez-vous chez le médecin",
+    "Préparer un rendez-vous chez le pédiatre",
+    "Comprendre une ordonnance ou un compte rendu médical",
+    "Suivre les rendez-vous et démarches de santé de la famille",
+    "Préparer une hospitalisation ou un examen"
+   ]
+  },
+  {
+   "cat": "E-mails et messages",
+   "fiches": [
+    "Écrire un e-mail délicat",
+    "Résumer un long échange d'e-mails",
+    "Répondre à un message qui revient souvent",
+    "Dire non ou reporter, sans froisser",
+    "Écrire comme toi : donner ton style à l'IA"
+   ]
+  },
+  {
+   "cat": "Indépendants et petites entreprises",
+   "fiches": [
+    "Rédiger un devis clair pour un client",
+    "Relancer une facture impayée",
+    "Écrire une proposition commerciale",
+    "Répondre à un avis client, positif ou négatif",
+    "Mettre par écrit une tâche que tu répètes"
+   ]
+  },
+  {
+   "cat": "Emploi et carrière",
+   "fiches": [
+    "Décortiquer une offre d'emploi",
+    "Adapter ton CV à une offre, sans rien inventer",
+    "Écrire un message de candidature",
+    "Préparer un entretien d'embauche",
+    "Suivre tes candidatures dans un tableau"
+   ]
+  },
+  {
+   "cat": "Comprendre, apprendre et se tenir au courant",
+   "fiches": [
+    "Comprendre un long document",
+    "Comparer deux documents ou deux versions",
+    "Apprendre un nouveau sujet à ton rythme",
+    "Transformer un cours ou une lecture en fiches de révision",
+    "Faire ta veille de la semaine"
+   ]
+  },
+  {
+   "cat": "Documents, tableurs et organisation",
+   "fiches": [
+    "Nettoyer un tableur en désordre",
+    "Écrire une formule de tableur",
+    "Rassembler les informations de plusieurs factures ou documents",
+    "Préparer ta journée ou ta semaine",
+    "Faire le bilan de ta semaine"
+   ]
+  }
+ ],
+ "offertes": [
+  {
+   "n": 1,
+   "cat": 1,
+   "t": "Comprendre un courrier de l'administration",
+   "accroche": "Tu as relu le courrier deux fois, et tu ne sais toujours pas si tu dois faire quelque chose.",
+   "gain": "tu passes d'une relecture inquiète à une réponse claire en quelques minutes.",
+   "donne": "le texte du courrier, recopié ou pris en photo, avec les passages masqués.",
+   "demander": [
+    {
+     "avant": "",
+     "prompt": "J'ai reçu un courrier de [nom de l'organisme : impôts, CAF, CPAM, mairie…]. J'ai remplacé mes informations personnelles par des étiquettes entre crochets.\n\nVoici le texte :\n[colle le texte du courrier]\n\n1. Explique-moi ce courrier en cinq phrases simples, comme à quelqu'un qui n'y connaît rien.\n2. Dis-moi si je dois faire quelque chose, et quoi.\n3. Dis-moi avant quelle date, si le courrier l'indique.\n4. Dis-moi ce qui se passe si je ne fais rien, si le courrier l'indique.\n5. Liste les mots compliqués du courrier et explique chacun en une phrase.\n\nSi une information n'est pas dans le courrier, écris « pas indiqué dans le courrier » au lieu de deviner. N'invente aucun délai ni aucune règle."
+    }
+   ],
+   "verifier": "la date limite, le montant et ce qu'on te demande, directement sur le courrier. Si l'IA parle de tes droits ou d'un délai de recours, vérifie sur service-public.fr ou sur le site de l'organisme.",
+   "proteger": "masque ton nom, ton adresse, ton numéro fiscal, ton numéro de sécurité sociale, ton numéro d'allocataire ou de dossier, et tout code d'accès en ligne écrit sur le courrier."
+  },
+  {
+   "n": 12,
+   "cat": 3,
+   "t": "Régler un litige avec ton opérateur ou un fournisseur",
+   "accroche": "Une facture anormale, une panne qui dure, une option ajoutée sans ton accord : tu veux réclamer, calmement et clairement.",
+   "gain": "une réclamation claire du premier coup, au lieu de plusieurs messages énervés.",
+   "donne": "les faits dans l'ordre, les dates, ce que tu as déjà fait, et ce que tu demandes.",
+   "demander": [
+    {
+     "avant": "",
+     "prompt": "J'ai un problème avec [mon opérateur téléphonique / mon fournisseur d'énergie / un site marchand / autre].\nLes faits, dans l'ordre :\n[décris ce qui s'est passé, avec les dates]\nCe que j'ai déjà fait : [appel, message, réclamation…]\nCe que je demande : [remboursement, réparation, annulation de l'option, geste…]\n\n1. Rédige une réclamation écrite, polie mais ferme, en trois parties : les faits, le problème, ma demande.\n2. Garde un ton factuel, sans menace.\n3. Ajoute une phrase qui demande une réponse écrite.\n4. Laisse des crochets pour mon numéro de client et mes coordonnées.\n5. Dis-moi quels documents joindre (factures, captures, échanges précédents).\n\nNe cite pas de texte de loi si tu n'es pas sûr."
+    }
+   ],
+   "verifier": "les dates, les montants et les références, avec tes factures. Si la réclamation n'aboutit pas, renseigne-toi sur les recours possibles (service client, puis médiateur) sur service-public.fr.",
+   "proteger": "ajoute ton numéro de client et tes coordonnées après coup. Ne donne jamais tes mots de passe ni tes codes."
+  },
+  {
+   "n": 21,
+   "cat": 5,
+   "t": "Préparer un rendez-vous chez le médecin",
+   "accroche": "Tu sors du cabinet et tu te rends compte que tu as oublié de poser une question importante.",
+   "gain": "tu arrives avec tes questions prêtes, et tu repars avec les réponses.",
+   "donne": "ce qui t'amène, depuis quand, ce que tu veux comprendre. Sans ton nom.",
+   "demander": [
+    {
+     "avant": "",
+     "prompt": "J'ai rendez-vous chez [mon médecin généraliste / un spécialiste] pour [motif, en termes simples].\nDepuis quand : [durée]\nCe que j'ai remarqué : [décris]\nCe que je veux comprendre ou décider : [décris]\nTraitements en cours : [liste, ou « aucun »]\n\n1. Aide-moi à décrire ma situation en quelques phrases claires, pour le début de la consultation.\n2. Prépare une liste de questions à poser au médecin, classées par importance.\n3. Ajoute les questions sur la suite : examens, traitement, signes qui doivent faire revenir.\n4. Propose une petite fiche à remplir pendant le rendez-vous : ce qu'on m'a dit, ce que je dois faire, prochain rendez-vous.\n\nNe pose aucun diagnostic et ne propose aucun traitement."
+    }
+   ],
+   "verifier": "les réponses, auprès du médecin. L'IA peut se tromper sur la santé : ne suis jamais un conseil médical venant d'elle sans en parler à un professionnel.",
+   "proteger": "ne donne ni ton nom, ni ta date de naissance, ni ton numéro de sécurité sociale, ni le nom du médecin. Décris les symptômes, pas ton identité."
+  },
+  {
+   "n": 32,
+   "cat": 7,
+   "t": "Relancer une facture impayée",
+   "accroche": "Un client n'a pas payé, et tu hésites entre relancer trop fort ou laisser passer.",
+   "gain": "une suite de relances prêtes, du rappel aimable au courrier ferme.",
+   "donne": "la date de la facture, l'échéance, le montant, les relances déjà faites.",
+   "demander": [
+    {
+     "avant": "",
+     "prompt": "Un client ne m'a pas payé une facture.\n- Date de la facture : [date]\n- Date d'échéance : [date]\n- Montant : [montant]\n- Relances déjà faites : [aucune / une par e-mail le … / autre]\n- Relation avec ce client : [nouveau client / client régulier]\n\n1. Rédige trois relances, de plus en plus fermes : un rappel aimable, une relance claire, un dernier courrier avant d'autres démarches.\n2. Pour chacune, propose un objet.\n3. Reste factuel et poli, sans menace.\n4. Laisse des crochets pour le numéro de facture et les coordonnées.\n5. Liste les éléments à vérifier avant d'envoyer la dernière relance.\n\nNe cite pas de pénalités ni de texte de loi sans préciser qu'ils sont à vérifier."
+    }
+   ],
+   "verifier": "le montant, l'échéance et les conditions de paiement, sur la facture et dans tes conditions générales. Les règles sur les retards de paiement entre professionnels, sur service-public.fr.",
+   "proteger": "ajoute le nom du client et le numéro de facture après coup."
+  }
+ ]
+}

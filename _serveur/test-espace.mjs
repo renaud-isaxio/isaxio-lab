@@ -23,7 +23,7 @@ globalThis.fetch = async (url, o = {}) => {
   journal.push({ autre: o.method + ' ' + url.slice(22), corps: c }); return new Response('{}');
 };
 const SECRET = 'whsec_essai';
-const env = { DB, ASSETS, RESEND_API_KEY: 'x', LIENS_SECRET: 'secret-local', STRIPE_WEBHOOK_SECRET: SECRET, ALERTE_A: 'veille@example.com', LIEN_KIT_PAPIERS: 'plink_pap', LIEN_KIT_DEVOIRS: 'plink_dev', LIEN_KIT_BUDGET: 'plink_bud', LIEN_PACK_KITS: 'plink_pack', LIEN_PROGRAMME: 'plink_prog' };
+const env = { DB, ASSETS, RESEND_API_KEY: 'x', LIENS_SECRET: 'secret-local', STRIPE_WEBHOOK_SECRET: SECRET, ALERTE_A: 'veille@example.com', LIEN_KIT_PAPIERS: 'plink_pap', LIEN_KIT_DEVOIRS: 'plink_dev', LIEN_KIT_BUDGET: 'plink_bud', LIEN_PACK_KITS: 'plink_pack', LIEN_KIT_TACHES: 'plink_taches', LIEN_PROGRAMME: 'plink_prog' };
 const U = 'https://lab-isaxio-formulaires.isaxio.workers.dev';
 const appel = async (chemin, o = {}) => { const r = await worker.fetch(new Request(chemin.startsWith('http') ? chemin : U + chemin, { redirect: 'manual', ...o }), env, { waitUntil: (p) => attente.push(p) }); await Promise.all(attente); attente = []; return r; };
 async function payer(o) {
@@ -84,6 +84,22 @@ r = await appel(stop.replace(/s=[0-9a-f]{4}/, 's=0000')); ok(r.status === 403, '
 journal = []; r = await payer({ id: 'cs_prog', payment_link: 'plink_prog', amount_total: 29700, customer_details: { email: 'eleve@example.com', name: 'Sacha' } });
 const eleve = journal.filter((j) => j.a === 'eleve@example.com');
 ok(r.status === 200 && eleve.some((j) => /kits/.test(j.sujet) && lienDe(j)) && eleve.some((j) => /Bienvenue/.test(j.sujet)) && sql.prepare("SELECT COUNT(*) n FROM achats WHERE email = 'eleve@example.com'").get().n === 3, 'programme : bienvenue et accès aux 3 kits');
+
+// 4 ter. le kit « 50 tâches » (brief du 26/12/2026) : hors du pack, fichier Word des prompts en plus
+journal = []; r = await payer({ id: 'cs_t', payment_link: 'plink_taches', amount_total: 1900, client_reference_id: 'renonciation-1798099000', customer_details: { email: 'noa@example.com', name: 'Noa' } });
+const noa = journal.filter((j) => j.a === 'noa@example.com');
+ok(r.status === 200 && noa.length === 2 && /50 tâches/.test(noa[0].sujet) && sql.prepare("SELECT COUNT(*) n FROM achats WHERE email = 'noa@example.com'").get().n === 1, '50 tâches : payé, livré, un seul kit ouvert');
+ok(!/5 relances|au début du kit/.test(noa[1].texte) && !/[—;]/.test(noa.map((j) => j.texte).join(' ')), '50 tâches : l\'email J+2 ne cite pas une carte mémo qui n\'est pas la sienne');
+r = await appel('/espace/entrer', form({ t: new URL(lienDe(noa[0])).searchParams.get('t') })); const cn = cookieDe(r);
+r = await lire('/espace/kit/taches', cn); h = await r.text();
+ok(r.status === 200 && (h.match(/data-copie=/g) || []).length === 51 && (h.match(/<article [^>]*id="fiche-/g) || []).length === 50 && (h.match(/href="#fiche-/g) || []).length === 50 && (h.match(/href="#categorie-/g) || []).length === 10, '50 tâches : 50 fiches, 51 prompts à copier, sommaire vers chaque catégorie et chaque fiche');
+ok(!/~~~|\{\{|\*\*|undefined/.test(h) && (h.match(/Exemplaire personnel de noa@example\.com/g) || []).length > 50 && /class="fil"[^>]*>noa@example\.com</.test(h), '50 tâches : ni balise ni trou dans le texte, email de l\'acheteur partout');
+const ordre = ['id="couverture"', 'id="sommaire"', 'id="utiliser"', 'id="reflexes"', 'id="outil"', 'id="fiche-1"', 'id="fiche-50"', 'id="commencer"', 'id="memo"', 'id="cercle"'].map((x) => h.indexOf(x));
+ok(ordre.every((x, i) => x > (ordre[i - 1] ?? 0)), '50 tâches : pages dans l\'ordre du brief');
+r = await lire('/espace/fichier/taches', cn); ok(r.status === 200 && /50-prompts/.test(r.headers.get('Content-Disposition')) && Buffer.from(await r.arrayBuffer()).subarray(0, 2).toString() === 'PK', '50 tâches : le fichier des prompts se télécharge');
+r = await lire('/espace/kit/taches'); ok(r.status === 403, '50 tâches : le pack ne l\'ouvre pas');
+r = await lire('/espace/fichier/taches'); ok(r.status === 403, '50 tâches : fichier des prompts refusé sans achat');
+r = await lire('/espace/fichier/papiers'); ok(r.status === 404, 'kit sans fichier : page inconnue');
 
 // 5. retrouver mes kits
 const O = { Origin: 'https://lab.isaxio.com', 'Content-Type': 'application/json' };

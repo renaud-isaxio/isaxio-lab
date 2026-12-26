@@ -1,5 +1,5 @@
 {
- "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
+ "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). prix null = pas encore décidé : {{PRIX}} s'affiche et la mise en ligne est bloquée. hors_pack = vendu à part, ni dans le pack ni sur l'accueil. Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
  "pack": {"id": "pack-kits", "nom": "Le pack 3 kits", "prix": 27, "lien_stripe": "https://buy.stripe.com/cNi8wR78y8ln0Qa5Dn7wA0a", "phrase": "Papiers, devoirs et budget, tous les trois dans ton espace."},
  "kits": [
   {
@@ -34,6 +34,87 @@
    "oui": ["Tu ne sais pas où passe l'argent à la fin du mois.", "Tu as déjà commencé un tableau, et tu l'as abandonné.", "Tu refuses de donner tes comptes à une IA, et tu as raison."],
    "non": ["Tu cherches des conseils pour placer ton argent.", "Tu n'arrives plus à payer tes charges. Un Point conseil budget te recevra gratuitement."],
    "desc": "Un tableur prêt à remplir et 10 fiches pour trier tes dépenses, couper les abonnements oubliés et épargner. 12 € TTC, accès immédiat."
+  },
+  {
+   "id": "taches",
+   "page": "/kits/50-taches/",
+   "nom": "50 tâches que tu ne feras plus jamais à la main avec l'IA",
+   "court": "50 tâches",
+   "prix": null,
+   "lien_stripe": "",
+   "nb": 50,
+   "hors_pack": true,
+   "fiches": "kit-taches.json",
+   "titre": "50 tâches que tu ne feras plus jamais [à la main] avec l'IA",
+   "sous_titre": "50 fiches prêtes à l'emploi pour tes papiers, ton budget, ta famille et ton travail. Tu copies le prompt, tu vérifies, tu gardes la main.",
+   "carte": "50 fiches prêtes à l'emploi pour tes papiers, ton budget, ta famille et ton travail.",
+   "preuve": "Accès immédiat, en ligne, avec le PDF à imprimer et les 50 prompts à copier-coller. Marche avec ChatGPT, Claude, Mistral et Gemini, même gratuits.",
+   "ce_soir": [
+    "Comprendre un courrier de l'administration, de l'URSSAF ou de la CAF, et savoir quoi faire",
+    "Préparer ta déclaration de revenus avec la liste de ce qu'il faut rassembler",
+    "Écrire une réclamation ou une résiliation claire, sans t'énerver",
+    "Relancer une facture impayée, en trois niveaux de fermeté",
+    "Préparer un rendez-vous chez le médecin avec les bonnes questions",
+    "Construire ton budget familial dans un tableur",
+    "Adapter ton CV à une offre, sans rien inventer"
+   ],
+   "calcul": "Pense à la dernière tâche que tu as repoussée pendant des jours. Ce kit te donne le prompt pour la commencer, et les réflexes pour vérifier le résultat.",
+   "bonus": [
+    "Le mode d'emploi du kit",
+    "Les 3 réflexes : demander, vérifier, protéger",
+    "La page « Choisir son outil » : ChatGPT, Claude, Le Chat de Mistral ou Gemini",
+    "« Par où commencer » : choisis tes 3 tâches les plus chronophages",
+    "La carte mémo des 3 réflexes",
+    "Le PDF à imprimer",
+    "Le fichier des 50 prompts, à copier-coller"
+   ],
+   "cloture": "Tu choisis une fiche, tu copies, tu vérifies. Cinq minutes suffisent.",
+   "oui": [
+    "Tu as déjà essayé l'IA, mais tu ne sais pas quoi lui demander au quotidien.",
+    "Tu veux des exemples concrets, tirés de la vie en France : impôts, CAF, mutuelle, école, factures.",
+    "Tu veux gagner du temps sans donner tes informations personnelles à une IA.",
+    "Tu es indépendant ou tu diriges une petite entreprise, et tu veux des modèles pour tes devis, tes relances et tes clients."
+   ],
+   "non": [
+    "Tu cherches un outil qui fait les démarches à ta place. Ici, l'IA prépare, et c'est toi qui décides.",
+    "Tu as besoin d'un conseil juridique, médical ou financier personnalisé. Un professionnel t'aidera mieux.",
+    "Tu veux apprendre à programmer ou à créer des automatisations complexes."
+   ],
+   "desc": "50 fiches avec le prompt à copier, ce que tu vérifies et ce que tu ne donnes jamais à l'IA. Pour tes papiers, ton budget, ta famille et ton travail. Marche avec ChatGPT, Claude, Mistral et Gemini.",
+   "faq": [
+    {
+     "q": "Quel outil IA faut-il ?",
+     "r": "Celui que tu as déjà : ChatGPT, Claude, Gemini ou Le Chat de Mistral. La version gratuite suffit pour toutes les fiches."
+    },
+    {
+     "q": "Je débute complètement, c'est pour moi ?",
+     "r": "Oui. Chaque fiche te dit quoi donner à l'IA, quel prompt copier, quoi vérifier et quoi ne pas donner. Le mode d'emploi du début explique tout en quelques minutes. Si tu préfères apprendre en direct, le cours du mercredi midi dure une heure."
+    },
+    {
+     "q": "Est-ce que je dois donner mes papiers personnels à l'IA ?",
+     "r": "Non. Chaque fiche a une ligne « Protéger » qui te dit quoi retirer ou remplacer avant de coller un document : ton nom, ton numéro fiscal, ton numéro de sécurité sociale, ton IBAN, les informations de santé."
+    },
+    {
+     "q": "J'ai déjà un autre kit Isaxio Lab. Celui-ci fait doublon ?",
+     "r": "Il va plus loin. Les kits « Papiers et courriers », « Devoirs et enfants » et « Budget familial » traitent chacun un sujet en détail. Ce kit couvre 50 tâches de la vie quotidienne et du travail, dont les impôts, la CAF, l'URSSAF, la santé, l'emploi et l'activité des indépendants."
+    },
+    {
+     "q": "Comment je reçois le kit ?",
+     "r": "Par email, juste après le paiement. Tu cliques sur ton lien personnel et ton kit s'ouvre en ligne, sur ton téléphone ou ton ordinateur. Tu y trouves aussi le PDF à imprimer et le fichier des 50 prompts. Le lien a expiré ? Tu en demandes un nouveau sur la page « Retrouver mes kits »."
+    },
+    {
+     "q": "Et si je n'y arrive pas seul ?",
+     "r": "Réponds à l'email de livraison, c'est moi qui lis. Et si tu préfères pratiquer en direct, il y a le cours du mercredi midi, une heure en visio, à 29 €."
+    },
+    {
+     "q": "J'ai une facture avec la TVA ?",
+     "r": "Oui. Elle arrive par email après le paiement. Le prix affiché comprend la TVA."
+    },
+    {
+     "q": "Je peux changer d'avis après l'achat ?",
+     "r": "Non, parce que tu demandes l'accès tout de suite. C'est pour ça qu'il y a deux cases à cocher avant de payer, et quatre fiches entières à lire gratuitement sur cette page. Si le kit ne s'ouvre pas ou ne correspond pas à sa description, la garantie légale de conformité s'applique : écris-moi, je corrige ou je trouve une solution."
+    }
+   ]
   }
  ],
  "a_venir": [

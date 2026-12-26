@@ -1,5 +1,6 @@
 """/cgv/ : les conditions de vente de toutes les offres (brief du 24/12/2026, §8.5). Les prix viennent d'offres.json et de kits.json.
 Texte à faire relire (voir A-VALIDER-renaud.md). MEDIATEUR dans config.json : nom, adresse et site du médiateur. Vide = la phrase d'attente des CGV reste affichée (choix de Renaud du 24/12/2026, non bloquant)."""
+import kits as KT
 VERSION = "24 décembre 2026"
 
 
@@ -8,7 +9,7 @@ def fabrique(R, K, ecris, offres, CFG, D, SITE):
     p = lambda i: K.prix_texte(o[i])
     nb = K.NBSP
     lignes = [("Le cours du mercredi midi, une séance d'une heure", p("cours-mercredi")), ("Le programme de 4 semaines", p("programme")), ("Un coaching individuel d'une heure", p("coaching")),
-              ("Le pack de 3 coachings", p("pack-coaching")), ("La carte cadeau", p("cadeau"))] + [("Le kit « " + k["nom"] + " »", f'{k["prix"]} €') for k in D["kits"]] + [("Le pack de 3 kits", f'{D["pack"]["prix"]} €')]
+              ("Le pack de 3 coachings", p("pack-coaching")), ("La carte cadeau", p("cadeau"))] + [("Le kit « " + k["nom"] + " »", f'{KT.prix(k)} €') for k in D["kits"]] + [("Le pack de 3 kits", f'{D["pack"]["prix"]} €')]
     tableau = "".join(f"<tr><td>{K.T(a)}</td><td>{K.T(b)}{nb}TTC</td></tr>" for a, b in lignes if b)
     mail = '<a href="mailto:renaud@bertrandconseil.com">renaud@bertrandconseil.com</a>'
     med = K.T(CFG.get("MEDIATEUR") or "Ses coordonnées seront indiquées ici.")
@@ -32,7 +33,7 @@ def fabrique(R, K, ecris, offres, CFG, D, SITE):
     <p>Si le vendeur annule une séance, tu choisis entre un report et le remboursement de cette séance.</p>
     <p>La carte cadeau donne droit à une heure de coaching pour la personne de ton choix. Elle est valable 12 mois.</p>
     <h2 id="kits">5. Les kits numériques</h2>
-    <p><b>Ce que tu achètes.</b> Un accès personnel à un kit en ligne{nb}: des fiches, des textes à copier et, pour le kit budget, un tableur. Tu peux l'imprimer pour toi. Il te faut un navigateur récent, une adresse email et un compte, même gratuit, chez l'assistant IA de ton choix. Cet assistant n'est pas fourni par le vendeur.</p>
+    <p><b>Ce que tu achètes.</b> Un accès personnel à un kit en ligne{nb}: des fiches, des textes à copier et, selon le kit, un fichier à télécharger (un tableur pour le kit budget, les 50 prompts pour le kit 50 tâches). Tu peux l'imprimer pour toi. Il te faut un navigateur récent, une adresse email et un compte, même gratuit, chez l'assistant IA de ton choix. Cet assistant n'est pas fourni par le vendeur.</p>
     <p><b>La livraison.</b> Elle se fait tout de suite après le paiement, par un lien personnel envoyé à l'adresse email utilisée pour payer. Tu peux demander un nouveau lien sur <a href="../kits/retrouver/">la page «{nb}Retrouver mes kits{nb}»</a>. L'accès est ouvert au moins deux ans après l'achat. Si le vendeur devait fermer l'espace en ligne ensuite, il te préviendrait par email pour que tu puisses garder une copie.</p>
     <p><b>Pas de rétractation après l'accès.</b> Avant de payer, tu coches deux cases{nb}: tu demandes l'accès immédiat, et tu reconnais perdre ton droit de rétractation (article L221-28, 13° du Code de la consommation). L'email de livraison confirme cet accord. Sans cet accord, tu gardes 14 jours pour changer d'avis.</p>
     <p><b>Ce que tu peux en faire.</b> Le kit est réservé à ton usage personnel et à celui de ton foyer. Tu peux utiliser librement les textes que tu crées avec. Tu ne peux ni revendre le kit, ni le publier, ni partager ton lien ou ta copie. Ton adresse email est inscrite sur tes fiches. Le vendeur peut repérer un usage inhabituel et te contacter.</p>

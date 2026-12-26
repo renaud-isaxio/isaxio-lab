@@ -3,7 +3,7 @@
 //   POST /espace/lien      le formulaire « Retrouver mes kits » du site (même réponse, acheteur ou non)
 //   GET  /espace/entrer    page avec un bouton (les robots qui ouvrent les liens des emails ne consomment rien)
 //   POST /espace/entrer    vérifie le lien, ouvre la session
-//   GET  /espace/ , /espace/kit/<id> , /espace/fichier/budget
+//   GET  /espace/ , /espace/kit/<id> , /espace/fichier/<id>
 //   GET|POST /espace/stop  arrêter les emails de conseils après un achat
 // Le contenu est privé : _serveur/prive/kits/*.json, ignoré par git, lu par le binding ASSETS.
 // Stockage : base D1 (binding DB). On n'y garde ni lien, ni session, ni adresse IP en clair, seulement des empreintes.
@@ -13,8 +13,13 @@ export const BASE = 'https://lab-isaxio-formulaires.isaxio.workers.dev';
 const LAB = 'https://lab.isaxio.com';
 const RENAUD = 'renaud@isaxio.com';
 const DE = 'Renaud · Isaxio Lab <renaud@isaxio.com>';
-export const KITS = { papiers: "L'IA pour tes papiers et courriers", devoirs: "Devoirs et révisions avec l'IA", budget: 'Ton budget familial clair en 20 minutes' };
-export const PRODUITS = { 'kit-papiers': ['papiers'], 'kit-devoirs': ['devoirs'], 'kit-budget': ['budget'], 'pack-kits': ['papiers', 'devoirs', 'budget'] };
+export const KITS = { papiers: "L'IA pour tes papiers et courriers", devoirs: "Devoirs et révisions avec l'IA", budget: 'Ton budget familial clair en 20 minutes',
+  taches: "50 tâches que tu ne feras plus jamais à la main avec l'IA" };
+export const PRODUITS = { 'kit-papiers': ['papiers'], 'kit-devoirs': ['devoirs'], 'kit-budget': ['budget'], 'pack-kits': ['papiers', 'devoirs', 'budget'],
+  'kit-taches': ['taches'] };   // hors du pack et du programme tant que Renaud n'a pas décidé
+// le fichier à télécharger d'un kit : [fichier privé, nom donné à l'acheteur, type]
+const FICHIERS_KIT = { budget: ['budget-familial.xlsx', 'budget-familial-isaxio.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+  taches: ['50-prompts.docx', '50-prompts-isaxio.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'] };
 const H = 3600, J = 24 * H;
 export const SEUILS = { ips: 8, ouvertures: 60 };   // adresses différentes en 7 jours, ouvertures en 24 h
 const USAGES_MAX = 5;
@@ -87,7 +92,7 @@ export async function demanderLien(req, env, ctx) {
 }
 
 // ───────── pages
-const CSS = `@font-face{font-family:Archivo;src:url(${LAB}/media/Archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+export const CSS = `@font-face{font-family:Archivo;src:url(${LAB}/media/Archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--ink:#17130f;--red:#b82a20;--paper:#ebe7de;--card:#f6f3ec;--g1:#5f5952;--g3:#d3cdc1}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font:500 18px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--paper)}.p{max-width:860px;margin:0 auto;padding:16px clamp(16px,4vw,32px) 80px}
 header{border-top:7px solid var(--ink);padding:14px 0;margin-bottom:28px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-weight:800;font-size:15px}
@@ -106,12 +111,22 @@ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeT
 document.querySelectorAll('[data-imprime]').forEach(function(b){b.addEventListener('click',function(){print()})});
 document.querySelectorAll('[data-jour]').forEach(function(i){var k='defi-'+i.dataset.jour;try{i.checked=localStorage.getItem(k)==='1'}catch(x){}i.addEventListener('change',function(){try{localStorage.setItem(k,i.checked?'1':'0')}catch(x){}})});`;
 
+// kit « 50 tâches » : mêmes éléments, plus une couverture et un bandeau par catégorie. À l'impression : A4, marges de 18 mm, une fiche par page.
+// Sans ligatures : sinon « fiche » se copie « fche » depuis le PDF.
+export const CSS_TACHES = `.couv .n{margin-bottom:14px}.couv .intro{font-size:22px}.gain{margin-top:16px}.cat{font-weight:800;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}.cat+.piege{margin:0 0 18px}.c>p,.c>ol,.c>ul{margin-top:14px}.c>h2+p{margin-top:16px}.piege b{display:inline}
+.som h3{margin-top:18px}.som ol{margin-top:4px}.som a{color:inherit}.som h3 a{color:var(--red)}.som .pg{display:none}
+@media print{body{font-variant-ligatures:none}pre{font-variant-ligatures:none}.couv{min-height:225mm;display:flex;flex-direction:column;justify-content:center;border-top:7px solid var(--ink)!important}.couv h1{font-size:52pt}.couv .intro{font-size:15pt}header{display:none}#couverture{break-before:auto}.som{columns:2;column-gap:10mm}.som section{break-inside:avoid}.som h3{font-size:10pt;margin-top:7pt}.som li{margin-top:1.5pt;font-size:9pt;line-height:1.3}.som a{text-decoration:none}
+.c .f{display:none}.c>p,.c>ol,.c>ul{margin-top:7pt}li{margin-top:4pt}.intro{font-size:12.5pt;margin-top:8pt}.gain{margin-top:8pt}h2,h3,.cat,.fk-t{break-after:avoid}pre,.piege,li{break-inside:avoid}.cat{margin-bottom:10pt;padding-bottom:5pt;font-size:10pt}.cat+.piege{margin:0 0 10pt}}`;
+const PAGE_TACHES = (pied) => `@media print{@page{size:A4;margin:18mm;@bottom-center{content:"${pied} · " counter(page);font:9pt Arial,sans-serif;color:#5f5952}}}`;
+export const PIED_TACHES = 'Isaxio Lab · Kit personnel';
+export const cssTaches = (email) => CSS_TACHES + PAGE_TACHES(email ? `${PIED_TACHES} · Exemplaire personnel de ${email.replace(/[^\w.@+-]/g, '')}` : PIED_TACHES);
+
 const filigrane = (email) => { const m = email.replace(/[^\w.@+-]/g, ''); // ne laisse passer que des caractères sûrs dans la feuille de style
   return { css: `.fil{display:none}@media print{@page{margin:12mm 12mm 16mm;@bottom-center{content:"Exemplaire personnel de ${m}";font:9pt Arial,sans-serif;color:#5f5952}}.fil{display:block;position:fixed;top:45%;left:0;right:0;text-align:center;transform:rotate(-28deg);font-size:26pt;font-weight:800;color:#17130f;opacity:.09;overflow-wrap:anywhere}}`, html: `<p class="fil" aria-hidden="true">${esc(m)}</p>` }; };
-function page(titre, corps, { statut = 200, entetes = {}, droite = '', email = '' } = {}) {
+function page(titre, corps, { statut = 200, entetes = {}, droite = '', email = '', css = '' } = {}) {
   const f = email ? filigrane(email) : { css: '', html: '' };
   const nonce = hasard().slice(0, 24);
-  return new Response(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(titre)} · Isaxio Lab</title><link rel="icon" href="${LAB}/favicon.svg"><style nonce="${nonce}">${CSS}${f.css}</style></head><body>${f.html}<div class="p"><header><span>Isaxio Lab</span><nav>${droite}</nav></header><main>${corps}</main></div><script nonce="${nonce}">${JS}</script></body></html>`,
+  return new Response(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(titre)} · Isaxio Lab</title><link rel="icon" href="${LAB}/favicon.svg"><style nonce="${nonce}">${CSS}${f.css}${css}</style></head><body>${f.html}<div class="p"><header><span>Isaxio Lab</span><nav>${droite}</nav></header><main>${corps}</main></div><script nonce="${nonce}">${JS}</script></body></html>`,
     { status: statut, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff',
       'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; font-src ${LAB}; img-src ${LAB}; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`, ...entetes } });
 }
@@ -184,6 +199,29 @@ ${fiches}
     : `<p class="intro">${typo('Tu préfères pratiquer en direct avec moi ? Le cours du mercredi midi dure une heure, en visio, et coûte 29 €.')}</p><a class="btn r" href="${LAB}/ia-au-quotidien/">Choisir mon mercredi</a>`}${pied}</section>`;
 }
 
+// « 50 tâches » suit les 3 réflexes et a ses propres pages : le texte vient de CONTENU-KIT.md (fabrique_taches.py), rien n'est écrit ici.
+// Sans email : la version maître, pour Renaud (pdf.mjs).
+export function rendreTaches(K, email) {
+  const pied = email ? `<p class="f">Exemplaire personnel de ${esc(email)} · Isaxio Lab · merci de ne pas le partager</p>` : '';
+  const p2 = (b, t) => `<b>${b}\u202f:</b> ${typo(t)}`;
+  const texte = (x) => `<section class="c" id="${x.id}"><h2>${typo(x.t)}</h2>${x.html}${pied}</section>`;
+  const pg = (id) => `<span class="pg" data-pg="${id}"></span>`;
+  const lien = (x) => `<li><a href="#${x.id}">${typo(x.t)}</a>${pg(x.id)}</li>`;
+  const fiche = (f) => {
+    const cat = K.cats[f.cat - 1], tete = K.fiches.find((x) => x.cat === f.cat) === f;
+    return `<article class="c" id="fiche-${f.n}">${tete ? `<p class="cat" id="categorie-${cat.n}">Catégorie ${cat.n} · ${typo(cat.nom)}</p>${cat.note ? `<div class="piege">${typo(cat.note)}</div>` : ''}` : ''}<p class="n">Fiche ${f.n}</p><h2>${typo(f.t)}</h2><p class="intro">${typo(f.accroche)}</p>
+<p class="gain">${p2('Temps gagné', f.gain)}</p><p>${p2("Ce que tu donnes à l'IA", f.donne)}</p><h3>Demander</h3>${f.demander.map((d, i) => { const id = `p${f.n}${i ? '-' + (i + 1) : ''}`;
+      return `${d.avant ? `<p>${typo(d.avant)}</p>` : ''}<pre id="${id}">${esc(d.prompt)}</pre><button class="btn r" type="button" data-copie="${id}">Copier le prompt</button>`; }).join('')}
+<p>${p2('Vérifier', f.verifier)}</p><div class="piege">${p2('Protéger', f.proteger)}</div>${pied}</article>`;
+  };
+  return `<section class="couv" id="couverture"><p class="n">${typo(K.rub)}</p><h1>${typo(K.nom)}</h1><p class="intro"><b>${typo(K.accroche)}</b></p><p class="intro">${typo(K.outils)}</p><p class="note"><i>${typo(K.auteurs)}</i></p>
+<button class="btn non-imp" type="button" data-imprime>Imprimer ou enregistrer en PDF</button><a class="btn r non-imp" href="/espace/fichier/taches">Télécharger les 50 prompts (Word)</a></section>
+<nav class="c" id="sommaire" aria-label="Sommaire"><h2>Sommaire</h2><div class="som"><section><h3>Avant les fiches</h3><ul>${K.avant.map(lien).join('')}</ul></section>
+${K.cats.map((c) => { const fs = K.fiches.filter((f) => f.cat === c.n); return `<section><h3><a href="#categorie-${c.n}">${c.n}. ${typo(c.nom)}</a></h3><ol start="${fs[0].n}">${fs.map((f) => lien({ id: 'fiche-' + f.n, t: f.t })).join('')}</ol></section>`; }).join('')}
+<section><h3>Après les fiches</h3><ul>${K.apres.map(lien).join('')}</ul></section></div>${pied}</nav>
+${K.avant.map(texte).join('')}${K.fiches.map(fiche).join('')}${K.apres.map(texte).join('')}`;
+}
+
 async function stop(req, env) {
   const d = req.method === 'POST' ? await req.formData() : new URL(req.url).searchParams;
   const email = String(d.get('e') || '').toLowerCase(), s = String(d.get('s') || '');
@@ -222,11 +260,12 @@ export async function espace(req, env, ctx) {
     if (!miens.includes(id)) return refus('Ce kit n\'est pas dans ton espace.', 'Tu l\'as peut-être acheté avec une autre adresse email.');
     ctx.waitUntil(noter(req, env, s.email, id).catch((e) => console.error('noter', e.message)));
     if (m[1] === 'fichier') {
-      if (id !== 'budget') return refus('Ce fichier n\'existe pas.', 'Retourne à la liste de tes kits.', 404);
-      const r = await env.ASSETS.fetch(new Request('https://prive.local/kits/budget-familial.xlsx'));
-      if (!r.ok) throw new Error('tableur absent');
-      return new Response(r.body, { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': 'attachment; filename="budget-familial-isaxio.xlsx"', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });
+      if (!FICHIERS_KIT[id]) return refus('Ce fichier n\'existe pas.', 'Retourne à la liste de tes kits.', 404);
+      const [prive, nom, type] = FICHIERS_KIT[id], r = await env.ASSETS.fetch(new Request('https://prive.local/kits/' + prive));
+      if (!r.ok) throw new Error('fichier absent : ' + prive);
+      return new Response(r.body, { headers: { 'Content-Type': type, 'Content-Disposition': `attachment; filename="${nom}"`, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });
     }
+    if (id === 'taches') { const T = await lireJson(env, id); return page(T.nom, rendreTaches(T, s.email), { droite: '<a href="/espace/">Mes kits</a>', email: s.email, css: cssTaches(s.email) }); }
     const [K, C] = await Promise.all([lireJson(env, id), lireJson(env, 'commun')]);
     return page(K.nom, rendreKit(K, C, s.email), { droite: '<a href="/espace/">Mes kits</a>', email: s.email });
   } catch (e) {
@@ -255,7 +294,7 @@ export function textesKit(etape, p, x) {
       x.renonciation ? 'Au moment de l\'achat, tu as demandé à recevoir ton kit tout de suite et reconnu que tu perdais ainsi ton droit de rétractation de 14 jours (article L221-28, 13° du Code de la consommation).' : '',
       `Les conditions de vente : <a href="${LAB}/cgv/">lab.isaxio.com/cgv</a>. Ta facture arrive dans un email à part, envoyé par Stripe.`, 'Un passage coince ? Réponds à cet email, c\'est moi qui lis.', 'Renaud'].filter(Boolean)];
     case 'j2': return ['Tu as testé ta première fiche ?', [salut, 'Tu as essayé une fiche ? Si la réponse de l\'IA t\'a déçu, c\'est normal. La première est souvent moyenne.',
-      'Ne recommence pas à zéro. Réponds-lui : « Dis-moi ce que je dois vérifier dans ta réponse, et où le vérifier. »', 'C\'est une des 5 relances de ta carte mémo. Les quatre autres sont au début du kit.',
+      'Ne recommence pas à zéro. Réponds-lui : « Dis-moi ce que je dois vérifier dans ta réponse, et où le vérifier. »', x.kits.includes('taches') ? 'Tu trouveras d\'autres relances dans la carte mémo, à la fin du kit.' : 'C\'est une des 5 relances de ta carte mémo. Les quatre autres sont au début du kit.',
       'Dis-moi sur quoi tu bloques, je te réponds.', 'Renaud']];
     case 'j5': return ['Une heure ensemble, un mercredi midi ?', [salut, 'Avec le kit, tu avances seul. Si tu as envie de pratiquer avec quelqu\'un à côté, il y a le cours du mercredi midi.',
       'Une heure en visio, en petit groupe. Tu poses tes questions, je montre en direct. 29 €.', `<a href="${LAB}/ia-au-quotidien/">Choisir mon mercredi</a>`, 'Et si le kit te suffit, c\'est très bien aussi.', 'Renaud', ...stopL]];

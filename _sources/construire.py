@@ -197,7 +197,7 @@ vids = "".join(f'''
 # les prix de la FAQ suivent la règle d'or : ceux des liens de paiement en place (offres.json)
 _P = {o["id"]: o for o in OFFRES}
 _pc, _pk, _pg, _pp = (K.prix_texte(_P[i]) for i in ("cours-mercredi", "coaching", "cadeau", "programme"))
-COUT = f"Les kits pratiques coûtent de {K.KT.mini()} € à {max(k['prix'] for k in K.KT.D['kits'])} €, les trois ensemble {K.KT.D['pack']['prix']} €. " + \
+COUT = f"Les kits pratiques coûtent de {K.KT.mini()} € à {K.KT.maxi()} €, {'les trois ensemble' if all(k['prix'] is None or not k.get('hors_pack') for k in K.KT.D['kits']) else 'le pack de 3 à'} {K.KT.D['pack']['prix']} €. " + \
     (f"Le cours du mercredi coûte {_pc}. " if _pc else "") + \
     (f"Le programme 4 semaines coûte {_pp}. " if _pp else "Le programme 4 semaines démarre en février, écris-moi pour réserver ta place. ") + \
     (f"Un coaching individuel coûte {_pk}" + (f", la carte cadeau aussi. " if _pg == _pk else (f", la carte cadeau {_pg}. " if _pg else ". ")) if _pk else "") + \

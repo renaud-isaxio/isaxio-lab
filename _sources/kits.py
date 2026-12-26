@@ -13,6 +13,10 @@ def charge(R):
     D.clear(); FICHES.clear()
     D.update(json.load(open(R + "/_content/kits.json", encoding="utf-8")))
     FICHES.update(json.load(open(R + "/_content/kits-fiches-offertes.json", encoding="utf-8")))
+    for k in D["kits"]:   # un kit au modèle « 3 réflexes » a son propre fichier public : sommaire par catégorie et fiches offertes
+        if k.get("fiches"):
+            k["public"] = json.load(open(R + "/_content/" + k["fiches"], encoding="utf-8"))
+            SOMMAIRES[k["id"]] = [t for c in k["public"]["sommaire"] for t in c["fiches"]]
 
 
 def kit(i):
@@ -20,12 +24,29 @@ def kit(i):
 
 
 def mini():
-    return min(k["prix"] for k in D["kits"])
+    return min(k["prix"] for k in D["kits"] if k["prix"])
+
+
+def maxi():
+    return max(k["prix"] for k in D["kits"] if k["prix"])
+
+
+def prix(x):
+    """Le prix affiché. Pas encore décidé : le repère reste visible, et controles.py bloque la mise en ligne."""
+    return str(x["prix"]) if x["prix"] else "{{PRIX}}"
+
+
+def du_pack():
+    return [k for k in D["kits"] if not k.get("hors_pack")]
 
 
 def manquants():
     """Ce qui empêche d'ouvrir la vente (lu par controles.py)."""
     return [x["nom"] for x in D["kits"] + [D["pack"]] if not x["lien_stripe"]]
+
+
+def sans_prix():
+    return [x["nom"] for x in D["kits"] if not x["prix"]]
 
 
 def lien_kit(K, rc, FL, ident, evt, texte):
@@ -44,14 +65,14 @@ def bloc_achat(K, x, evt):
     """Prix, deux cases obligatoires (art. L221-28, 13°), une case facultative pour les conseils, puis Stripe.
     Sans lien Stripe : un bouton inactif, clairement marqué, que controles.py refuse de laisser partir en ligne."""
     T = K.T
-    if x["lien_stripe"]:
+    if x["lien_stripe"] and x["prix"]:
         btn = (f'<a class="btn rouge" href="{K.A(x["lien_stripe"])}" data-achat data-kit-achat="{x["id"]}" data-prix="{x["prix"]}" aria-disabled="true" tabindex="-1">'
                f'{T("Je le prends · " + str(x["prix"]) + " €")} {K.FLECHE}</a>')
     else:
-        btn = f'<span class="btn rouge inactif" role="note" data-lien-manquant="{x["id"]}">Achat pas encore ouvert</span>'
+        btn = f'<span class="btn rouge inactif" role="note" data-lien-manquant="{x["id"]}">Achat pas encore ouvert</span><!-- LIEN STRIPE À CRÉER APRÈS VALIDATION DU PRIX -->'
     cases = "".join(f'<label class="coche"><input type="checkbox" data-case> <span>{T(c)}</span></label>' for c in D["retractation"])
     return f'''<div class="boite o-prix achat" data-m data-retract>
-        <span class="gros">{x["prix"]}{NB}€<small>TTC, une seule fois</small></span>
+        <span class="gros">{prix(x)}{NB}€<small>TTC, une seule fois</small></span>
         <div class="achat-d"><fieldset class="cases"><legend class="vh">Avant le paiement</legend>{cases}
         <label class="coche"><input type="checkbox" data-conseils> <span>{T(D["conseils"])}</span></label></fieldset>{btn}
         <p class="note" data-retract-aide>Coche les deux premières cases pour continuer. Paiement par Stripe, on ne voit jamais ta carte.</p></div>
@@ -77,10 +98,27 @@ def rendre_fiche(K, f, evt, h="h3"):
     </article>'''
 
 
+def rendre_tache(K, f, evt):
+    """Une fiche offerte du kit « 50 tâches » : même composant, avec les titres des 3 réflexes."""
+    T = K.T
+    blocs = "".join((f"<p>{T(b['avant'])}</p>" if b["avant"] else "") + f'''<pre class="prompt" id="prompt-{evt}-{f["n"]}-{i}" tabindex="0">{K.H.escape(b["prompt"], quote=False)}</pre>
+      <button class="btn" type="button" data-copie="prompt-{evt}-{f["n"]}-{i}">Copier le prompt</button>''' for i, b in enumerate(f["demander"], 1))
+    return f'''<article class="boite fiche-k" id="fiche-{f["n"]}" data-apercu="{evt}" data-m>
+      <p class="rub">Fiche {f["n"]} · offerte</p>
+      <h3>{T(f["t"])}</h3>
+      <p class="intro">{T(f["accroche"])}</p>
+      <div class="fk-2"><p><b>{T("Temps gagné :")}</b>{T(f["gain"])}</p><p><b>{T("Ce que tu donnes à l'IA :")}</b>{T(f["donne"])}</p></div>
+      <p class="fk-t">Demander</p>
+      {blocs}
+      <p class="fk-t">{T("Vérifier :")}</p><p>{T(f["verifier"])}</p>
+      <p class="fk-piege"><b>{T("Protéger :")}</b> {T(f["proteger"])}</p>
+    </article>'''
+
+
 def carte_kit(K, k, rc, FL, evt):
     T = K.T
     return f'''<article class="boite carte" data-gamme="vie" data-m>
-          <div class="haut-c"><span class="badge">{k["nb"]} fiches</span><span class="prix-p">{k["prix"]}{NB}€<span class="vh"> TTC</span></span></div>
+          <div class="haut-c"><span class="badge">{k["nb"]} fiches</span><span class="prix-p">{prix(k)}{NB}€<span class="vh"> TTC</span></span></div>
           <h3><a href="{rc}{k["page"].lstrip("/")}">{T(k["nom"])}</a></h3>
           <p class="pro">{T(k["carte"])}</p>
           <div class="bas"><a class="btn" href="{rc}{k["page"].lstrip("/")}" data-umami-event="{evt}-kit-{k["id"]}" aria-label="{K.A("Voir le kit " + k["court"])}">Voir le kit {FL}</a></div>
@@ -93,7 +131,7 @@ def bloc_accueil(K, FL):
     return f'''<div class="kits-acc" id="kits" data-m>
       <div><p class="rub">Pour avancer seul</p><h3>{K.T("Nos kits pratiques, dès " + str(mini()) + " €")}</h3>
       <p>{K.T("Tes papiers, les devoirs, ton budget. Des fiches avec le prompt à copier, ce que tu vérifies et le piège à éviter.")}</p></div>
-      <ul>{"".join(f'<li><a href="{k["page"].lstrip("/")}" data-umami-event="accueil-kit-{k["id"]}">{K.T(k["court"])}<span>{k["prix"]}{NB}€</span></a></li>' for k in D["kits"])}
+      <ul>{"".join(f'<li><a href="{k["page"].lstrip("/")}" data-umami-event="accueil-kit-{k["id"]}">{K.T(k["court"])}<span>{k["prix"]}{NB}€</span></a></li>' for k in du_pack())}
       <li><a href="kits/#pack" data-umami-event="accueil-pack-kits">Les trois ensemble<span>{p["prix"]}{NB}€</span></a></li></ul>
     </div>'''
 
@@ -111,18 +149,56 @@ def bloc_metiers(K, rc, FL, evt):
   </section>'''
 
 
+def page_taches(K, k, r2, FL, faq):
+    """La page du kit « 50 tâches » (FICHE-PRODUIT.md du 26/12/2026) : mêmes sections que les autres kits, quatre fiches offertes, sommaire par catégorie."""
+    T, i, P = K.T, k["id"], k["public"]
+    fiches = "".join(f'<div{" style=" + chr(34) + "margin-top:clamp(20px,3vw,36px)" + chr(34) if n else ""}>{rendre_tache(K, f, i)}</div>' for n, f in enumerate(P["offertes"]))
+    som, n = "", 1
+    for c in P["sommaire"]:
+        som += f'<p class="fk-t">{T(c["cat"])}</p><ol class="sommaire-k" start="{n}">' + "".join(f"<li data-m>{T(t)}</li>" for t in c["fiches"]) + "</ol>"
+        n += len(c["fiches"])
+    return f'''
+  <section class="page o-couv" data-bloc data-kit-vue="{i}">
+    <p class="o-fil" data-m><a href="{r2}kits/">Les kits</a> · {T(k["court"])}</p>
+    <h1 class="titre" data-m>{V.surligne(K.typo(k["titre"]))}</h1>
+    <p class="chapo" data-m>{T(k["sous_titre"])}</p>
+    <div class="actions" data-m><a class="btn rouge" href="#acheter" data-umami-event="kit-{i}-haut">{T(f"Je le prends · {prix(k)} €")} {FL}</a><a class="btn clair" href="#fiche-offerte">Lire des fiches avant</a></div>
+    <p class="preuve o-preuve" data-m>{T(k["preuve"])}</p>
+  </section>
+  <section class="page bloc" data-bloc>
+    {V.etiquette("Dès ce soir")}
+    <h2 class="t2" data-m>{V.surligne("Ce que tu sauras [faire]")}</h2>
+    {V.sauras([K.typo(x) for x in k["ce_soir"]])}
+    <p class="chapo calcul-k" data-m>{T(k["calcul"])}</p>
+  </section>
+  <section class="page bloc" id="fiche-offerte" data-bloc>
+    {V.etiquette("Lis avant d'acheter")}
+    <h2 class="t2" data-m style="margin-bottom:clamp(20px,3vw,36px)">{V.surligne("Quatre fiches entières, [offertes]")}</h2>
+    {fiches}
+  </section>''' + K.section("Le contenu", f'{k["nb"]} fiches', T(f"Les {k['nb']} tâches"), f'{som}<p class="fk-t">Et aussi</p><ul class="recois-l">{"".join(f"<li data-m><span>{T(b)}</span></li>" for b in k["bonus"])}</ul>') + f'''
+  <section class="page bloc" data-bloc>
+    {K.entete("Pour qui", "")}
+    {K.bloc_qui(dict(pour_qui=k["oui"], pas_pour_qui=k["non"]))}
+  </section>''' + faq(r2, k["faq"]) + V.cloture("Commence [ce soir].", T(k["cloture"]), "", ident="acheter", plus=bloc_achat(K, k, i)) + f'''
+  <section class="page bloc" data-bloc>
+    <div class="encart-k" data-m><p>{T("Tu préfères pratiquer en direct avec moi ?")}<small>{T("Le cours du mercredi midi : une heure en visio, 29 €.")}</small></p><a class="btn clair" href="{r2}ia-au-quotidien/" data-umami-event="kit-{i}-cours">Voir le cours {FL}</a></div>
+  </section>
+  <section class="page bloc" data-bloc><h2 class="t3" data-m style="margin-bottom:clamp(20px,3vw,36px)">Les autres kits</h2><div class="cartes">''' + "".join(carte_kit(K, x, r2, FL, "kit") for x in D["kits"] if x is not k) + "</div></section>" + \
+        V.barre_mobile(f'{T(k["court"])} · {prix(k)}{NB}€', "#acheter", "Je le prends", f"kit-{i}-barre").replace('aria-label="Réserver"', 'aria-label="Acheter"')
+
+
 def fabrique(R, K, ecris, offres, CFG, FL, SITE):
     T, A, typo = K.T, K.A, K.typo
     pk, kits, venir = D["pack"], D["kits"], D["a_venir"]
-    total = sum(k["prix"] for k in kits)
+    total = sum(k["prix"] for k in du_pack())
     rc = "../"
 
     def js(r):
         return f'<script src="{r}kits/kits.js"></script>\n'
 
-    def faq(r):
+    def faq(r, questions=None):
         lis = ""
-        for q in D["faq"]:
+        for q in questions or D["faq"]:
             rep = T(q["r"]).replace("«" + NB + "Retrouver mes kits" + NB + "»", f'<a href="{r}kits/retrouver/">Retrouver mes kits</a>').replace("cours du mercredi midi", f'<a href="{r}ia-au-quotidien/">cours du mercredi midi</a>')
             lis += f'<details data-m><summary>{T(q["q"])}</summary><p>{rep}</p></details>'
         return f'''
@@ -169,6 +245,9 @@ def fabrique(R, K, ecris, offres, CFG, FL, SITE):
     # ── une page par kit
     r2 = "../../"
     for k in kits:
+        if k.get("public"):
+            ecris(k["page"], f'{k["nom"]} · {prix(k)} € · Isaxio Lab', k["desc"], page_taches(K, k, r2, FL, faq), scripts=js(r2))
+            continue
         f = FICHES[k["id"]]
         sommaire = "".join(f"<li data-m>{T(x)}</li>" for x in SOMMAIRES[k["id"]])
         bonus = ["Le mode d'emploi en 3 minutes, et ce qu'on ne colle jamais dans une IA", "La carte mémo : 5 ingrédients pour bien demander, 5 relances quand la réponse déçoit", "Le défi 7 jours, dix minutes par jour"]
@@ -204,7 +283,7 @@ def fabrique(R, K, ecris, offres, CFG, FL, SITE):
     <div class="encart-k" data-m><p>{T("Tu préfères pratiquer en direct avec moi ?")}<small>{T("Le cours du mercredi midi : une heure en visio, 29 €.")}</small></p><a class="btn clair" href="{r2}ia-au-quotidien/" data-umami-event="kit-{k["id"]}-cours">Voir le cours {FL}</a></div>
   </section>''' + K.section("Pas prêt ?", "", T("Reçois une fiche gratuite par email"),
             f'<p class="o-avant" data-m>{T("« Écrire un mail délicat », avec le prompt à copier. Tu la gardes, même si tu n" + chr(39) + "achètes rien.")}</p>{rattrapage}<p class="note" style="margin-top:14px">{T("Et chaque jeudi, une grande question sur l" + chr(39) + "IA :")} <a href="{LAB_LETTRE}kit" target="_blank" rel="noopener" data-umami-event="kit-{k["id"]}-lettre">la lettre du jeudi</a>, gratuite.</p>') + \
-            '\n  <section class="page bloc" data-bloc><h2 class="t3" data-m style="margin-bottom:clamp(20px,3vw,36px)">Les autres kits</h2><div class="cartes c2">' + "".join(carte_kit(K, x, r2, FL, "kit") for x in autres) + "</div></section>" + \
+            '\n  <section class="page bloc" data-bloc><h2 class="t3" data-m style="margin-bottom:clamp(20px,3vw,36px)">Les autres kits</h2><div class="cartes{"" if len(autres) > 2 else " c2"}">' + "".join(carte_kit(K, x, r2, FL, "kit") for x in autres) + "</div></section>" + \
             V.barre_mobile(f'{T(k["court"])} · {k["prix"]}{NB}€', "#acheter", "Je le prends", f'kit-{k["id"]}-barre').replace('aria-label="Réserver"', 'aria-label="Acheter"')
         ecris(k["page"], f'{k["nom"]} · {k["prix"]} € · Isaxio Lab', k["desc"], corps.replace(f'href="{rc}"', f'href="{r2}kits/"').replace(f'href="{rc}#pack"', f'href="{r2}kits/#pack"'), scripts=js(r2))
 

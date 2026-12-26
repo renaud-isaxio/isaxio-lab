@@ -25,6 +25,7 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 - Le programme 4 semaines ouvre aussi les 3 kits.
 - Partage suspect : Renaud reçoit une alerte, l'accès n'est jamais coupé tout seul.
 - Contenu : `prive/kits/` (ignoré par git), fabriqué par `fabrique.py` dans `07 - Coaching/10 - Kits/sources`. À relancer avant un déploiement si un kit change.
+- Kit « 50 tâches » : `python3 fabrique_taches.py` puis `node pdf.mjs` dans `07 - Coaching/10 - Kits/sources/50-taches` (crée `prive/kits/taches.json` et `50-prompts.docx`, et le PDF maître privé). À lancer AVANT `wrangler deploy`, sinon le kit payé ne s'ouvre pas. Lien Stripe : `LIEN_KIT_TACHES`.
 - Mise en service, dans l'ordre : `npx wrangler d1 create lab-isaxio-kits`, coller `database_id` dans wrangler.toml, `npx wrangler d1 migrations apply lab-isaxio-kits --remote`, remplir les 4 `LIEN_…` des kits, `npx wrangler deploy`, puis mettre le site en ligne.
 - Bancs : `node test-espace.mjs` et `node test-paiements.mjs` (aucun envoi réel).
 - `RESEND_URL`, `BASE_ESPACE` et `ORIGINE_SITE` ne servent qu'aux essais locaux (`.dev.vars`).

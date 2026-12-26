@@ -8,7 +8,7 @@ Tout push sur `main` publie le site en une minute : travailler sur une branche. 
 - `/` accueil, `/ia-au-quotidien/` (cours du mercredi, Stripe, CGV, mentions légales, merci) : la page du cours et ses pages légales sont écrites à la main. Le générateur n'y remplit que deux emplacements (`<!--garantie-->`, `<!--places-->`).
 - Catalogue, fabriqué à partir de `_content/offres.json` : `/gratuit/`, `/quiz/`, `/kits/`, `/seance/`, `/cadeau/`, `/dirigeants/` (scan en haut, `#scan`), `/equipes/`.
 - Brouillons, construits mais liés nulle part et hors `sitemap.xml` : `/cohorte/`, `/soiree/`.
-- Kits (`_sources/kits.py`, données dans `_content/kits.json`) : `/kits/`, trois pages produit, `/kits/merci/`, `/kits/retrouver/`, `/kits/fiche-offerte/`. `/boutique/…` renvoie vers `/kits/`. Le contenu payant n'est jamais dans ce dépôt.
+- Kits (`_sources/kits.py`, données dans `_content/kits.json`) : `/kits/`, trois pages produit, `/kits/merci/`, `/kits/retrouver/`, `/kits/fiche-offerte/`. `/boutique/…` renvoie vers `/kits/`. Le contenu payant n'est jamais dans ce dépôt. Le kit « 50 tâches » a sa propre page (`page_taches`), son sommaire et ses 4 fiches offertes dans `_content/kit-taches.json`. `prix: null` affiche {{PRIX}} et bloque la mise en ligne.
 - `/cgv/` (`_sources/cgv.py`) : conditions communes à toutes les offres. `/ia-au-quotidien/cgv/` y renvoie.
 - Anciennes adresses : une page minimale `noindex` renvoie vers l'accueil (`redirection()` dans `_sources/catalogue.py`). Le contenu retiré le 22/12/2026 est rangé dans `_archives/` (voir son `LISEZ-MOI.md`).
 

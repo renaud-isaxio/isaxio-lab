@@ -24,8 +24,8 @@ import kits as KT
 KT.charge(R)
 par_id = {o['id']: o for o in offres}
 AFFICHES = {re.sub(r'\D', '', K.prix_texte(o)) for o in offres if o['statut'] != 'draft' and K.prix_texte(o)}
-_kp = [k['prix'] for k in KT.D['kits']]
-KITS_PRIX = {str(x) for x in _kp + [KT.D['pack']['prix'], sum(_kp), sum(_kp) - KT.D['pack']['prix']]}   # prix des kits, total séparé, économie du pack
+_kp = [k['prix'] for k in KT.du_pack()]
+KITS_PRIX = {str(x) for x in _kp + [k['prix'] for k in KT.D['kits'] if k['prix'] and k.get('hors_pack')] + [KT.D['pack']['prix'], sum(_kp), sum(_kp) - KT.D['pack']['prix']]}   # prix des kits, total séparé, économie du pack
 EXEMPLES = {'7', '95'} | {re.sub(r'\D', '', m) for f in KT.FICHES.values() for m in re.findall(r'(\d[\d ]*)(?:,\d+)?\s*€', f['avant'] + f['situation'] + f['apres'])}   # montants inventés des fiches offertes
 CERCLE = {re.sub(r'\D', '', x) for fo in par_id['cercle']['formules'] for x in re.findall(r'\d[\d  ]*\s?€', fo['prix'])}
 PUBLICS = AFFICHES | CERCLE | {'0'}
@@ -152,7 +152,7 @@ def cible(h):
     if h.startswith('mailto:'): h = 'écrire : ' + re.sub(r'.*subject=([^&]*).*', r'\1', h)
     if 'scan' in h.lower(): return 'le scan offert'   # la section #scan et sa réservation : une seule action
     return re.sub(r'^(\.\./)+', '/', h)
-for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits', 'kits/papiers-et-courriers', 'kits/devoirs-et-enfants', 'kits/budget-familial', 'kits/merci', 'kits/retrouver'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
+for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits', 'kits/papiers-et-courriers', 'kits/devoirs-et-enfants', 'kits/budget-familial', 'kits/50-taches', 'kits/merci', 'kits/retrouver'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
     doc = open(f'{R}/{p}/index.html' if p else f'{R}/index.html', encoding='utf-8').read()
     corps = re.search(r'<main.*?</main>', doc, re.S).group(0) + ''.join(re.findall(r'<aside class="barre-mob.*?</aside>', doc, re.S))
     corps = re.sub(r'<section class="page bloc" id="(formules|offres-pro)".*?</section>', '', corps, flags=re.S)   # les cartes de formules ont chacune leur bouton
@@ -165,7 +165,7 @@ prive = os.path.join(R, '_serveur/prive/kits')
 if os.path.isdir(prive):
     fuite = []
     publics = {f: visible(open(os.path.join(R, f), encoding='utf-8').read()) if f.endswith('.html') else open(os.path.join(R, f), encoding='utf-8').read() for f in textes}
-    offertes = {f['t'] for f in KT.FICHES.values()}
+    offertes = {f['t'] for f in KT.FICHES.values()} | {f['t'] for k in KT.D['kits'] if k.get('public') for f in k['public']['offertes']}
     for k in KT.D['kits']:
         P = json.load(open(f'{prive}/{k["id"]}.json', encoding='utf-8'))
         dis([f['t'] for f in P['fiches']] == KT.SOMMAIRES[k['id']] and len(P['fiches']) == k['nb'], f'{k["id"]} : le sommaire affiché est celui du kit livré ({k["nb"]} fiches)')
@@ -173,11 +173,15 @@ if os.path.isdir(prive):
             if fi['t'] in offertes: continue
             for f, v in publics.items():
                 v = v.replace('\u202f', ' ').replace('\xa0', ' ')
-                if fi['piege'][:60] in v or fi['prompt'].split('\n')[-1][:60] in v: fuite.append(f'{fi["t"]} dans {f}')
+                extraits = [fi['accroche'], fi['proteger'], *(b['prompt'].split('\n\n')[0] for b in fi['demander'])] if 'demander' in fi else [fi['piege'][:60], fi['prompt'].split('\n')[-1][:60]]
+                if any(x in v or x in v.replace('\\n', '\n') for x in extraits): fuite.append(f'{fi["t"]} dans {f}')
     dis(not fuite, 'aucune fiche payante lisible dans le dépôt public' + (' → ' + ', '.join(fuite[:5]) if fuite else ''))
 bloquants = ['lien Stripe manquant : ' + n for n in KT.manquants()]
+bloquants += ['prix pas encore décidé ({{PRIX}} affiché) : ' + n for n in KT.sans_prix()]
+reperes = [f for f in pages_html if '{{' in open(os.path.join(R, f), encoding='utf-8').read()]
+dis(bool(KT.sans_prix()) or not reperes, 'aucun repère {{…}} oublié dans une page' + (' → ' + ', '.join(reperes) if reperes else ''))
 toml = open(R + '/_serveur/wrangler.toml', encoding='utf-8').read()
-bloquants += [f'{v} vide dans wrangler.toml (paiement non livré)' for v in ('LIEN_KIT_PAPIERS', 'LIEN_KIT_DEVOIRS', 'LIEN_KIT_BUDGET', 'LIEN_PACK_KITS') if re.search(v + r'\s*=\s*""', toml)] + (['base D1 pas encore créée (wrangler.toml)'] if 'A-REMPLIR' in toml else [])
+bloquants += [f'{v} vide dans wrangler.toml (paiement non livré)' for v in ('LIEN_KIT_PAPIERS', 'LIEN_KIT_DEVOIRS', 'LIEN_KIT_BUDGET', 'LIEN_PACK_KITS', 'LIEN_KIT_TACHES') if re.search(v + r'\s*=\s*""', toml)] + (['base D1 pas encore créée (wrangler.toml)'] if 'A-REMPLIR' in toml else [])
 for x in bloquants: print('⛔ avant la mise en ligne :', x)
 if bloquants and '--branche' not in sys.argv: ko += len(bloquants)
 print(f'{ko} échec(s)' if ko else 'contrôles : tout est bon'); sys.exit(1 if ko else 0)
