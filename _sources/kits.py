@@ -128,7 +128,8 @@ def carte_kit(K, k, rc, FL, evt):
 def bloc_accueil(K, FL):
     """Accueil : la première marche payante, juste avant le cours."""
     p = D["pack"]
-    return f'''<div class="kits-acc" id="kits" data-m>
+    vedette = "".join(f'<div class="encart-k" data-m><p>{K.T(k["nom"])}<small>{K.T(k["sous_titre"])}</small></p><a class="btn" href="{k["page"].lstrip("/")}" data-umami-event="accueil-kit-{k["id"]}">{K.T(f"Voir le kit · {prix(k)} €")} {FL}</a></div>' for k in D["kits"] if k.get("accueil"))
+    return vedette + f'''<div class="kits-acc" id="kits" data-m>
       <div><p class="rub">Pour avancer seul</p><h3>{K.T("Nos kits pratiques, dès " + str(mini()) + " €")}</h3>
       <p>{K.T("Tes papiers, les devoirs, ton budget. Des fiches avec le prompt à copier, ce que tu vérifies et le piège à éviter.")}</p></div>
       <ul>{"".join(f'<li><a href="{k["page"].lstrip("/")}" data-umami-event="accueil-kit-{k["id"]}">{K.T(k["court"])}<span>{k["prix"]}{NB}€</span></a></li>' for k in du_pack())}

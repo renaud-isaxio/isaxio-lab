@@ -16,7 +16,8 @@ const DE = 'Renaud · Isaxio Lab <renaud@isaxio.com>';
 export const KITS = { papiers: "L'IA pour tes papiers et courriers", devoirs: "Devoirs et révisions avec l'IA", budget: 'Ton budget familial clair en 20 minutes',
   taches: "50 tâches que tu ne feras plus jamais à la main avec l'IA" };
 export const PRODUITS = { 'kit-papiers': ['papiers'], 'kit-devoirs': ['devoirs'], 'kit-budget': ['budget'], 'pack-kits': ['papiers', 'devoirs', 'budget'],
-  'kit-taches': ['taches'] };   // hors du pack et du programme tant que Renaud n'a pas décidé
+  'kit-taches': ['taches'],   // vendu seul, hors du pack (décision de Renaud, 26/12/2026)
+  'kits-programme': ['papiers', 'devoirs', 'budget', 'taches'] };   // tous les kits, compris dans le programme
 // le fichier à télécharger d'un kit : [fichier privé, nom donné à l'acheteur, type]
 const FICHIERS_KIT = { budget: ['budget-familial.xlsx', 'budget-familial-isaxio.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
   taches: ['50-prompts.docx', '50-prompts-isaxio.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'] };
@@ -307,7 +308,7 @@ export function textesKit(etape, p, x) {
 // kits compris dans le programme 4 semaines
 export async function offrirKits(env, s, { email, prenom }) {
   if (!env.DB) throw new Error('base D1 absente');
-  await enregistrerAchat(env, s.id, email, 'pack-kits', '');
+  await enregistrerAchat(env, s.id, email, 'kits-programme', '');
   const lien = await creerLienMagique(env, email, { graine: s.id, duree: 7 * J });
   const paras = [`Salut ${esc(prenom || 'à toi')},`, 'Tous les kits sont compris dans ton programme. Tu peux déjà les ouvrir :', `<a href="${lien}">Ouvrir mes kits</a>`,
     `Ce lien est personnel et dure 7 jours. Ensuite, tu en demandes un nouveau ici : <a href="${LAB}/kits/retrouver/">retrouver mes kits</a>`, 'Pas besoin de tout lire avant le premier live. Commence par une fiche qui te sert cette semaine.', 'Renaud'];

@@ -65,7 +65,8 @@ ok(r.status === 200 && (h.match(/data-copie=/g) || []).length === 12 && (h.match
 ok(/noindex/.test(r.headers.get('X-Robots-Tag')) && /no-store/.test(r.headers.get('Cache-Control')), 'kit : jamais indexé, jamais mis en cache');
 r = await lire('/espace/kit/budget'); ok(r.status === 403, 'kit non acheté : refusé');
 r = await lire('/espace/fichier/budget'); ok(r.status === 403, 'tableur non acheté : refusé');
-for (const c of ['/espace/', '/espace/kit/papiers', '/espace/fichier/budget']) { r = await appel(c); ok(r.status === 401, 'sans session : ' + c + ' refusé'); }
+for (const c of ['/espace/', '/espace/kit/papiers', '/espace/fichier/budget', '/espace/kit/taches', '/espace/fichier/taches']) { r = await appel(c); ok(r.status === 401, 'sans session : ' + c + ' refusé'); }
+r = await appel('/prive/kits/50-prompts.docx'); ok(r.status === 404, 'le fichier des 50 prompts n\'a pas d\'adresse publique');
 r = await appel('/prive/kits/papiers.json'); ok(r.status === 404, 'le fichier du kit n\'a pas d\'adresse publique');
 
 // 4. pack, avec accord pour les conseils
@@ -83,10 +84,10 @@ r = await appel(stop.replace(/s=[0-9a-f]{4}/, 's=0000')); ok(r.status === 403, '
 // 4 bis. le programme comprend les kits
 journal = []; r = await payer({ id: 'cs_prog', payment_link: 'plink_prog', amount_total: 29700, customer_details: { email: 'eleve@example.com', name: 'Sacha' } });
 const eleve = journal.filter((j) => j.a === 'eleve@example.com');
-ok(r.status === 200 && eleve.some((j) => /kits/.test(j.sujet) && lienDe(j)) && eleve.some((j) => /Bienvenue/.test(j.sujet)) && sql.prepare("SELECT COUNT(*) n FROM achats WHERE email = 'eleve@example.com'").get().n === 3, 'programme : bienvenue et accès aux 3 kits');
+ok(r.status === 200 && eleve.some((j) => /kits/.test(j.sujet) && lienDe(j)) && eleve.some((j) => /Bienvenue/.test(j.sujet)) && sql.prepare("SELECT COUNT(*) n FROM achats WHERE email = 'eleve@example.com'").get().n === 4, 'programme : bienvenue et accès à tous les kits, dont les 50 tâches');
 
 // 4 ter. le kit « 50 tâches » (brief du 26/12/2026) : hors du pack, fichier Word des prompts en plus
-journal = []; r = await payer({ id: 'cs_t', payment_link: 'plink_taches', amount_total: 1900, client_reference_id: 'renonciation-1798099000', customer_details: { email: 'noa@example.com', name: 'Noa' } });
+journal = []; r = await payer({ id: 'cs_t', payment_link: 'plink_taches', amount_total: 5900, client_reference_id: 'renonciation-1798099000', customer_details: { email: 'noa@example.com', name: 'Noa' } });
 const noa = journal.filter((j) => j.a === 'noa@example.com');
 ok(r.status === 200 && noa.length === 2 && /50 tâches/.test(noa[0].sujet) && sql.prepare("SELECT COUNT(*) n FROM achats WHERE email = 'noa@example.com'").get().n === 1, '50 tâches : payé, livré, un seul kit ouvert');
 ok(!/5 relances|au début du kit/.test(noa[1].texte) && !/[—;]/.test(noa.map((j) => j.texte).join(' ')), '50 tâches : l\'email J+2 ne cite pas une carte mémo qui n\'est pas la sienne');

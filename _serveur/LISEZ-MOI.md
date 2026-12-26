@@ -22,7 +22,7 @@ Le dossier `_serveur/` n'est pas publié par GitHub Pages (il commence par `_`).
 
 ## Kits (24/12/2026) : espace privé, prêt sur la branche `boutique-kits`
 - `espace.js` : `/espace/…` (lien personnel par email, session de 30 jours, kits, tableur, « Retrouver mes kits »), livraison après paiement et emails J0, J+2, J+5, J+10. J+5 et J+10 seulement si la case facultative est cochée.
-- Le programme 4 semaines ouvre aussi les 3 kits.
+- Le programme 4 semaines ouvre aussi tous les kits, dont « 50 tâches » (`kits-programme` dans espace.js : y ajouter chaque nouveau kit).
 - Partage suspect : Renaud reçoit une alerte, l'accès n'est jamais coupé tout seul.
 - Contenu : `prive/kits/` (ignoré par git), fabriqué par `fabrique.py` dans `07 - Coaching/10 - Kits/sources`. À relancer avant un déploiement si un kit change.
 - Kit « 50 tâches » : `python3 fabrique_taches.py` puis `node pdf.mjs` dans `07 - Coaching/10 - Kits/sources/50-taches` (crée `prive/kits/taches.json` et `50-prompts.docx`, et le PDF maître privé). À lancer AVANT `wrangler deploy`, sinon le kit payé ne s'ouvre pas. Lien Stripe : `LIEN_KIT_TACHES`.

@@ -1,7 +1,7 @@
 """/cgv/ : les conditions de vente de toutes les offres (brief du 24/12/2026, §8.5). Les prix viennent d'offres.json et de kits.json.
 Texte à faire relire (voir A-VALIDER-renaud.md). MEDIATEUR dans config.json : nom, adresse et site du médiateur. Vide = la phrase d'attente des CGV reste affichée (choix de Renaud du 24/12/2026, non bloquant)."""
 import kits as KT
-VERSION = "24 décembre 2026"
+VERSION = "26 décembre 2026"
 
 
 def fabrique(R, K, ecris, offres, CFG, D, SITE):
@@ -16,7 +16,7 @@ def fabrique(R, K, ecris, offres, CFG, D, SITE):
     corps = f'''
   <section class="page o-couv legal-p">
     <h1 class="titre">Conditions générales de vente</h1>
-    <p class="note" style="margin-top:16px">Version du {VERSION}. Elle remplace celle du 27 novembre 2026.</p>
+    <p class="note" style="margin-top:16px">Version du {VERSION}. Elle remplace celle du 24 décembre 2026.</p>
     <h2>1. Qui vend</h2>
     <p>Les offres d'Isaxio Lab sont vendues par <b>Bertrand Conseil</b>, SAS au capital de 100{nb}€, dont le siège est au 14 rue Bausset, 75015 Paris, immatriculée au Registre national des entreprises sous le numéro SIREN 935 037 606, TVA intracommunautaire FR94 935 037 606. Ci-après «{nb}le vendeur{nb}».</p>
     <p>Contact{nb}: {mail}, téléphone +33 6 27 18 77 22.</p>

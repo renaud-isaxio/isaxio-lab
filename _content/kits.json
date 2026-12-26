@@ -1,5 +1,5 @@
 {
- "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). prix null = pas encore décidé : {{PRIX}} s'affiche et la mise en ligne est bloquée. hors_pack = vendu à part, ni dans le pack ni sur l'accueil. Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
+ "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). prix null = pas encore décidé : {{PRIX}} s'affiche et la mise en ligne est bloquée. hors_pack = vendu à part, jamais dans le pack. accueil = mis en avant sur la page d'accueil. Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
  "pack": {"id": "pack-kits", "nom": "Le pack 3 kits", "prix": 27, "lien_stripe": "https://buy.stripe.com/cNi8wR78y8ln0Qa5Dn7wA0a", "phrase": "Papiers, devoirs et budget, tous les trois dans ton espace."},
  "kits": [
   {
@@ -40,7 +40,8 @@
    "page": "/kits/50-taches/",
    "nom": "50 tâches que tu ne feras plus jamais à la main avec l'IA",
    "court": "50 tâches",
-   "prix": null,
+   "prix": 59,
+   "accueil": true,
    "lien_stripe": "",
    "nb": 50,
    "hors_pack": true,
