@@ -137,6 +137,14 @@ def bloc_accueil(K, FL):
     </div>'''
 
 
+def une_accueil(K, FL):
+    """Tout en haut de l'accueil : le kit mis en avant. Jamais de prix barré : aucun prix plus élevé n'a été pratiqué."""
+    return "".join(f'''<section class="page" aria-label="{K.A("Le kit à la une")}"><a class="une-k" href="{k["page"].lstrip("/")}" data-umami-event="accueil-une-{k["id"]}">
+      <div><p class="badge">Nouveau kit</p><h2>{K.T(k["nom"])}</h2><p class="une-t">{K.T(f"{k['nb']} fiches prêtes à l'emploi pour tes papiers, ton budget, ta famille et ton travail. Accès immédiat.")}</p></div>
+      <div class="une-p"><p><b>{prix(k)}{NB}€</b><small>TTC, payé une seule fois</small></p><span class="btn">Je découvre le kit {FL}</span></div>
+    </a></section>''' for k in D["kits"] if k.get("accueil"))
+
+
 def bloc_metiers(K, rc, FL, evt):
     ks = [k for k in D["a_venir"] if k["gamme"] == "metier"]
     cartes = "".join(f'<article class="boite carte"><p class="rub">En préparation</p><h3>{K.T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{K.T(e)}</li>" for e in k["exemples"])}</ul></article>' for k in ks)

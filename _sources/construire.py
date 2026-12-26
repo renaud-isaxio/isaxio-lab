@@ -249,6 +249,7 @@ accueil = haut("", "Isaxio Lab · Prends l'IA en main, sans peur ni jargon",
     "https://lab.isaxio.com/", CSS_A, '<link rel="stylesheet" href="catalogue.css">\n') + \
 tete("", K.menu(""), "./") + f'''
 <main>
+  {K.KT.une_accueil(K, FL)}
   <section class="page" data-bloc>
     <div class="hero-s sombre">
       <div>
