@@ -51,6 +51,28 @@ async function resend(chemin, cle, corps) {
   return r.json();
 }
 
+// déjà passée par un formulaire ? (INSCRIPTION n'est posée qu'ici). En cas de doute, on répond non : mieux vaut un doublon qu'une inscription perdue
+async function dejaInscrit(email, cle) {
+  try {
+    const r = await fetch('https://api.resend.com/contacts/' + encodeURIComponent(email), { method: 'GET', headers: { Authorization: 'Bearer ' + cle } });
+    if (!r.ok) return false;
+    const i = ((await r.json()).properties || {}).INSCRIPTION;
+    return Boolean(i && typeof i === 'object' ? i.value : i);
+  } catch { return false; }
+}
+
+// la ressource seule, pour quelqu'un qui a déjà eu (ou reçoit déjà) la séquence de bienvenue
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function emailRessource(email, prenom, res) {
+  const fin = ['Une question ? Réponds simplement à cet email, c\'est Renaud qui lit.', 'Renaud et Karim, Isaxio Lab'];
+  const paras = ['Salut ' + esc(prenom) + ',', 'Voilà ce que tu as demandé, ' + esc(res.nom) + ' : <a href="' + esc(res.lien) + '">' + esc(res.lien) + '</a>', ...fin];
+  return {
+    from: 'Renaud · Isaxio Lab <renaud@isaxio.com>', to: [email], reply_to: 'renaud@isaxio.com', subject: 'Ta ressource est là',
+    html: '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a1612;max-width:560px">' + paras.map((p) => '<p>' + p + '</p>').join('') + '</div>',
+    text: ['Salut ' + prenom + ',', 'Voilà ce que tu as demandé, ' + res.nom + ' : ' + res.lien, ...fin].join('\n\n'),
+  };
+}
+
 export async function traiter(req, env) {
   const origine = req.headers.get('Origin') || '';
   if (origine !== ORIGINE) return new Response('Origine refusée', { status: 403 });
@@ -76,8 +98,11 @@ export async function traiter(req, env) {
   // un champ vide n'efface pas ce qu'un formulaire précédent a enregistré (kit choisi, profil du quiz)
   for (const k of ['PROFIL', 'COULOIR', 'KIT', 'FORMULE']) if (!proprietes[k]) delete proprietes[k]; // reste vrai même si la personne remplit ensuite un autre formulaire
   try {
+    const deja = await dejaInscrit(email, env.RESEND_API_KEY); // à lire avant d'écrire le contact
     await resend('/contacts', env.RESEND_API_KEY, { email, first_name: prenom, unsubscribed: false, properties: proprietes });
-    await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
+    // la séquence de bienvenue ne part qu'une fois par personne ; ensuite, seulement la ressource demandée
+    if (deja) await resend('/emails', env.RESEND_API_KEY, emailRessource(email, prenom, res));
+    else await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
     if (env.SEGMENT_INSCRITS) await resend('/contacts/' + encodeURIComponent(email) + '/segments/' + env.SEGMENT_INSCRITS, env.RESEND_API_KEY, {}).catch(() => {});
   } catch (e) {
     await alerte(env, 'formulaire', `${d.source} · ${e.message}`);

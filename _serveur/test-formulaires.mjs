@@ -1,0 +1,33 @@
+// Banc d'essai du formulaire : une personne ne reçoit la séquence de bienvenue qu'une seule fois.
+// Rien n'est envoyé : les appels à Resend sont interceptés. Usage : node _serveur/test-formulaires.mjs
+import { traiter } from './formulaires.js';
+import assert from 'node:assert/strict';
+
+let appels, contact;
+globalThis.fetch = async (url, o = {}) => {
+  const chemin = url.replace('https://api.resend.com', ''), corps = o.body ? JSON.parse(o.body) : null;
+  appels.push({ m: o.method || 'GET', chemin, corps });
+  if ((o.method || 'GET') === 'GET') return new Response(JSON.stringify(contact.corps || {}), { status: contact.statut });
+  return new Response('{"id":"x"}');
+};
+let ip = 0;
+async function envoyer(avant, donnees = {}) {
+  appels = []; contact = avant;
+  const r = await traiter(new Request('https://x/', { method: 'POST', headers: { Origin: 'https://lab.isaxio.com', 'CF-Connecting-IP': 'ip' + ip++ },
+    body: JSON.stringify({ email: 'Camille@example.com', prenom: 'Camille', consentement: 'oui', source: 'gratuit-voix', ...donnees }) }), { RESEND_API_KEY: 'x', SEGMENT_INSCRITS: 'seg' });
+  return { statut: r.status, sequence: appels.filter((a) => a.chemin === '/events/send').length, emails: appels.filter((a) => a.chemin === '/emails').map((a) => a.corps), contacts: appels.filter((a) => a.chemin === '/contacts').length };
+}
+const inscrit = { statut: 200, corps: { properties: { INSCRIPTION: { value: '2026-12-22', type: 'string' } } } };
+const cas = {
+  'nouvelle personne : séquence, pas de mail direct': async () => { const r = await envoyer({ statut: 404 }); assert.deepEqual([r.statut, r.sequence, r.emails.length, r.contacts], [200, 1, 0, 1]); },
+  'déjà inscrite : la ressource seule': async () => {
+    const r = await envoyer(inscrit); assert.deepEqual([r.statut, r.sequence, r.emails.length, r.contacts], [200, 0, 1, 1]);
+    assert.deepEqual(r.emails[0].to, ['camille@example.com']); assert.match(r.emails[0].html, /checklist-voix\.pdf/); assert.match(r.emails[0].text, /checklist-voix\.pdf/);
+  },
+  'cliente jamais inscrite par un formulaire : séquence': async () => { const r = await envoyer({ statut: 200, corps: { properties: { SOURCE: { value: 'achat' } } } }); assert.deepEqual([r.sequence, r.emails.length], [1, 0]); },
+  'lecture du contact en panne : inscription gardée': async () => { const r = await envoyer({ statut: 500 }); assert.deepEqual([r.statut, r.sequence], [200, 1]); },
+  'prénom avec du HTML : neutralisé': async () => { const r = await envoyer(inscrit, { prenom: '<b>x</b>' }); assert.ok(!r.emails[0].html.includes('<b>')); },
+};
+let rates = 0;
+for (const [nom, f] of Object.entries(cas)) try { await f(); console.log('ok   ', nom); } catch (e) { rates++; console.log('RATÉ ', nom, '·', e.message.split('\n')[0]); }
+process.exit(rates ? 1 : 0);

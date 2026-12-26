@@ -28,7 +28,7 @@ export const MODELES = [
       'Donc pour tout ce qui compte (argent, santé, papiers, travail), tu vérifies.',
       'Petit exercice pour aujourd\'hui : demande-lui quelque chose que tu connais par cœur, ton métier, ta ville, ton sport. Et regarde où elle se trompe. Tu vas voir, ça rassure, et ça rend beaucoup plus fort.', 'Renaud'] },
   { alias: 'lab-bienvenue-3', name: 'Lab · bienvenue 3 · une heure, plus à côté', subject: 'Une heure, et tu ne passes plus à côté',
-    paras: ['Salut {{{PRENOM}}},', 'Si tu veux vraiment prendre l\'IA en main, sans y passer tes soirées, on fait un cours d\'une heure le mercredi midi, en visio. Pour débutants, sans rien installer. 20 €.',
+    paras: ['Salut {{{PRENOM}}},', 'Si tu veux vraiment prendre l\'IA en main, sans y passer tes soirées, on fait un cours d\'une heure le mercredi midi, en visio. Pour débutants, sans rien installer. 29 €.',
       'En une heure : comment poser une bonne question, à quoi ça sert vraiment au quotidien et au travail, et comment repérer les erreurs et les arnaques.',
       'Les prochaines dates : <a href="https://lab.isaxio.com/ia-au-quotidien/">lab.isaxio.com/ia-au-quotidien/</a>',
       'Et si tu préfères une séance rien que pour toi, ou si c\'est pour ton entreprise, réponds à cet email.' + (GARANTIE ? '<br>Et si l\'heure ne t\'apporte rien, on te rembourse.' : ''), 'Renaud'] },

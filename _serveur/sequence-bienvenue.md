@@ -1,7 +1,7 @@
 # Séquence de bienvenue (Resend, automatisation « Bienvenue Isaxio Lab »)
 
 Version du 22/12/2026 (brief « sans manifeste », §6). Source exacte des textes : `sequence-sans-manifeste.mjs` (qui met aussi à jour les modèles dans Resend).
-Déclencheur : l'événement `lab.inscription`. Email 1 tout de suite, email 2 à J+2, email 3 à J+5. Expéditeur « Renaud · Isaxio Lab » <renaud@isaxio.com>, lien de désinscription en bas.
+Déclencheur : l'événement `lab.inscription`. Elle ne part qu'une fois par personne : aux inscriptions suivantes, `formulaires.js` envoie seulement la ressource demandée (banc d'essai : `test-formulaires.mjs`). Email 1 tout de suite, email 2 à J+2, email 3 à J+5. Expéditeur « Renaud · Isaxio Lab » <renaud@isaxio.com>, lien de désinscription en bas.
 
 ## Email 1 · Ta ressource est là
 > Salut {{PRENOM}},
@@ -19,7 +19,7 @@ Déclencheur : l'événement `lab.inscription`. Email 1 tout de suite, email 2 �
 
 ## Email 3 · Une heure, et tu ne passes plus à côté
 > Salut {{PRENOM}},
-> Si tu veux vraiment prendre l'IA en main, sans y passer tes soirées, on fait un cours d'une heure le mercredi midi, en visio. Pour débutants, sans rien installer. 20 €.
+> Si tu veux vraiment prendre l'IA en main, sans y passer tes soirées, on fait un cours d'une heure le mercredi midi, en visio. Pour débutants, sans rien installer. 29 €.
 > En une heure : comment poser une bonne question, à quoi ça sert vraiment au quotidien et au travail, et comment repérer les erreurs et les arnaques.
 > Les prochaines dates : lab.isaxio.com/ia-au-quotidien/
 > Et si tu préfères une séance rien que pour toi, ou si c'est pour ton entreprise, réponds à cet email.
