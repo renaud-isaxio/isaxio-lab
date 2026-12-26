@@ -42,7 +42,7 @@
    "court": "50 tâches",
    "prix": 59,
    "accueil": true,
-   "lien_stripe": "",
+   "lien_stripe": "https://buy.stripe.com/00wdRbeB0bxzbuOe9T7wA0b",
    "nb": 50,
    "hors_pack": true,
    "fiches": "kit-taches.json",
