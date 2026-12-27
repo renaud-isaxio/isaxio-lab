@@ -11,7 +11,7 @@ async function signe(corps, t) {
   const s = await crypto.subtle.sign('HMAC', k, enc.encode(t + '.' + corps));
   return 't=' + t + ',v1=' + [...new Uint8Array(s)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
-const INFOS = { programme: { dates: ['2027-02-04T19:00', '2027-02-11T19:00', '2027-02-18T19:00', '2027-02-25T19:00'], duree_min: 75, bonus_fin: '2027-01-20' }, passage_pack: { lien: '', prix: 150 } };
+const INFOS = { programme: { dates: ['2027-02-04T20:30', '2027-02-11T20:30', '2027-02-18T20:30', '2027-02-25T20:30'], duree_min: 75, bonus_fin: '2027-01-20' }, passage_pack: { lien: '', prix: 150 } };
 let journal = [], contact = { status: 404, props: {} };
 const faux = async (url, o = {}) => {
   if (url.includes('infos.json')) return new Response(JSON.stringify(INFOS), { status: 200 });

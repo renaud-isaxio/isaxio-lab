@@ -28,7 +28,7 @@ def ics(R, K, o):
 
 def liste_dates(K, o):
     se = o["session"]
-    lis = "".join(f'<li data-m><span>Live {k}</span><div><b>{K.T(K.date_fr(d).capitalize())}</b>, {int(d[11:13])}{K.NBSP}h, {se["duree_min"]}{K.NBSP}minutes</div></li>'
+    lis = "".join(f'<li data-m><span>Live {k}</span><div><b>{K.T(K.date_fr(d).capitalize())}</b>, {int(d[11:13])}{K.NBSP}h{K.NBSP + d[14:16] if d[14:16] != "00" else ""}, {se["duree_min"]}{K.NBSP}minutes</div></li>'
                   for k, d in enumerate(se["lives"], 1))
     return f'<ol class="o-pas">{lis}</ol>'
 

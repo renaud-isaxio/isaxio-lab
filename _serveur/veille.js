@@ -39,6 +39,15 @@ export async function alerte(env, type, detail, f = fetch, maintenant = Date.now
   } catch { /* une alerte qui échoue ne casse jamais la réponse */ }
 }
 
+// 2 bis. une inscription vient d'arriver (demande de Renaud du 27/12/2026) : un email tout de suite, en plus du résumé du matin
+export async function nouvelInscrit(env, { prenom, email, source, detail, deja }, f = fetch) {
+  try {
+    await prevenir(env, f, `[Lab] Inscription : ${prenom} · ${SOURCES[source] || source}`, [
+      `<b>${esc(prenom)}</b> &lt;${esc(email)}&gt;`, `Formulaire : ${esc(SOURCES[source] || source)}${detail ? ' (' + esc(detail) + ')' : ''}`,
+      deja ? 'Cette personne était déjà inscrite.' : 'Première inscription.'], `inscrit-${source}-${email}-${new Date().toISOString().slice(0, 13)}`);
+  } catch { /* prévenir Renaud ne bloque jamais une inscription */ }
+}
+
 // 3. le site répond-il ?
 export async function verifierSite(env, f = fetch, maintenant = Date.now(), attendre = (ms) => new Promise((r) => setTimeout(r, ms))) {
   const tester = async () => {
@@ -93,7 +102,7 @@ export async function resumeDuMatin(env, f = fetch, maintenant = Date.now()) {
   const r = await api(env, f, 'GET', '/emails?limit=100');
   if (r.ok) for (const e of (await r.json()).data || []) {
     if (dateResend(e.created_at) < depuis) continue;
-    if (/^\[(Lab|Boutique)\] (?!Erreur|Le site|Ce matin)/.test(e.subject || '')) achats.push('· ' + esc(e.subject.replace(/^\[(Lab|Boutique)\] /, '')));
+    if (/^\[(Lab|Boutique)\] (?!Erreur|Le site|Ce matin|Inscription)/.test(e.subject || '')) achats.push('· ' + esc(e.subject.replace(/^\[(Lab|Boutique)\] /, '')));
     if (['bounced', 'complained', 'failed'].includes(e.last_event)) nonRemis.push(`· « ${esc(e.subject)} » : ${e.last_event === 'complained' ? 'signalé comme indésirable' : 'non remis'}`);
   }
   const jour = new Date(maintenant).toISOString().slice(0, 10);

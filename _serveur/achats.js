@@ -20,6 +20,8 @@ export function dateFr(iso) { // « mercredi 6 janvier »
   const d = new Date(iso.slice(0, 10) + 'T12:00:00Z');
   return `${JOURS[d.getUTCDay()]} ${d.getUTCDate()}${d.getUTCDate() === 1 ? 'er' : ''} ${MOIS[d.getUTCMonth()]}`;
 }
+// « 2027-02-04T20:30 » → « 20 h 30 »
+export const heureFr = (iso) => `${Number(iso.slice(11, 13))} h${iso.slice(14, 16) === '00' ? '' : ' ' + iso.slice(14, 16)}`;
 // heure de Paris → instant UTC (hiver +1, été +2 : on lit le décalage réel pour la date)
 export function paris(isoDate, h, m = 0) {
   const approx = new Date(`${isoDate}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00Z`);
@@ -58,12 +60,12 @@ export function textes(type, p, x = {}) {
       `Si tu t'inscris au programme « Prends l'IA en main » avant le ${x.fin}, tu as un coaching individuel de 30 minutes offert, rien que toi et moi.`,
       `Tout est ici : ${lienA(LAB + '/programme/')}`, 'Renaud']];
     case 'programme': return ['Bienvenue dans le programme « Prends l\'IA en main »', [salut, 'Bienvenue. On va passer 4 semaines ensemble, et à la fin tu t\'en serviras tous les jours.',
-      x.dates.length ? 'Tes 4 lives, 75 minutes chacun :<br>' + x.dates.map((d, i) => `Live ${i + 1} : ${dateFr(d)} à ${Number(d.slice(11, 13))} h`).join('<br>') : 'Je t\'envoie les dates des 4 lives très vite.',
+      x.dates.length ? 'Tes 4 lives, 75 minutes chacun :<br>' + x.dates.map((d, i) => `Live ${i + 1} : ${dateFr(d)} à ${heureFr(d)}`).join('<br>') : 'Je t\'envoie les dates des 4 lives très vite.',
       x.groupe ? `Le groupe privé, pour tes questions entre deux lives : ${lienA(x.groupe)}` : 'Le lien du groupe privé arrive avant le premier live.',
       'Ton questionnaire de départ, pour que le programme colle à ta vie :', ...questions.slice(1),
       'Je te préviens la veille de chaque live.', facture, 'À très vite,<br>Renaud']];
     case 'programme-veille': return [`Demain : live ${x.n} du programme`, [salut,
-      `Demain, ${dateFr(x.date)} à ${Number(x.date.slice(11, 13))} h, c'est le live ${x.n} sur 4. 75 minutes, en visio.`,
+      `Demain, ${dateFr(x.date)} à ${heureFr(x.date)}, c'est le live ${x.n} sur 4. 75 minutes, en visio.`,
       x.groupe ? `Le lien est dans le groupe privé : ${lienA(x.groupe)}` : 'Le lien du live arrive demain matin.',
       'Si tu ne peux pas venir, pas de souci : le replay est en ligne le lendemain.', 'À demain,<br>Renaud']];
     case 'coaching': case 'pack': return [type === 'pack' ? 'Ton pack 3 coachings est réservé' : 'Ton coaching est réservé', [salut,

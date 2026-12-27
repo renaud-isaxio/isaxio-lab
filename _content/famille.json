@@ -3,8 +3,8 @@
   "cycle.lien_stripe": "{{LIEN_STRIPE_CYCLE}}"
  },
  "_lisez_moi": "L'entrée « famille » : /famille/, /famille/cycle/, /famille/webinaire/, /kits/proteger-tes-parents/ et le guide « L'IA après 60 ans » (fabriqués par _sources/famille.py). Rien d'indécis ne s'affiche. Décisions de Renaud du 27/12/2026 : prix, dates, taille du groupe, webinaire, prix du kit parents. cycle.prix_ensuite : prix annoncé après les premières sessions. cycle.minimum : nombre d'inscrits pour démarrer. cycle.lien_stripe : vide = bouton inactif. cycle.creneau, cycle.dates (AAAA-MM-JJTHH:MM) et cycle.places : vides = « annoncés à l'ouverture ». cycle.bon_cadeau : vide = « offrir » ouvre une demande par email, sinon l'adresse du bon dédié. webinaire.date : AAAA-MM-JJTHH:MM. webinaire.emails_prets : true quand la confirmation et le rappel (avec le lien Google Meet) sont en place. formulaires_branches : false = les nouveaux formulaires sont des aperçus qui n'envoient rien ; passer à true seulement après le déploiement du Worker (sources famille-cycle, famille-webinaire, gratuit-guide). pages_ouvertes : true quand le cycle et le webinaire peuvent entrer dans le plan du site.",
- "formulaires_branches": false,
- "pages_ouvertes": false,
+ "formulaires_branches": true,
+ "pages_ouvertes": true,
  "cycle": {
   "prix": 129,
   "prix_ensuite": 149,
@@ -41,7 +41,7 @@
  },
  "webinaire": {
   "date": "2027-01-16T10:00",
-  "emails_prets": false
+  "emails_prets": true
  },
  "kit": {
   "prix": 14,

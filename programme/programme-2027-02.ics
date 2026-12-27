@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Isaxio Lab//Programme//FR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:programme-2027-02-live1@lab.isaxio.com
+DTSTAMP:20261227T203916Z
+DTSTART;TZID=Europe/Paris:20270204T203000
+DTEND;TZID=Europe/Paris:20270204T214500
+SUMMARY:Isaxio Lab · Programme « Prends l'IA en main » · live 1/4
+DESCRIPTION:Le lien du live est dans ton email de bienvenue.
+END:VEVENT
+BEGIN:VEVENT
+UID:programme-2027-02-live2@lab.isaxio.com
+DTSTAMP:20261227T203916Z
+DTSTART;TZID=Europe/Paris:20270211T203000
+DTEND;TZID=Europe/Paris:20270211T214500
+SUMMARY:Isaxio Lab · Programme « Prends l'IA en main » · live 2/4
+DESCRIPTION:Le lien du live est dans ton email de bienvenue.
+END:VEVENT
+BEGIN:VEVENT
+UID:programme-2027-02-live3@lab.isaxio.com
+DTSTAMP:20261227T203916Z
+DTSTART;TZID=Europe/Paris:20270218T203000
+DTEND;TZID=Europe/Paris:20270218T214500
+SUMMARY:Isaxio Lab · Programme « Prends l'IA en main » · live 3/4
+DESCRIPTION:Le lien du live est dans ton email de bienvenue.
+END:VEVENT
+BEGIN:VEVENT
+UID:programme-2027-02-live4@lab.isaxio.com
+DTSTAMP:20261227T203916Z
+DTSTART;TZID=Europe/Paris:20270225T203000
+DTEND;TZID=Europe/Paris:20270225T214500
+SUMMARY:Isaxio Lab · Programme « Prends l'IA en main » · live 4/4
+DESCRIPTION:Le lien du live est dans ton email de bienvenue.
+END:VEVENT
+END:VCALENDAR

@@ -77,6 +77,36 @@ function emailRessource(email, prenom, res) {
   };
 }
 
+// le webinaire « L'IA en famille » : confirmation tout de suite, rappel la veille à 18 h (heure de Paris).
+// Le lien Meet est le secret LIEN_MEET_WEBINAIRE du Worker, jamais dans ce dépôt public. Prochaine session : changer WEBINAIRE et le secret.
+export const WEBINAIRE = { debut: '2027-01-16T09:00:00Z', rappel: '2027-01-15T17:00:00Z', cle: '2027-01-16', jour: 'samedi 16 janvier', heure: '10 h' };
+function emailsWebinaire(prenom, lien) {
+  const W = WEBINAIRE, a = lien ? '<a href="' + esc(lien) + '">' + esc(lien) + '</a>' : '';
+  const pied = 'Tu reçois cet email parce que tu t\'es inscrit(e) au webinaire sur lab.isaxio.com. Pour annuler, réponds simplement « annuler ». Bertrand Conseil, 14 rue Bausset, 75015 Paris.';
+  return {
+    confirmation: ['Ta place est gardée pour le ' + W.jour + ' à ' + W.heure, ['Bonjour ' + esc(prenom) + ',', 'C\'est noté, ta place au webinaire gratuit « L\'IA en famille » est gardée.',
+      'Le ' + W.jour + ' 2027 à ' + W.heure + ', heure de Paris, en visio sur Google Meet.<br>' + (a ? 'Ton lien : ' + a : 'Je t\'envoie le lien avant le webinaire.'),
+      'Ouvre-le cinq minutes avant. Sur un ordinateur, il s\'ouvre dans le navigateur. Tu peux garder ta caméra coupée et écrire tes questions dans le chat.',
+      'Tu viens avec tes parents ? Un seul lien suffit si vous êtes devant le même écran.', 'Une question te trotte dans la tête ? Réponds à cet email, je la garde pour le jour J.', 'Renaud', pied]],
+    rappel: ['C\'est demain, voici ton lien', ['Bonjour ' + esc(prenom) + ',', 'On se retrouve demain, ' + W.jour + ' à ' + W.heure + '.<br>Ton lien : ' + a,
+      'Fais un essai ce soir si tu veux être tranquille : clique sur le lien et vérifie que tu entends bien le son de ton appareil.', 'Prépare aussi une question, la tienne ou celle de tes parents.', 'À demain,<br>Renaud', pied]],
+  };
+}
+async function inscrireWebinaire(env, email, prenom, maintenant = Date.now()) {
+  const lien = env.LIEN_MEET_WEBINAIRE || '', m = emailsWebinaire(prenom, lien);
+  const envoyer = async ([sujet, paras], cle, quand) => {
+    const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a1612;max-width:560px">' + paras.map((p) => '<p>' + p + '</p>').join('') + '</div>';
+    const text = paras.join('\n\n').replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    // la clé d'idempotence évite un doublon si la personne s'inscrit deux fois dans la journée
+    const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': 'webinaire-' + WEBINAIRE.cle + '-' + cle + '-' + email },
+      body: JSON.stringify({ from: 'Renaud · Isaxio Lab <renaud@isaxio.com>', to: [email], reply_to: 'renaud@isaxio.com', subject: sujet, html, text, ...(quand ? { scheduled_at: quand } : {}) }) });
+    if (!r.ok && r.status !== 409) throw new Error('/emails webinaire ' + r.status);
+  };
+  await envoyer(m.confirmation, 'confirmation');
+  if (!lien) await alerte(env, 'webinaire', 'LIEN_MEET_WEBINAIRE vide : une inscription est partie sans lien Meet');
+  else if (maintenant < Date.parse(WEBINAIRE.rappel) - 60e3) await envoyer(m.rappel, 'rappel', WEBINAIRE.rappel);
+}
+
 export async function traiter(req, env) {
   const origine = req.headers.get('Origin') || '';
   if (origine !== ORIGINE) return new Response('Origine refusée', { status: 403 });
@@ -104,9 +134,11 @@ export async function traiter(req, env) {
   try {
     const deja = await dejaInscrit(email, env.RESEND_API_KEY); // à lire avant d'écrire le contact
     await resend('/contacts', env.RESEND_API_KEY, { email, first_name: prenom, unsubscribed: false, properties: proprietes });
+    if (d.source === 'famille-webinaire' && Date.now() < Date.parse(WEBINAIRE.debut)) await inscrireWebinaire(env, email, prenom); // ses propres emails, avec le lien Meet
     // la séquence de bienvenue ne part qu'une fois par personne ; ensuite, seulement la ressource demandée
-    if (deja) await resend('/emails', env.RESEND_API_KEY, emailRessource(email, prenom, res));
+    else if (deja) await resend('/emails', env.RESEND_API_KEY, emailRessource(email, prenom, res));
     else await resend('/events/send', env.RESEND_API_KEY, { event: EVENEMENT, email, payload: { source: d.source } });
+    await nouvelInscrit(env, { prenom, email, source: d.source, detail: [PROFILS[d.profil], KITS[d.kit], FORMULES[d.formule]].filter(Boolean).join(', '), deja });
     if (env.SEGMENT_INSCRITS) await resend('/contacts/' + encodeURIComponent(email) + '/segments/' + env.SEGMENT_INSCRITS, env.RESEND_API_KEY, {}).catch(() => {});
   } catch (e) {
     await alerte(env, 'formulaire', `${d.source} · ${e.message}`);
@@ -118,7 +150,7 @@ export async function traiter(req, env) {
 import { stripe, telecharger } from './boutique.js';
 import { tacheDuMatin } from './achats.js';
 import { espace, menage } from './espace.js';
-import { alerte, verifierSite, resumeDuMatin } from './veille.js';
+import { alerte, nouvelInscrit, verifierSite, resumeDuMatin } from './veille.js';
 
 // aiguillage : / = formulaires du site, /stripe = paiements de la boutique, /telecharger = lien personnel d'un PDF, /espace = les kits en ligne
 export default {

@@ -304,12 +304,12 @@
    "accroche_quiz": "En 4 semaines, tu passes à la vitesse supérieure.",
    "session": {
     "nom": "Session de février",
-    "dates_validees": false,
+    "dates_validees": true,
     "lives": [
-     "2027-02-04T19:00",
-     "2027-02-11T19:00",
-     "2027-02-18T19:00",
-     "2027-02-25T19:00"
+     "2027-02-04T20:30",
+     "2027-02-11T20:30",
+     "2027-02-18T20:30",
+     "2027-02-25T20:30"
     ],
     "duree_min": 75,
     "cloture": "2027-02-01"

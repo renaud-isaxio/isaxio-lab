@@ -54,6 +54,7 @@ LIEN_PACK = "plink_1UpQijRvbcpI0XTj4q8F3XKM"
 LIEN_PASSAGE = "plink_1UpQjKRvbcpI0XTjhAwL3EUV"
 # liens donnés par Renaud (vides = l'email dit « je t'envoie le lien »)
 LIEN_MEET = "https://meet.google.com/jgq-vqeo-eiq"
+# webinaire « L'IA en famille » : lien Meet dans le secret LIEN_MEET_WEBINAIRE (npx wrangler secret put LIEN_MEET_WEBINAIRE), jamais ici
 LIEN_GROUPE = ""
 LIEN_RDV = ""
 LIEN_FICHE_COURS = ""
