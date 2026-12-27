@@ -14,7 +14,7 @@
    "desc": "12 fiches avec les prompts à copier pour comprendre un courrier, comparer des devis, contester une facture ou résilier. 14 € TTC, accès immédiat."
   },
   {
-   "id": "devoirs", "page": "/kits/devoirs-et-enfants/", "nom": "Devoirs et révisions avec l'IA", "court": "Devoirs et enfants", "prix": 14, "lien_stripe": "https://buy.stripe.com/28EcN7fF459b6au7Lv7wA08", "nb": 13,
+   "id": "devoirs", "page": "/kits/devoirs-et-revisions/", "nom": "Devoirs et révisions avec l'IA", "court": "Devoirs et révisions avec l'IA", "prix": 14, "lien_stripe": "https://buy.stripe.com/28EcN7fF459b6au7Lv7wA08", "nb": 13,
    "titre": "L'IA l'aide. [Elle ne fait pas ses devoirs.]",
    "sous_titre": "13 situations pour que ton enfant réfléchisse vraiment, et pour poser des règles à la maison sans dispute.",
    "carte": "Aider aux devoirs sans donner la réponse, réviser avec un quiz, parler des compagnons IA, choisir un jouet.",
@@ -98,7 +98,7 @@
     },
     {
      "q": "J'ai déjà un autre kit Isaxio Lab. Celui-ci fait doublon ?",
-     "r": "Il va plus loin. Les kits « Papiers et courriers », « Devoirs et enfants » et « Budget familial » traitent chacun un sujet en détail. Ce kit couvre 50 tâches de la vie quotidienne et du travail, dont les impôts, la CAF, l'URSSAF, la santé, l'emploi et l'activité des indépendants."
+     "r": "Il va plus loin. Les kits « Papiers et courriers », « Devoirs et révisions avec l'IA » et « Budget familial » traitent chacun un sujet en détail. Ce kit couvre 50 tâches de la vie quotidienne et du travail, dont les impôts, la CAF, l'URSSAF, la santé, l'emploi et l'activité des indépendants."
     },
     {
      "q": "Comment je reçois le kit ?",

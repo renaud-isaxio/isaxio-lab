@@ -13,6 +13,15 @@ def fabrique(R, K, ecris, offres, CFG, D, SITE):
     tableau = "".join(f"<tr><td>{K.T(a)}</td><td>{K.T(b)}{nb}TTC</td></tr>" for a, b in lignes if b)
     mail = '<a href="mailto:renaud@bertrandconseil.com">renaud@bertrandconseil.com</a>'
     med = K.T(CFG.get("MEDIATEUR") or "Ses coordonnées seront indiquées ici.")
+    # Le Cercle : article affiché seulement quand les inscriptions sont ouvertes (texte à faire relire avant, voir A-VALIDER-renaud.md)
+    cercle = "" if CFG["CERCLE"]["etat"] == "liste_attente" else f'''
+    <h2 id="cercle">5 bis. Le Cercle Isaxio, par abonnement</h2>
+    <p><b>Ce que tu achètes.</b> Un accès personnel à une communauté en ligne, hébergée sur la plateforme Circle, avec le contenu de ta formule{nb}: «{nb}Essentiel{nb}» ou «{nb}Pro{nb}», décrites sur <a href="../cercle/">la page du Cercle</a>. Les dates des lives peuvent changer, tu es alors prévenu dans le Cercle.</p>
+    <p><b>Les prix.</b> Essentiel{nb}: 29{nb}€ par mois ou 290{nb}€ par an. Pro{nb}: 899{nb}€ par an. Prix fondateur de l'Essentiel{nb}: 19{nb}€ par mois ou 190{nb}€ par an, pour les 50 premiers membres et au plus tard jusqu'au 31 janvier 2027 à 23{nb}h{nb}59 (heure de Paris). Un membre fondateur garde ce prix tant que son abonnement reste actif. S'il l'arrête puis revient, le prix du moment s'applique. Les participants du programme de 4 semaines de février 2027 gardent droit au prix fondateur après cette date, dès la fin de leur programme.</p>
+    <p><b>La durée.</b> L'abonnement est mensuel ou annuel, selon ton choix. Il est payé d'avance et se renouvelle automatiquement pour la même durée. Pour un abonnement annuel, le vendeur te rappelle par email, entre trois mois et un mois avant l'échéance, que tu peux ne pas le renouveler.</p>
+    <p><b>L'arrêt.</b> Tu peux arrêter à tout moment, en ligne, depuis la partie facturation de ton compte Circle, ou en écrivant à {mail}. L'arrêt prend effet à la fin de la période déjà payée. Tu gardes ton accès jusque-là.</p>
+    <p><b>La rétractation.</b> Tu as 14 jours après ton inscription pour changer d'avis. Si tu as demandé à entrer dans le Cercle tout de suite, le vendeur peut garder une part du prix correspondant aux jours déjà écoulés.</p>
+    <p><b>La vie du Cercle.</b> Les replays, les kits et les échanges sont réservés aux membres. Le vendeur peut suspendre l'accès d'un membre qui ne respecte pas les règles du Cercle, après l'avoir prévenu.</p>'''
     corps = f'''
   <section class="page o-couv legal-p">
     <h1 class="titre">Conditions générales de vente</h1>
@@ -37,6 +46,7 @@ def fabrique(R, K, ecris, offres, CFG, D, SITE):
     <p><b>La livraison.</b> Elle se fait tout de suite après le paiement, par un lien personnel envoyé à l'adresse email utilisée pour payer. Tu peux demander un nouveau lien sur <a href="../kits/retrouver/">la page «{nb}Retrouver mes kits{nb}»</a>. L'accès est ouvert au moins deux ans après l'achat. Si le vendeur devait fermer l'espace en ligne ensuite, il te préviendrait par email pour que tu puisses garder une copie.</p>
     <p><b>Pas de rétractation après l'accès.</b> Avant de payer, tu coches deux cases{nb}: tu demandes l'accès immédiat, et tu reconnais perdre ton droit de rétractation (article L221-28, 13° du Code de la consommation). L'email de livraison confirme cet accord. Sans cet accord, tu gardes 14 jours pour changer d'avis.</p>
     <p><b>Ce que tu peux en faire.</b> Le kit est réservé à ton usage personnel et à celui de ton foyer. Tu peux utiliser librement les textes que tu crées avec. Tu ne peux ni revendre le kit, ni le publier, ni partager ton lien ou ta copie. Ton adresse email est inscrite sur tes fiches. Le vendeur peut repérer un usage inhabituel et te contacter.</p>
+    {cercle}
     <h2>6. Le droit de rétractation pour les autres offres</h2>
     <p>Tu as <b>14 jours</b> après ton achat pour changer d'avis, sans te justifier. Écris à {mail}. Tu es remboursé par le même moyen de paiement, dans les 14 jours suivant ta demande.</p>
     <p>Si une séance a lieu avant la fin de ce délai, tu demandes expressément qu'elle soit assurée à cette date. Une séance entièrement assurée ne donne plus droit à rétractation. Si le programme a commencé, tu paies seulement les séances déjà assurées.</p>

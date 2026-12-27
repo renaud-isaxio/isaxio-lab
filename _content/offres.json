@@ -329,7 +329,7 @@
     },
     {
      "q": "Et après les 4 semaines ?",
-     "r": "Tu pourras rejoindre le Cercle Isaxio, au prix membre fondateur."
+     "r": "Tu pourras rejoindre le Cercle Isaxio, au prix membre fondateur : 19 € par mois ou 190 € par an. Ce prix t'est réservé, même après le 31 janvier 2027."
     }
    ],
    "prix": 297,
@@ -1328,11 +1328,12 @@
      "id": "essentiel",
      "nom": "Essentiel",
      "prix": "29 €/mois ou 290 €/an",
+     "prix_fondateur": "19 €/mois ou 190 €/an",
      "pour": "",
      "recois": [
-      "Un live mensuel de questions-réponses",
-      "Les replays",
-      "La veille de la semaine en 5 minutes",
+      "La veille de la semaine en 5 minutes, chaque lundi à 8 h",
+      "Un live de questions-réponses, le 1er mardi du mois à 20 h 30",
+      "Les replays, en ligne sous 48 h",
       "La communauté d'entraide"
      ]
     },
@@ -1343,8 +1344,8 @@
      "pour": "Dirigeants, indépendants",
      "recois": [
       "Tout l'Essentiel",
-      "Un live mensuel réservé aux pros avec Renaud et Karim",
-      "Ton cas traité en direct une fois par mois",
+      "Un live réservé aux pros avec Renaud et Karim, le 3e jeudi du mois à 12 h 30",
+      "Ton cas en direct : envoie-le avant le live, on en traite plusieurs à chaque fois",
       "Tous les kits et modèles Isaxio Lab"
      ]
     }

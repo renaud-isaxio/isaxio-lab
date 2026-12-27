@@ -71,7 +71,7 @@ def fabrique(R, K, ecris, par_id, CFG, PRIX, FL, rc):
     {K.entete("Et après ?", "")}
     <div class="o-2col">
       <div><h2 class="t3" data-m>{V.surligne("Et après les [4 semaines] ?")}</h2></div>
-      <div><p class="o-avant" data-m style="margin:0 0 18px">{T("Tu pourras rejoindre le Cercle Isaxio, le rendez-vous mensuel pour rester à jour, au prix membre fondateur.")}</p>
+      <div><p class="o-avant" data-m style="margin:0 0 18px">{T("Tu pourras rejoindre le Cercle Isaxio, le rendez-vous mensuel pour rester à jour, au prix membre fondateur : 19 € par mois ou 190 € par an. Ce prix t'est réservé, même après le 31 janvier 2027.")}</p>
       <a class="lien-fort" data-m href="{rc}cercle/" data-umami-event="programme-cercle">{T("Découvrir le Cercle")} {FL}</a></div>
     </div>
   </section>'''
@@ -93,32 +93,70 @@ def fabrique(R, K, ecris, par_id, CFG, PRIX, FL, rc):
              + K.bloc_quiz(rc, FL))
     ecris("/programme/", "Programme « Prends l'IA en main » · 4 semaines en petit groupe · Isaxio Lab", o["sous_titre"].replace("« ", "").replace(" »", ""), corps)
 
-    # ───────── /cercle/ (liste d'attente des membres fondateurs)
-    c = par_id["cercle"]
+    # ───────── /cercle/ : trois états, réglés par CERCLE.etat dans config.json (décisions de Renaud du 26/12/2026)
+    c, ce = par_id["cercle"], CFG["CERCLE"]
+    etat, liens = ce["etat"], ce["liens"]
+    if etat not in ("liste_attente", "ouverture_fondateur", "ouvert_normal"):
+        raise SystemExit("CERCLE.etat inconnu : " + etat)
+    if etat != "liste_attente" and not all(liens.values()):
+        raise SystemExit("Cercle : il manque un lien de paiement Circle dans config.json (CERCLE.liens)")
+    fondateur = etat != "ouvert_normal"
+
+    def lien_paiement(cle):
+        u = liens[cle]
+        return A(u + ("&" if "?" in u else "?") + "utm_source=lab&utm_medium=site&utm_campaign=" + ("cercle-fondateur" if fondateur else "cercle"))
     cartes = ""
     for fo in c["formules"]:
         pour = f'<p class="rub">{T(fo["pour"])}</p>' if fo["pour"] else '<p class="rub">Pour tous</p>'
+        special = fondateur and fo.get("prix_fondateur")
+        note = (f'<p class="recois"><b>Prix fondateur, à vie</b>{T("Tu gardes ce prix tant que tu restes abonné. Pour les " + str(ce["places_fondateur"]) + " premiers membres, et au plus tard jusqu" + chr(39) + "au dimanche 31 janvier 2027 à 23 h 59. Ensuite : " + fo["prix"] + ". Les participants du programme de février y ont droit même après cette date.")}</p>'
+                if special else "")
+        btn = ""
+        if etat != "liste_attente":
+            if fo["id"] == "pro":
+                btn = f'<div class="bas"><a class="btn rouge" href="{lien_paiement("pro")}" data-umami-event="cercle-checkout-pro">Je rejoins le Cercle Pro {FL}</a></div>'
+            else:
+                mois, an = [x.strip() for x in fo["prix_fondateur" if special else "prix"].split(" ou ")]
+                btn = (f'<div class="bas"><a class="btn rouge" href="{lien_paiement("essentiel_an")}" data-umami-event="cercle-checkout-essentiel-annuel">{T("À l" + chr(39) + "année · " + an)} {FL}</a>'
+                       f'<a class="btn clair" href="{lien_paiement("essentiel_mois")}" data-umami-event="cercle-checkout-essentiel-mensuel">{T("Au mois · " + mois)} {FL}</a></div>')
         cartes += (f'<article class="boite carte{" avant" if fo["id"] == "pro" else ""}" data-m><div class="haut-c"><span class="badge">{T(fo["nom"])}</span>'
-                   f'<span class="prix-p">{T(fo["prix"])}</span></div>{pour}<h3>{T("Le Cercle " + fo["nom"])}</h3>'
-                   f'<p class="tr">Ce que tu reçois</p><ul class="coches">{"".join(f"<li>{T(x)}</li>" for x in fo["recois"])}</ul></article>')
-    fondateurs = (f'<p class="places" data-m>{T("Les 10 premiers membres gardent leur prix à vie, tant qu" + chr(39) + "ils restent abonnés.")}</p>'
-                  if CFG.get("CERCLE_PRIX_A_VIE") else "")
-    form = K.formulaire(CFG, rc, FL, "cercle", "Je rejoins la liste des fondateurs", "C'est noté. Tu seras parmi les premiers prévenus à l'ouverture.", sans="Écris-moi en privé pour être prévenu.",
-                        choix={"nom": "formule", "legende": "La formule qui t'intéresse", "options": [("essentiel", "Essentiel"), ("pro", "Pro (dirigeants, indépendants)")]})
+                   f'<span class="prix-p">{T(fo["prix_fondateur"] if special else fo["prix"])}</span></div>{pour}<h3>{T("Le Cercle " + fo["nom"])}</h3>'
+                   f'<p class="tr">Ce que tu reçois</p><ul class="coches">{"".join(f"<li>{T(x)}</li>" for x in fo["recois"])}</ul>{note}{btn}</article>')
+    if etat == "liste_attente":
+        etq, titre, chapo = "Bientôt · liste des membres fondateurs", "Le Cercle Isaxio, [pour ne plus jamais être largué].", c["promesse"]
+        bouton = f'<a class="btn rouge" href="#liste" data-umami-event="cercle-haut">Je rejoins la liste des fondateurs {FL}</a>'
+        dates = "Inscriptions du lundi 25 au dimanche 31 janvier 2027. Ouverture le lundi 1er février."
+        form = K.formulaire(CFG, rc, FL, "cercle", "Je rejoins la liste des fondateurs", "C'est noté. Tu seras parmi les premiers prévenus à l'ouverture.", sans="Écris-moi en privé pour être prévenu.",
+                            choix={"nom": "formule", "legende": "La formule qui t'intéresse", "options": [("essentiel", "Essentiel"), ("pro", "Pro (dirigeants, indépendants)")]})
+        bas = K.section("La liste des fondateurs", "Aucun paiement aujourd'hui", T("Sois parmi les premiers prévenus"), form, "liste")
+        titre_page = "Le Cercle Isaxio · liste des membres fondateurs · Isaxio Lab"
+    else:
+        etq = "Inscriptions ouvertes · membres fondateurs" if fondateur else "Le Cercle Isaxio"
+        titre = "Le Cercle Isaxio [ouvre le 1er février]." if fondateur else "Le Cercle Isaxio, [pour ne plus jamais être largué]."
+        chapo = "Chaque lundi, la veille en 5 minutes. Chaque mois, un live pour poser tes questions. Et une communauté pour avancer ensemble, sans peur ni jargon."
+        bouton = f'<a class="btn rouge" href="#formules" data-umami-event="cercle-haut">Je rejoins le Cercle {FL}</a>'
+        dates = ("Tu entres dès ton inscription pour te présenter. La première veille arrive le lundi 1er février, le premier live le mardi 2." if fondateur else "")
+        pas = [("Tu t'inscris.", "Tu paies en ligne, en quelques minutes."), ("Tu reçois ton accès par email.", "Tu entres dans le Cercle depuis ton navigateur ou l'application Circle."),
+               ("Chaque lundi à 8 h, tu lis la veille.", "5 minutes, et tu es à jour."), ("Chaque mois, tu poses tes questions en direct.", "Tu ne peux pas venir ? Le replay est en ligne sous 48 h.")]
+        liste = '<ol class="o-pas num">' + "".join(f'<li data-m><span>{n}</span><div><b>{T(x)}</b> {T(y)}</div></li>' for n, (x, y) in enumerate(pas, 1)) + "</ol>"
+        liste += (f'<p class="note" data-m style="margin-top:18px">{T("Prix TTC. L" + chr(39) + "abonnement se renouvelle tout seul, tu peux l" + chr(39) + "arrêter depuis ton compte. Tu as 14 jours pour changer d" + chr(39) + "avis.")} '
+                  f'<a href="{rc}cgv/#cercle">Les conditions</a>. <a href="{A(K.ecrire(CFG, "cercle"))}" data-umami-event="cercle-question">Une question ? Écris-moi</a>.</p>')
+        bas = K.section("Comment ça marche", "", T("Tu t'inscris, on s'occupe du reste"), liste)
+        titre_page = "Le Cercle Isaxio · " + ("prix fondateur jusqu'au 31 janvier" if fondateur else "reste à jour sur l'IA") + " · Isaxio Lab"
     corps = f'''
   <section class="page o-couv" data-bloc>
-    {V.etiquette("Bientôt · liste des membres fondateurs")}
-    <h1 class="titre" data-m>{V.surligne(typo("Le Cercle Isaxio, [pour ne plus jamais être largué]."))}</h1>
-    <p class="chapo" data-m>{T(c["promesse"])}</p>
-    <div class="actions" data-m><a class="btn rouge" href="#liste" data-umami-event="cercle-haut">Je rejoins la liste des fondateurs {FL}</a></div>
+    {V.etiquette(etq)}
+    <h1 class="titre" data-m>{V.surligne(typo(titre))}</h1>
+    <p class="chapo" data-m>{T(chapo)}</p>
+    <div class="actions" data-m>{bouton}</div>
+    {f'<p class="note" data-m style="margin-top:18px">{T(dates)}</p>' if dates else ""}
   </section>
-  <section class="page bloc" data-bloc>
-    {K.entete("Les deux formules", "Prix membre fondateur")}
+  <section class="page bloc" id="formules" data-bloc>
+    {K.entete("Les deux formules", "Prix fondateur sur l'Essentiel" if fondateur else "Prix TTC")}
     <h2 class="vh">Les deux formules</h2>
     <div class="cartes c2">{cartes}</div>
-    {fondateurs}
-  </section>''' + K.section("La liste des fondateurs", "Aucun paiement aujourd'hui", T("Sois parmi les premiers prévenus"), form, "liste")
-    ecris("/cercle/", "Le Cercle Isaxio · liste des membres fondateurs · Isaxio Lab", c["promesse"], corps)
+  </section>''' + bas
+    ecris("/cercle/", titre_page, c["promesse"], corps)
 
     # ───────── pages merci (après un paiement Stripe), une seule étape suivante chacune
     rm = "../../"   # les pages merci sont à deux niveaux

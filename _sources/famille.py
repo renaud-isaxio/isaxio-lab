@@ -42,6 +42,17 @@ def sante(h):
     return n
 
 
+def liste_dates(K, l):
+    """« 6, 13, 20 et 27 mars 2027 » quand tout tient dans le même mois, sinon les dates complètes."""
+    if len({d[:7] for d in l}) == 1 and len(l) > 1:
+        j = [K.date_fr(d).split(" ")[0] + " " + K.date_fr(d).split(" ")[1] for d in l]
+        noms = {x.split(" ")[0] for x in j}
+        if len(noms) == 1:
+            nums = [x.split(" ")[1] for x in j]
+            return "les " + noms.pop() + "s " + ", ".join(nums[:-1]) + " et " + nums[-1] + " " + " ".join(K.date_fr(l[0]).split(" ")[2:])
+    return ", ".join(quand(K, d) for d in l)
+
+
 def ouvert():
     return bool(D["cycle"]["prix"] and D["cycle"]["lien_stripe"])
 
@@ -116,7 +127,7 @@ def fabrique(R, K, ecris, par_id, CFG, FL):
     offrir = carte(K, "À offrir", "La carte cadeau", "Une heure en visio, rien que pour eux, à réserver dans les 12 mois. Tu reçois une carte à leur nom.", rc + "cadeau/", "Voir la carte cadeau", "cadeau", FL, px("cadeau"))
     if bon():
         offrir += carte(K, "À offrir", "Le cycle « L'IA en famille »", "Quatre séances en petit groupe, à offrir à tes parents.", A(bon()), "Offrir le cycle", "bon-cycle", FL, f'{c["prix"]} €')
-    loin = carte(K, "Inscriptions ouvertes" if ouvert() else "Bientôt", "Le cycle « L'IA en famille »", "Quatre séances en visio, en petit groupe : découvrir, rester proche des petits-enfants, ne pas se faire avoir, papiers, santé et voyages.", rc + "famille/cycle/", "Voir le programme", "cycle", FL, f'{c["prix"]} €' if ouvert() else "") + \
+    loin = carte(K, "Inscriptions ouvertes" if ouvert() else "Bientôt", "Le cycle « L'IA en famille »", "Quatre séances en visio, en petit groupe : découvrir, rester proche des petits-enfants, ne pas se faire avoir, papiers, santé et voyages.", rc + "famille/cycle/", "Voir le programme", "cycle", FL, f'{c["prix"]} €' if c["prix"] else "") + \
         carte(K, "Liste des fondateurs", "Le Cercle Essentiel", "Pour ceux qui s'en servent déjà et veulent rester à jour, avec un live de questions-réponses chaque mois.", rc + "cercle/", "Découvrir le Cercle", "cercle", FL)
     if w["date"]:
         loin = carte(K, "Gratuit", "Le webinaire « L'IA en famille »", quand(K, w["date"]) + ". En visio, avec tes questions en direct.", rc + "famille/webinaire/", "S'inscrire", "webinaire", FL) + loin
@@ -149,12 +160,13 @@ def fabrique(R, K, ecris, par_id, CFG, FL):
     # ───────── /famille/cycle/
     lis = "".join(f'<li data-m><span>Séance {n}</span><div><b>{T(s["titre"])}.</b> {T(s["t"])}</div></li>' for n, s in enumerate(c["seances"], 1))
     pratique = "".join(f"<li data-m>{T(x)}</li>" for x in (
-        [quand(K, d) for d in c["dates"]] or ["Le jour et l'heure : " + (c["creneau"] or "annoncés à l'ouverture des inscriptions.")])
+        ([("Le créneau : " + c["creneau"] + " (heure de Paris).") if c["creneau"] else "Quatre séances de " + c["duree"] + ".", "Les dates : " + liste_dates(K, c["dates"]) + "."] if c["dates"] else []) or ["Le jour et l'heure : " + (c["creneau"] or "annoncés à l'ouverture des inscriptions.")])
         + ["En visio, sur Google Meet.", "Une séance test de 20 minutes avant la première : le son, l'image, le lien. Personne ne reste bloqué le jour J.",
-           f'Un petit groupe de {c["places"]} personnes au plus.' if c["places"] else "Un petit groupe, pour que chacun puisse poser ses questions.",
+           (f'Un petit groupe : {c["places"]} personnes au plus.' + (f' Le cycle démarre à partir de {c["minimum"]} inscrits. Sinon, tu es remboursé en entier.' if c.get("minimum") else "")) if c["places"] else "Un petit groupe, pour que chacun puisse poser ses questions.",
            "Les replays, pour revoir une séance tranquillement."])
-    if ouvert():
-        prix = f'<span class="gros">{c["prix"]}{K.NBSP}€<small>TTC, par personne, les 4 séances</small></span>'
+    if c["prix"]:
+        ensuite = f'<p>{T("C" + chr(39) + "est le prix des premières sessions. Ensuite, ce sera " + str(c["prix_ensuite"]) + " €.")}</p>' if c.get("prix_ensuite") else ""
+        prix = f'<div><span class="gros">{c["prix"]}{K.NBSP}€<small>TTC, par personne, les 4 séances</small></span>{ensuite}</div>'
     else:
         prix = '<span class="mot">Le prix arrive bientôt.</span>'
     if ouvert():
@@ -164,8 +176,9 @@ def fabrique(R, K, ecris, par_id, CFG, FL):
     if bon():
         cadeau = f'<p class="o-avant" data-m>{T("Le bon cadeau est à leur nom, et ils choisissent leur session.")}</p><a class="btn clair" data-m href="{A(bon())}" data-umami-event="cycle-offrir">Offrir ce cycle {FL}</a>'
     else:
-        cadeau = (f'<p class="o-avant" data-m>{T("En attendant l" + chr(39) + "ouverture du cycle, la carte cadeau leur offre une heure en tête-à-tête, en visio, à réserver dans les 12 mois.")}</p>'
-                  f'<a class="btn clair" data-m href="{r2}cadeau/" data-umami-event="cycle-cadeau">{T("Voir la carte cadeau" + (" · " + px("cadeau") if px("cadeau") else ""))} {FL}</a>')
+        cadeau = (f'<p class="o-avant" data-m>{T("Écris-moi leur prénom et ce qui leur ferait plaisir. Je te réponds moi-même, et on organise ça ensemble.")}</p>'
+                  f'<a class="btn clair" data-m href="{A(K.ecrire(CFG, "J" + chr(39) + "offre le cycle en famille"))}" data-umami-event="cycle-offrir-email">Offrir ce cycle, par email {FL}</a>'
+                  f'<p class="note" data-m style="margin-top:18px">{T("Tu préfères une heure en tête-à-tête ?")} <a href="{r2}cadeau/" data-umami-event="cycle-cadeau">{T("La carte cadeau" + (" · " + px("cadeau") if px("cadeau") else ""))}</a></p>')
     prevenir = K.formulaire(CFG, r2, FL, "famille-cycle", "Préviens-moi de l'ouverture", "C'est noté, {prenom}. Je t'écris dès que les inscriptions ouvrent.", sans="Écris-moi en privé pour être prévenu.", classe_btn="btn", branche=branche)
     ecris("/famille/cycle/", "Le cycle « L'IA en famille » · 4 séances en visio · Isaxio Lab",
           "Quatre séances en visio, en petit groupe, pour découvrir l'IA sans peur, rester proche des petits-enfants et ne pas se faire avoir.", f'''
@@ -173,6 +186,7 @@ def fabrique(R, K, ecris, par_id, CFG, FL):
     <p class="o-fil" data-m><a href="{rc}">L'IA en famille</a> · Le cycle</p>
     <h1 class="titre" data-m>{V.surligne(typo("Quatre séances pour apprivoiser l'IA, [ensemble]"))}</h1>
     <p class="chapo" data-m>{T("En visio, en petit groupe, à leur rythme. Pour tes parents, tes grands-parents, et pour toi si tu veux les accompagner.")}</p>
+    {f'<p class="phrase" data-m style="margin-top:22px">{T(liste_dates(K, c["dates"]).capitalize() + ", " + (c["creneau"].split(" ", 2)[-1] if c["creneau"] else ""))}</p>' if c["dates"] else ""}
     <div class="actions" data-m><a class="btn rouge" href="#ouverture" data-umami-event="cycle-haut">{T("Je réserve" if ouvert() else "Préviens-moi de l'ouverture")} {FL}</a></div>
   </section>''' + K.section("Le programme", "4 séances", T("Une séance, un sujet"), f'<ol class="o-pas">{lis}</ol>')
           + sante(V.methode(typo)) + K.section("En pratique", "", T("Comment ça se passe"), f'<ul class="recois-l">{pratique}</ul>')
@@ -212,6 +226,7 @@ def fabrique(R, K, ecris, par_id, CFG, FL):
     {V.etiquette("Bientôt")}
     <h1 class="titre" data-m>{V.surligne(typo("Protéger tes parents, [sans leur faire peur]"))}</h1>
     <p class="chapo" data-m>{T("Des fiches à faire avec eux, pour déjouer les arnaques et profiter de l'IA sans se faire piéger.")}</p>
+    {f'<p class="phrase" data-m style="margin-top:22px">{T(str(D["kit"]["prix"]) + " € TTC à sa sortie. Rien à payer aujourd" + chr(39) + "hui.")}</p>' if D["kit"].get("prix") else ""}
     <div class="actions" data-m><a class="btn rouge" href="#vote" data-umami-event="kit-parents-vote-haut">Je vote pour ce kit {FL}</a><a class="btn clair" href="{r2}voix-clonee/" data-umami-event="kit-parents-voix">{T("La checklist voix clonée (gratuit)")}</a></div>
   </section>''' + K.section("Ce qu'on prépare", "Le contenu peut encore bouger", T("Les situations prévues"), f'<ol class="sommaire-k">{som}</ol>') + f'''
   <section class="page bloc" data-bloc>

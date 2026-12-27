@@ -888,6 +888,7 @@ def fabrique(R, o_):
     redirection(R, "/mentions-legales/", "/ia-au-quotidien/mentions-legales/")
     redirection(R, "/lettre/", "https://isaxiolab.substack.com/")
     redirection(R, "/merci/", "/")
+    redirection(R, "/kits/devoirs-et-enfants/", "/kits/devoirs-et-revisions/")   # nom unique du kit (Renaud, 27/12/2026)
 
     # plan du site : seulement les pages publiées (live et waitlist)
     publiees = ["/", "/kits/"] + [k["page"] for k in KT.D["kits"]] + ["/pro/", "/famille/"] + (["/famille/cycle/", "/famille/webinaire/"] if FM.D["pages_ouvertes"] else []) + [th["chemin"] for th in THEMES]
