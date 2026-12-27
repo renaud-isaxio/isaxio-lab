@@ -88,3 +88,12 @@ Pour une page thème, même principe : `https://lab.isaxio.com/voix-clonee/?utm_
 - **Parcours en 4 pas** sur l'accueil : `parcours()` dans `catalogue.py`.
 - **Règle des 48 h** : `REPORT` dans `vente.py`, seulement pour le cours et les coachings (`REPORTABLES`), comme dans l'article 4 des CGV.
 - **Atelier gratuit** (`/atelier/`) : brouillon, lié nulle part. Pour l'ouvrir : remplir `session.date` et passer `statut` à `live` dans `offres.json`, redéployer le Worker, relancer `construire.py`.
+
+## L'entrée « famille »
+
+- Pages : `/famille/`, `/famille/cycle/`, `/famille/webinaire/`, `/kits/proteger-tes-parents/`. Code dans `_sources/famille.py`, données dans `_content/famille.json`.
+- Un prix, une date ou un lien vide ne s'affiche pas. Les remplir dans `_content/famille.json`, puis relancer `construire.py`.
+- Formulaires : déployer d'abord le Worker (sources `gratuit-guide`, `famille-cycle`, `famille-webinaire`), puis passer `formulaires_branches` à `true`. Avant cela, `controles.py` bloque la mise en ligne. `controles.py . --branche` vérifie tout le reste.
+- `pages_ouvertes` à `true` : le cycle et le webinaire entrent dans le plan du site.
+- Guide PDF : `python3 _sources/ressources.py .`, puis `SEUL=guide-ia node _sources/rendu.mjs .`.
+- Fin du prix de lancement du kit 50 tâches : remplir `lancement.lien_ensuite` (`_content/kits.json`) et `LIEN_KIT_TACHES_SUITE` (`_serveur/wrangler.toml`), déployer le Worker, puis relancer `construire.py` le 1er février 2027.

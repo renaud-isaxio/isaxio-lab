@@ -9,7 +9,8 @@
 const DE = 'Isaxio Lab · veille <veille@isaxio.com>';
 const LAB = 'https://lab.isaxio.com';
 const PAGES = [['/', 'Isaxio'], ['/ia-au-quotidien/', 'mercredi'], ['/quiz/', 'quiz']];
-const SOURCES = { quiz: 'quiz', kits: 'liste des kits', 'kits-fiche': 'fiche gratuite des kits', 'gratuit-donnees': 'checklist données', 'gratuit-voix': 'checklist voix clonée', 'gratuit-jouet': 'checklist jouet', 'gratuit-charte': 'charte', cercle: 'Cercle' };
+const SOURCES = { quiz: 'quiz', kits: 'liste des kits', 'kits-fiche': 'fiche gratuite des kits', 'gratuit-donnees': 'checklist données', 'gratuit-voix': 'checklist voix clonée', 'gratuit-jouet': 'checklist jouet', 'gratuit-charte': 'charte', cercle: 'Cercle', atelier: 'atelier gratuit',
+  'gratuit-guide': 'guide après 60 ans', 'famille-cycle': 'liste du cycle famille', 'famille-webinaire': 'webinaire famille' };
 const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 async function api(env, f, methode, chemin, corps, cle) {

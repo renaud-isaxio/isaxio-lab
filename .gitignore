@@ -15,3 +15,7 @@ _serveur/prive/*.pdf
 # contenu payant des kits (servi seulement par le Worker, aux acheteurs) : jamais dans le dépôt public
 _serveur/prive/kits/
 _serveur/.dev.vars
+
+# audit et brouillons pour Renaud (27/12/2026) : le dépôt est public
+AUDIT-COHERENCE.md
+_brouillons/

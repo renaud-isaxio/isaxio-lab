@@ -1,5 +1,5 @@
 {
- "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). prix null = pas encore décidé : {{PRIX}} s'affiche et la mise en ligne est bloquée. hors_pack = vendu à part, jamais dans le pack. accueil = mis en avant sur la page d'accueil. Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
+ "_lisez_moi": "La boutique /kits/. lien_stripe vide = bouton d'achat inactif et contrôle bloquant (python3 _sources/controles.py). Le même lien doit aussi être déclaré dans _serveur/wrangler.toml (LIEN_KIT_… = identifiant plink_…). prix null = pas encore décidé : {{PRIX}} s'affiche et la mise en ligne est bloquée. lancement.lien_ensuite = lien Stripe du prix suivant, pris tout seul à la première fabrication après la date de fin. hors_pack = vendu à part, jamais dans le pack. accueil = mis en avant sur la page d'accueil. Le contenu payant n'est PAS ici : il est dans 07 - Coaching/10 - Kits/sources et dans _serveur/prive/kits (hors du dépôt).",
  "pack": {"id": "pack-kits", "nom": "Le pack 3 kits", "prix": 27, "lien_stripe": "https://buy.stripe.com/cNi8wR78y8ln0Qa5Dn7wA0a", "phrase": "Papiers, devoirs et budget, tous les trois dans ton espace."},
  "kits": [
   {
@@ -41,7 +41,7 @@
    "nom": "50 tâches que tu ne feras plus jamais à la main avec l'IA",
    "court": "50 tâches",
    "prix": 59,
-   "lancement": {"fin": "2027-01-31", "puis": 79},
+   "lancement": {"fin": "2027-01-31", "puis": 79, "lien_ensuite": ""},
    "accueil": true,
    "lien_stripe": "https://buy.stripe.com/00wdRbeB0bxzbuOe9T7wA0b",
    "nb": 50,
@@ -122,7 +122,7 @@
  "a_venir": [
   {"id": "entretien", "gamme": "vie", "nom": "CV, LinkedIn et entretien sans mentir", "exemples": ["Décortiquer une offre d'emploi", "Adapter ton CV sans rien inventer", "T'entraîner à l'oral avec la voix"]},
   {"id": "mails", "gamme": "vie", "nom": "Boîte mail zen", "exemples": ["Résumer un long échange", "Répondre à un mail délicat", "Lui apprendre à écrire comme toi"]},
-  {"id": "parents", "gamme": "vie", "nom": "Protéger tes parents", "exemples": ["La voix clonée au téléphone", "Les faux SMS : colis, amende, compte bloqué", "En parler avec eux sans les vexer"]},
+  {"id": "parents", "page": "/kits/proteger-tes-parents/", "gamme": "vie", "nom": "Protéger tes parents", "exemples": ["La voix clonée au téléphone", "Les faux SMS : colis, amende, compte bloqué", "En parler avec eux sans les vexer"]},
   {"id": "artisans", "gamme": "metier", "nom": "L'IA pour les artisans et le bâtiment", "exemples": ["Relancer un devis sans réponse", "Écrire un compte rendu de chantier", "Répondre à un avis Google"]},
   {"id": "coachs", "gamme": "metier", "nom": "L'IA pour les coachs, formateurs et consultants", "exemples": ["Écrire une proposition claire", "Résumer une séance", "Publier avec ta vraie voix"]},
   {"id": "immobilier", "gamme": "metier", "nom": "L'IA pour les agents immobiliers", "exemples": ["Une annonce sans clichés", "Le compte rendu de visite", "Répondre sur tes honoraires"]}

@@ -4,6 +4,7 @@ Appelé par construire.py. Aucun prix interne ne sort d'ici tant que afficher_pr
 import json, sys, os, re, html as H
 import vente as V
 import kits as KT
+import famille as FM
 
 DATES = []
 BOUTON_DIAG = "Fais ton diagnostic IA gratuit (2 min)"   # le même libellé partout
@@ -28,6 +29,7 @@ COURS = {}       # l'offre du cours du mercredi (remplie par charge)
 def charge(R):
     global TEMOINS, COURS
     KT.charge(R)
+    FM.charge(R)
     def lis(nom):
         return json.load(open(f"{R}/_content/{nom}.json", encoding="utf-8"))
     offres = lis("offres")["offres"]
@@ -132,7 +134,7 @@ def bloc_garantie(o, CFG):
 
 def menu(racine):
     return [(racine + "quiz/", "Le diagnostic"), (racine + "kits/", "Les kits"), (racine + "#formules", "Les formules"), (racine + "gratuit/", "Gratuit"),
-            (racine + "pro/", "Pour les pros"), (racine + "#contact", "M'écrire")]
+            (racine + "famille/", "Pour mes parents"), (racine + "pro/", "Pour les pros"), (racine + "#contact", "M'écrire")]
 
 
 # ───────────────────────── composants
@@ -231,7 +233,7 @@ def ecrire(CFG, sujet=""):
     return f'mailto:{CFG["EMAIL"]}' + (f'?subject={quote("Isaxio Lab · " + sujet)}' if sujet else "")
 
 
-def formulaire(CFG, racine, FL, source, bouton, merci=MERCI, sans="", discret=False, caches=(), choix=None, classe_btn="btn rouge", ouvre=""):
+def formulaire(CFG, racine, FL, source, bouton, merci=MERCI, sans="", discret=False, caches=(), choix=None, classe_btn="btn rouge", ouvre="", branche=True):
     """Le formulaire commun. Sans adresse d'envoi (FORM_ENDPOINT vide), il laisse la place au message privé (email)."""
     ecr = A(ecrire(CFG, source))
     if not CFG.get("FORM_ENDPOINT"):
@@ -249,6 +251,8 @@ def formulaire(CFG, racine, FL, source, bouton, merci=MERCI, sans="", discret=Fa
         bloc_choix = f'<fieldset><legend>{leg}</legend>{radios}</fieldset>'
     i = "f-" + (ouvre or source)
     o_ = f' data-ouvre="{A(ouvre)}"' if ouvre else ""
+    if not branche:   # le Worker en ligne ne connaît pas encore cette source : un aperçu, qui n'envoie rien (controles.py bloque la mise en ligne)
+        o_ += " data-apercu-seul"
     return f'''<form class="fx" id="{i}" method="post" action="{A(CFG["FORM_ENDPOINT"])}" data-merci="{A(typo(merci))}"{o_}>
         {champs_caches}
         <p class="piege" aria-hidden="true"><label>Laisse ce champ vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></p>
@@ -310,7 +314,8 @@ def indexe(R, publiees):
 def redirection(R, chemin, cible="/"):
     """Ancienne adresse : page minimale, noindex, qui renvoie tout de suite ailleurs (l'accueil par défaut).
     /manifeste/ et /regles/ (manifeste retiré le 22/12/2026), /seance/ → /coaching/, /cohorte/ → /programme/."""
-    rc = "../" * chemin.strip("/").count("/") + "../" + cible.lstrip("/")
+    ext = cible.startswith("http")
+    rc = cible if ext else "../" * chemin.strip("/").count("/") + "../" + cible.lstrip("/")
     doc = f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -318,7 +323,7 @@ def redirection(R, chemin, cible="/"):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="refresh" content="0; url={rc}">
-<link rel="canonical" href="{SITE}{cible}">
+<link rel="canonical" href="{cible if ext else SITE + cible}">
 <title>Isaxio Lab</title>
 <style>body{{font:500 18px/1.5 system-ui,sans-serif;background:#ebe7de;color:#17130f;display:grid;place-items:center;min-height:100vh;margin:0}}a{{color:#b82a20;font-weight:800}}</style>
 </head>
@@ -485,6 +490,7 @@ def fiche_checklist(o, racine, FL, CFG, h="h2", ident=None):
       <div class="actions"><a class="btn" href="{pdf}" download data-umami-event="pdf-{o["fichier"]}">Télécharger le PDF {FL}</a></div>
       {suite_kit(o["id"], racine, FL)}
       </div>
+      {FM.encart_voix(sys.modules[__name__], racine, FL) if o["id"] == "checklist-voix" else ""}
     </article>'''
 
 
@@ -876,8 +882,15 @@ def fabrique(R, o_):
     # la boutique de kits et les conditions de vente (brief du 24/12/2026)
     KT.fabrique(R, sys.modules[__name__], ecris, offres, CFG, FL, SITE)
 
+    # l'entrée « famille » (brief du 27/12/2026)
+    FM.fabrique(R, sys.modules[__name__], ecris, par_id, CFG, FL)
+    # adresses devinées par les visiteurs, sans page jusqu'ici (404)
+    redirection(R, "/mentions-legales/", "/ia-au-quotidien/mentions-legales/")
+    redirection(R, "/lettre/", "https://isaxiolab.substack.com/")
+    redirection(R, "/merci/", "/")
+
     # plan du site : seulement les pages publiées (live et waitlist)
-    publiees = ["/", "/kits/"] + [k["page"] for k in KT.D["kits"]] + ["/pro/"] + [th["chemin"] for th in THEMES]
+    publiees = ["/", "/kits/"] + [k["page"] for k in KT.D["kits"]] + ["/pro/", "/famille/"] + (["/famille/cycle/", "/famille/webinaire/"] if FM.D["pages_ouvertes"] else []) + [th["chemin"] for th in THEMES]
     for x in offres:
         p = x.get("page", "").split("#")[0]
         if p and x["statut"] in ("live", "waitlist") and p not in publiees and not p.startswith("/merci/"):

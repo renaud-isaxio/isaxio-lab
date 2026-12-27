@@ -5,7 +5,7 @@ import fs from 'fs'; import path from 'path';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PW || 'playwright');
 const R = path.resolve(process.argv[2] || '.'), copie = process.argv[3];
-const travaux = JSON.parse(fs.readFileSync(R + '/_fabrique/travaux.json'));
+const travaux = JSON.parse(fs.readFileSync(R + '/_fabrique/travaux.json')).filter(t => !process.env.SEUL || t.out.includes(process.env.SEUL)); // SEUL=guide-ia : un seul document
 const sortie = R + '/media/ressources/';
 const b = await chromium.launch();
 for (const t of travaux) {
@@ -13,7 +13,7 @@ for (const t of travaux) {
   await p.goto('file://' + R + '/_fabrique/' + t.html + '.html');
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(250);
-  if (t.type === 'pdf') await p.pdf({ path: sortie + t.out, format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  if (t.type === 'pdf') await p.pdf({ path: sortie + t.out, format: 'A4', printBackground: true, margin: t.marges || { top: 0, right: 0, bottom: 0, left: 0 } });
   else if (t.type === 'png' || t.type === 'jpg') await p.screenshot({ path: sortie + t.out, clip: { x: 0, y: 0, width: t.w, height: t.h }, ...(t.type === 'jpg' ? { type: 'jpeg', quality: 88 } : {}) });
   else {
     const els = await p.$$(t.selecteur);

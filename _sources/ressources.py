@@ -187,5 +187,39 @@ mark{white-space:nowrap;background:linear-gradient(transparent 8%,#f2b7aa 8%,#f2
 ecris('partage-lab', f'<!doctype html><html lang="fr"><head><meta charset="utf-8">{POLICES}{PARTAGE}</head><body><div class="p"><p class="etq">Coaching IA · cours, programme et coaching</p><h1>Ne passe pas à côté de l\'IA. <mark>Prends-la en main.</mark></h1><div class="bas"><span>Sans peur ni jargon · le mercredi midi, en visio</span><b>Isaxio Lab · lab.isaxio.com</b></div></div></body></html>')
 travaux.append(dict(html='partage-lab', out='../partage-lab.jpg', type='jpg', w=1200, h=630))
 
+# ── le guide « L'IA après 60 ans » : gros caractères, à partir des fiches déjà offertes du kit 50 tâches et de la checklist voix clonée
+FAM = json.load(open(R + '/_content/famille.json', encoding='utf-8'))['guide']
+FICHES = {f['n']: f for f in json.load(open(R + '/_content/kit-taches.json', encoding='utf-8'))['offertes']}
+VOIX = next(o for o in OFFRES if o['id'] == 'checklist-voix')['checklist']
+GUIDE = """<style>
+@page{size:A4}
+html,body{background:#fff}
+body{font-size:17pt;line-height:1.45;font-weight:500}
+section{break-before:page}section:first-of-type{break-before:auto}
+h1{font-weight:880;font-stretch:76%;text-transform:uppercase;line-height:.95;font-size:56pt;margin-top:34mm;text-wrap:balance}
+h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:700;color:var(--red);text-transform:none}
+h2{font-weight:880;font-stretch:76%;text-transform:uppercase;line-height:1;font-size:31pt;text-wrap:balance;border-top:2.2mm solid var(--ink);padding-top:5mm}
+h3{font-weight:800;font-stretch:88%;font-size:20pt;line-height:1.2;color:var(--red2);margin-top:5mm;break-after:avoid}
+p{margin-top:4mm;orphans:3;widows:3}.gd{font-size:20pt;line-height:1.3;font-weight:600;margin-top:6mm}
+.nb{white-space:nowrap}.dem{white-space:pre-line;border:.8mm solid var(--ink);border-radius:3mm;background:var(--card);padding:4mm 6mm;margin-top:3mm;font-size:15pt;line-height:1.33;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ol{padding:0;list-style:none;margin-top:5mm}ol li{border-top:.6mm solid var(--ink);padding:3.6mm 0;break-inside:avoid;display:grid;grid-template-columns:16mm 1fr}
+ol .gros{font-size:36pt;padding-top:1mm}ol b{font-size:20pt;line-height:1.2}ol p{margin-top:1.5mm}
+.fin{border-top:.6mm solid var(--ink);margin-top:9mm;padding-top:5mm;font-weight:700}
+</style>"""
+def points(l): return '<ol>' + ''.join(f'<li><span class="gros">{i}</span><div><b>{T(a)}</b><p>{T(b)}</p></div></li>' for i, (a, b) in enumerate(l, 1)) + '</ol>'
+maj = lambda t: t[0].upper() + t[1:]
+corps = f"""<section><h1>L'IA après 60 ans <em>à ton rythme</em></h1><p class="gd">{T("Trois réflexes, trois situations de tous les jours, et cinq gestes contre les faux appels.")}</p>
+<p>{T("Tu peux lire ce guide seul, ou avec quelqu'un de ta famille. Imprime-le si c'est plus confortable.")}</p><p class="fin">Isaxio Lab · lab.isaxio.com/famille</p></section>
+<section><h2>Avant de commencer</h2><p>{T("Un assistant IA est un programme à qui tu écris, ou à qui tu parles, comme à une personne. Il répond en français. Il peut aussi se tromper avec beaucoup d'assurance.")}</p>
+<p>{T("ChatGPT, Claude et Gemini existent en version gratuite. Un seul suffit pour commencer.")}</p><h3>Les 3 réflexes</h3>{points([("Demander", "Tu expliques ta situation avec tes mots, et tu dis ce que tu veux obtenir."), ("Vérifier", "Tu relis les dates, les montants et les noms sur le vrai document. C'est toi qui décides."), ("Protéger", "Tu ne donnes ni mot de passe, ni code, ni numéro de carte ou de sécurité sociale.")])}</section>"""
+for n in FAM['fiches']:
+    f = FICHES[n]
+    corps += (f'<section><h2>{T(f["t"]).replace("rendez-vous", '<span class="nb">rendez-vous</span>')}</h2><p class="gd">{T(f["accroche"])}</p><h3>Ce que tu donnes</h3><p>{T(maj(f["donne"]))}</p><h3>{T("Ce que tu demandes")}</h3><p>{T("Recopie ce texte, et remplace ce qui est entre crochets.")}</p>'
+              + ''.join(f'<div class="dem">{H.escape(d["prompt"], quote=False)}</div>' for d in f['demander'])
+              + f'<h3>Ce que tu vérifies</h3><p>{T(maj(f["verifier"]))}</p><h3>Ce que tu protèges</h3><p>{T(maj(f["proteger"]))}</p></section>')
+corps += f'<section><h2>{T(VOIX["titre"])}</h2><p>{T(VOIX["intro"])}</p>{points([(p["t"], p["d"]) for p in VOIX["points"]])}</section>'
+ecris(FAM['fichier'], f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>L\'IA après 60 ans · Isaxio Lab</title>{POLICES}{GUIDE}</head><body>{corps}</body></html>')
+travaux.append(dict(html=FAM['fichier'], out=FAM['fichier'] + '.pdf', type='pdf', marges=dict(top='12mm', right='18mm', bottom='12mm', left='18mm')))
+
 json.dump(travaux, open(R + '/_fabrique/travaux.json', 'w'), indent=1)
 print(len(travaux), 'travaux prêts dans _fabrique/')

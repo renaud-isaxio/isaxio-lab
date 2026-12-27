@@ -123,7 +123,7 @@ def fabrique(R, K, ecris, par_id, CFG, PRIX, FL, rc):
     # ───────── pages merci (après un paiement Stripe), une seule étape suivante chacune
     rm = "../../"   # les pages merci sont à deux niveaux
     def merci(chemin, titre, phrase, suite="", acces=""):
-        ecris(chemin, titre + " · Isaxio Lab", phrase, f'''
+        ecris(chemin, titre.replace("[", "").replace("]", "").rstrip(". ") + " · " + {"cours": "ton cours", "coaching": "ton coaching", "programme": "4 semaines", "cadeau": "ta carte cadeau"}[chemin.strip("/").split("/")[-1]] + " · Isaxio Lab", phrase, f'''
   <section class="page o-couv merci-p" data-bloc>
     {V.etiquette("Merci")}
     <h1 class="titre" data-m>{V.surligne(typo(titre))}</h1>

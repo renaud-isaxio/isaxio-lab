@@ -16,14 +16,14 @@ def tete(racine, menu, marque_lien):
     ico = lambda d: f'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
     trois = ico('<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>')   # Lucide « menu »
     croix = ico('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>')                    # Lucide « x »
-    # sous 768 px : bouton à trois traits et panneau plein écran (menu-mobile.js), le menu d'ordinateur ne change pas
+    # sous 1100 px : bouton à trois traits et panneau plein écran (menu-mobile.js), le menu d'ordinateur ne change pas
     panneau = (f'<div class="menu-p" id="menu-p" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="menu-h page">'
                f'<a class="marque" href="{marque_lien}">Isaxio Lab</a><button class="menu-f" type="button" aria-label="Fermer le menu">{croix}</button></div>'
                f'<nav class="page" aria-label="Menu principal">{liens}</nav>'
                f'<div class="page menu-bas"><a class="btn clair" href="{racine}ia-au-quotidien/#resa" data-umami-event="menu-mobile-cours">Je choisis mon mercredi <span aria-hidden="true">→</span></a></div></div>')
     return V.bandeau(racine, DATES) + f'''<header class="tete"><div class="page"><div class="filets"><div class="ligne"><a class="marque" href="{marque_lien}">Isaxio Lab</a><nav aria-label="Menu">{liens}</nav><button class="menu-b" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-p">{trois}</button></div></div><div class="frise" aria-hidden="true"><u></u><s></s></div></div></header>{panneau}<script src="{racine}menu-mobile.js"></script>'''
 def pied(racine):
-    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine or './'}">Accueil</a><a href="{racine}quiz/">Le diagnostic gratuit</a><a href="{racine}kits/">Les kits</a><a href="{racine}kits/retrouver/">Retrouver mes kits</a><a href="{racine}gratuit/">Gratuit</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="{racine}programme/">Le programme 4 semaines</a><a href="{racine}cercle/" data-umami-event="pied-cercle">Le Cercle</a><a href="https://isaxiolab.substack.com/" target="_blank" rel="noopener" data-umami-event="pied-substack">La lettre du jeudi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="{racine}cgv/">CGV</a></nav></div></footer>''' + V.script_dates(REGLES_DATES) + f'<script defer src="{racine}vente.js"></script>'
+    return f'''<footer class="pied page"><div class="frise" aria-hidden="true" style="--lu:1"><u></u><s></s></div><div class="l"><img src="{racine}media/isaxio-logo-fonce-fond-clair.svg" alt="Isaxio" width="92" height="20"><nav aria-label="Pied de page"><a href="{racine or './'}">Accueil</a><a href="{racine}quiz/">Le diagnostic gratuit</a><a href="{racine}kits/">Les kits</a><a href="{racine}kits/retrouver/">Retrouver mes kits</a><a href="{racine}gratuit/">Gratuit</a><a href="{racine}famille/" data-umami-event="pied-famille">Pour mes parents</a><a href="{racine}ia-au-quotidien/">Le cours du mercredi midi</a><a href="{racine}programme/">Le programme 4 semaines</a><a href="{racine}cercle/" data-umami-event="pied-cercle">Le Cercle</a><a href="https://isaxiolab.substack.com/" target="_blank" rel="noopener" data-umami-event="pied-substack">La lettre du jeudi</a><a href="https://www.instagram.com/isaxio.lab/" target="_blank" rel="noopener">Instagram</a><a href="https://axio-assistant.com/" data-umami-event="pied-axio">Axio, notre assistant IA</a><a href="{racine}ia-au-quotidien/mentions-legales/">Mentions légales</a><a href="{racine}cgv/">CGV</a></nav></div></footer>''' + V.script_dates(REGLES_DATES) + f'<script defer src="{racine}vente.js"></script>'
 def haut(racine, titre, desc, url, css, extra=""):
     return f'''<!doctype html>
 <html lang="fr">
@@ -215,7 +215,8 @@ FAQ_ACC = [
 if CFG.get("GARANTIE"):   # seulement après « garantie validée » (et la garantie écrite dans les CGV)
     FAQ_ACC.append(("Et si le cours ne me plaît pas ?", "Satisfait ou remboursé. " + V.GARANTIE))
 SCAN_R = f"""Par le scan offert : 15 minutes sur ta journée, pour voir où l'IA te ferait gagner du temps. Tout est sur <a href="pro/" data-umami-event="faq-pro">la page pour les pros</a>."""
-faq_acc = "".join(f'<details data-m><summary>{K.T(q)}</summary><p>{K.T(r) if r else SCAN_R}</p></details>' for q, r in FAQ_ACC)
+LIENS_R = {"C'est pour mes parents, ça marche ?": ' <a href="famille/" data-umami-event="faq-famille">Tout ce qui existe pour eux est ici</a>.'}
+faq_acc = "".join(f'<details data-m><summary>{K.T(q)}</summary><p>{(K.T(r) if r else SCAN_R) + LIENS_R.get(q, "")}</p></details>' for q, r in FAQ_ACC)
 PAIRES = [("L'IA va finir par prendre mon travail.", "J'ai regardé ma journée. Elle me fait gagner une heure sur les mails, pas mon poste."),
           ("Je ne sais même pas quoi lui demander.", "Je lui donne du contexte, et ses réponses sont enfin utiles."),
           ("Ma mère a reçu un appel avec la voix de mon frère.", "On a un mot de passe familial. Elle raccroche et elle rappelle.")]
@@ -300,7 +301,7 @@ tete("", K.menu(""), "./") + f'''
     <h2 class="t2" data-m>Le temps que l'IA peut <mark class="sl">te rendre</mark></h2>
     {SIMU}
   </section>
-{K.accueil_formules(OFFRES, FL, PRIX, CFG)}{K.accueil_gratuit(OFFRES, FL, CFG)}
+{K.accueil_formules(OFFRES, FL, PRIX, CFG)}{K.FM.accueil(K, FL, _pg)}{K.accueil_gratuit(OFFRES, FL, CFG)}
   <section class="page bloc" id="nous" data-bloc>
     {V.etiquette("Qui on est")}
     <div class="pourquoi">

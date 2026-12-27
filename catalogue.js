@@ -8,6 +8,9 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       err.hidden = true;
+      if (f.hasAttribute('data-apercu-seul')) { // formulaire pas encore branché : rien ne part
+        merci.className += ' fx-apercu'; merci.textContent = "Aperçu : ce formulaire n'est pas encore branché. Rien n'a été envoyé."; merci.hidden = false; merci.focus(); return;
+      }
       var d = {};
       new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
       function fin() {

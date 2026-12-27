@@ -1,4 +1,4 @@
-// Isaxio Lab : menu mobile (sous 768 px). Bouton à trois traits, panneau plein écran, Échap pour fermer, focus gardé dans le panneau.
+// Isaxio Lab : menu mobile (sous 1100 px). Bouton à trois traits, panneau plein écran, Échap pour fermer, focus gardé dans le panneau.
 (function () {
   var d = document.documentElement, b = document.querySelector('.menu-b'), p = document.getElementById('menu-p');
   if (!b || !p) return;
@@ -21,6 +21,6 @@
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
     else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
-  var m = matchMedia('(min-width:768px)');
+  var m = matchMedia('(min-width:1100px)');
   (m.addEventListener ? m.addEventListener.bind(m, 'change') : m.addListener.bind(m))(function (x) { if (x.matches) fermer(false); });
 })();

@@ -28,6 +28,9 @@ const cas = {
   'lecture du contact en panne : inscription gardée': async () => { const r = await envoyer({ statut: 500 }); assert.deepEqual([r.statut, r.sequence], [200, 1]); },
   'prénom avec du HTML : neutralisé': async () => { const r = await envoyer(inscrit, { prenom: '<b>x</b>' }); assert.ok(!r.emails[0].html.includes('<b>')); },
 };
+for (const [source, lien] of [['gratuit-guide', /guide-ia-apres-60-ans\.pdf/], ['famille-cycle', /famille\/cycle\//], ['famille-webinaire', /famille\/webinaire\//]])
+  cas[source + ' : acceptée, le bon lien part'] = async () => { const r = await envoyer(inscrit, { source }); assert.equal(r.statut, 200); assert.match(r.emails[0].text, lien); };
+cas['source inconnue : refusée'] = async () => { assert.equal((await envoyer({ statut: 404 }, { source: 'famille-autre' })).statut, 400); };
 let rates = 0;
 for (const [nom, f] of Object.entries(cas)) try { await f(); console.log('ok   ', nom); } catch (e) { rates++; console.log('RATÉ ', nom, '·', e.message.split('\n')[0]); }
 process.exit(rates ? 1 : 0);

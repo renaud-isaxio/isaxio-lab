@@ -13,6 +13,10 @@ def charge(R):
     D.clear(); FICHES.clear()
     D.update(json.load(open(R + "/_content/kits.json", encoding="utf-8")))
     FICHES.update(json.load(open(R + "/_content/kits-fiches-offertes.json", encoding="utf-8")))
+    for k in D["kits"]:   # fin d'un prix de lancement : le lien suivant prend le relais à la première fabrication après la date
+        l = k.get("lancement")
+        if l and l.get("lien_ensuite") and dt.date.today().isoformat() > l["fin"]:
+            k["prix"], k["lien_stripe"] = l["puis"], l["lien_ensuite"]
     for k in D["kits"]:   # un kit au modèle « 3 réflexes » a son propre fichier public : sommaire par catégorie et fiches offertes
         if k.get("fiches"):
             k["public"] = json.load(open(R + "/_content/" + k["fiches"], encoding="utf-8"))
@@ -230,7 +234,7 @@ def fabrique(R, K, ecris, offres, CFG, FL, SITE):
   </section>'''
 
     # ── /kits/
-    bientot = lambda k: f'<article class="boite carte bientot" data-gamme="{k["gamme"]}" data-m><p class="rub">Bientôt</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul></article>'
+    bientot = lambda k: f'<article class="boite carte bientot" data-gamme="{k["gamme"]}" data-m><p class="rub">Bientôt</p><h3>{T(k["nom"])}</h3><ul class="kit-ex">{"".join(f"<li>{T(e)}</li>" for e in k["exemples"])}</ul>' + (f'<div class="bas"><a class="btn clair" href="{rc}{k["page"].lstrip("/")}" data-umami-event="boutique-bientot-{k["id"]}">Ce qu’on prépare {FL}</a></div>'.replace("’", chr(39)) if k.get("page") else "") + "</article>"
     grille = "".join(carte_kit(K, k, rc, FL, "boutique") for k in kits) + "".join(bientot(k) for k in venir)
     vote = K.formulaire(CFG, rc, FL, "kits", "Je vote pour ce kit", "Merci {prenom}. Le kit le plus demandé sort en premier, et tu seras prévenu.", sans="Écris-moi son nom en privé.", classe_btn="btn",
                         choix={"nom": "kit", "legende": "Le kit que tu veux en premier", "options": [(k["id"], k["nom"]) for k in venir]})

@@ -1,0 +1,25 @@
+{
+ "_reperes": {"cycle.prix": "{{PRIX_CYCLE}}", "cycle.lien_stripe": "{{LIEN_STRIPE_CYCLE}}", "webinaire.date": "{{DATE_WEBINAIRE}}", "kit parents, dans kits.json": "{{PRIX}}", "prix membre fondateur du Cercle": "{{PRIX_FONDATEUR}}"},
+ "_lisez_moi": "L'entrée « famille » : /famille/, /famille/cycle/, /famille/webinaire/, /kits/proteger-tes-parents/ et le guide « L'IA après 60 ans » (fabriqués par _sources/famille.py). Rien d'indécis ne s'affiche. cycle.prix : null tant que Renaud ne l'a pas validé. cycle.lien_stripe : vide = bouton inactif. cycle.creneau, cycle.dates (AAAA-MM-JJTHH:MM) et cycle.places : vides = « annoncés à l'ouverture ». cycle.bon_cadeau : vide = on renvoie vers la carte cadeau, sinon l'adresse du bon dédié. webinaire.date : AAAA-MM-JJTHH:MM. webinaire.emails_prets : true quand la confirmation et le rappel (avec le lien Google Meet) sont en place. formulaires_branches : false = les nouveaux formulaires sont des aperçus qui n'envoient rien ; passer à true seulement après le déploiement du Worker (sources famille-cycle, famille-webinaire, gratuit-guide). pages_ouvertes : true quand le cycle et le webinaire peuvent entrer dans le plan du site.",
+ "formulaires_branches": false,
+ "pages_ouvertes": false,
+ "cycle": {
+  "prix": null,
+  "lien_stripe": "",
+  "creneau": "",
+  "dates": [],
+  "places": null,
+  "bon_cadeau": "",
+  "seances": [
+   {"titre": "Découvrir sans peur", "t": "Ce que l'IA sait faire, et ce qu'elle ne sait pas faire. On choisit un assistant, on lui parle à voix haute, et chacun pose sa première question."},
+   {"titre": "Rester proche des petits-enfants", "t": "Comprendre ce qu'ils font avec l'IA, inventer une histoire pour le soir, préparer une question à leur poser au prochain appel."},
+   {"titre": "Ne pas se faire avoir", "t": "La voix clonée, les faux SMS, les fausses vidéos. On s'entraîne à les repérer, et on prépare le mot de passe de la famille."},
+   {"titre": "Papiers, santé, voyages", "t": "Comprendre un courrier, préparer un rendez-vous chez le médecin, organiser un voyage. Et ce qu'on ne donne jamais à une IA."}
+  ]
+ },
+ "webinaire": {"date": "", "emails_prets": false},
+ "kit": {
+  "situations": ["La voix clonée au téléphone", "Les faux SMS", "Choisir un mot de code familial", "Installer un assistant simple sur leur téléphone", "Leur montrer la dictée vocale", "Comprendre un courrier de la caisse de retraite ou de la banque", "Repérer une fausse vidéo", "Que faire si c'est arrivé", "Partager des photos sans risque", "La conversation à avoir avec eux"]
+ },
+ "guide": {"fichier": "guide-ia-apres-60-ans", "fiches": [1, 21, 12]}
+}

@@ -8,7 +8,7 @@ fichiers = subprocess.run(['git', '-C', R, 'ls-files', '-co', '--exclude-standar
 fichiers = [f for f in fichiers if f and os.path.exists(os.path.join(R, f))]
 fichiers = [f for f in fichiers if not f.startswith('_archives/')]   # archives (le manifeste) : hors du site publié, non contrôlées
 textes = [f for f in fichiers if re.search(r'\.(html|json|js|css|py|mjs|md|xml|svg|txt)$', f) or f == 'CNAME']
-NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|manifeste|quiz|kits|seance|coaching|programme|cercle|merci|cadeau|dirigeants|equipes|cohorte|soiree|boutique|cgv|pro|atelier)/|_content/|catalogue\.|media/ressources/|sitemap)')
+NOUVEAU = re.compile(r'^(index\.html|vente\.|(gratuit|regles|manifeste|quiz|kits|seance|coaching|programme|cercle|merci|cadeau|dirigeants|equipes|cohorte|soiree|boutique|cgv|pro|atelier|famille)/|_content/|catalogue\.|media/ressources/|sitemap)')
 offres = json.load(open(R + '/_content/offres.json', encoding='utf-8'))['offres']
 CFG = json.load(open(R + '/_content/config.json', encoding='utf-8'))
 drafts = sorted({o['page'].split('#')[0] for o in offres if o['statut'] == 'draft' and o.get('page') and not o['page'].startswith('/gratuit')})
@@ -28,7 +28,9 @@ _kp = [k['prix'] for k in KT.du_pack()]
 KITS_PRIX = {str(x) for x in _kp + [KT.lancement_actif(k)['puis'] for k in KT.D['kits'] if KT.lancement_actif(k)] + [k['prix'] for k in KT.D['kits'] if k['prix'] and k.get('hors_pack')] + [KT.D['pack']['prix'], sum(_kp), sum(_kp) - KT.D['pack']['prix']]}   # prix des kits, total séparé, économie du pack
 EXEMPLES = {'7', '95'} | {re.sub(r'\D', '', m) for f in KT.FICHES.values() for m in re.findall(r'(\d[\d ]*)(?:,\d+)?\s*€', f['avant'] + f['situation'] + f['apres'])}   # montants inventés des fiches offertes
 CERCLE = {re.sub(r'\D', '', x) for fo in par_id['cercle']['formules'] for x in re.findall(r'\d[\d  ]*\s?€', fo['prix'])}
-PUBLICS = AFFICHES | CERCLE | {'0'}
+import famille as FM
+FM.charge(R)
+PUBLICS = AFFICHES | CERCLE | {'0'} | ({str(FM.D['cycle']['prix'])} if FM.ouvert() else set())   # cycle famille : son prix, seulement avec son lien
 pages_html = [f for f in textes if f.endswith('.html') and not f.startswith(('_', '.'))]
 prix = {}
 for f in pages_html:
@@ -98,7 +100,8 @@ dis('id="charte"' not in open(R + '/gratuit/index.html', encoding='utf-8').read(
 for f in sorted(x for x in fichiers if x.endswith('.pdf')):
     b = open(os.path.join(R, f), 'rb').read()
     n = len(re.findall(rb'/Type\s*/Page\b(?!s)', b))
-    dis(b[:5] == b'%PDF-' and n == 1 and b.rstrip().endswith(b'%%EOF'), f'{f} : PDF valide, {n} page, {len(b)//1024} Ko')
+    longs = n > 1 if 'guide-ia-apres-60-ans' in f else n == 1   # le guide en gros caractères a plusieurs pages
+    dis(b[:5] == b'%PDF-' and longs and b.rstrip().endswith(b'%%EOF'), f'{f} : PDF valide, {n} page, {len(b)//1024} Ko')
 attendus = [f'checklist-{c}.pdf' for c in ('donnees', 'voix', 'jouet')] + [f'fiche-profil-{p}.pdf' for p in ('inquiet', 'curieux', 'deborde', 'accro')] + \
     [f'checklist-{c}-carrousel-{i}.png' for c in ('donnees', 'voix', 'jouet') for i in range(1, 6)] + [f'quiz-profil-{p}.png' for p in ('inquiet', 'curieux', 'deborde', 'accro')]
 manque = [a for a in attendus if not os.path.exists(f'{R}/media/ressources/{a}')]
@@ -154,7 +157,7 @@ def cible(h):
     if h.startswith('mailto:'): h = 'écrire : ' + re.sub(r'.*subject=([^&]*).*', r'\1', h)
     if 'scan' in h.lower(): return 'le scan offert'   # la section #scan et sa réservation : une seule action
     return re.sub(r'^(\.\./)+', '/', h)
-for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits', 'kits/papiers-et-courriers', 'kits/devoirs-et-enfants', 'kits/budget-familial', 'kits/50-taches', 'kits/merci', 'kits/retrouver'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
+for p in ['', 'pro', 'voix-clonee', 'donnees', 'enfants', 'programme', 'coaching', 'cadeau', 'dirigeants', 'equipes', 'cercle', 'gratuit', 'kits', 'kits/papiers-et-courriers', 'kits/devoirs-et-enfants', 'kits/budget-familial', 'kits/50-taches', 'kits/merci', 'kits/retrouver', 'kits/proteger-tes-parents', 'famille', 'famille/cycle', 'famille/webinaire'] + [f'merci/{m}' for m in ('cours', 'programme', 'coaching', 'cadeau')]:
     doc = open(f'{R}/{p}/index.html' if p else f'{R}/index.html', encoding='utf-8').read()
     corps = re.search(r'<main.*?</main>', doc, re.S).group(0) + ''.join(re.findall(r'<aside class="barre-mob.*?</aside>', doc, re.S))
     corps = re.sub(r'<section class="page bloc" id="(formules|offres-pro)".*?</section>', '', corps, flags=re.S)   # les cartes de formules ont chacune leur bouton
@@ -182,8 +185,24 @@ bloquants = ['lien Stripe manquant : ' + n for n in KT.manquants()]
 bloquants += ['prix pas encore décidé ({{PRIX}} affiché) : ' + n for n in KT.sans_prix()]
 reperes = [f for f in pages_html if '{{' in open(os.path.join(R, f), encoding='utf-8').read()]
 dis(bool(KT.sans_prix()) or not reperes, 'aucun repère {{…}} oublié dans une page' + (' → ' + ', '.join(reperes) if reperes else ''))
+# 9. l'entrée « famille » : rien d'indécis ne s'affiche, rien ne se paie, rien ne part sans accord
+_cy = open(R + '/famille/cycle/index.html', encoding='utf-8').read()
+_kp2 = open(R + '/kits/proteger-tes-parents/index.html', encoding='utf-8').read()
+dis(bool(FM.D['cycle']['prix'] and FM.D['cycle']['lien_stripe']) or 'buy.stripe.com' not in re.search(r'<main.*?</main>', _cy, re.S).group(0), 'cycle famille : aucun lien de paiement tant que le prix et le lien ne sont pas décidés')
+dis(bool(FM.D['cycle']['prix']) or not re.search(r'\d\s*€', re.sub(r'carte cadeau · \d+\s*€', '', visible(re.search(r'<main.*?</main>', _cy, re.S).group(0)))), 'cycle famille : aucun prix du cycle affiché avant validation')
+dis('buy.stripe.com' not in re.search(r'<main.*?</main>', _kp2, re.S).group(0) and '€' not in visible(re.search(r'<main.*?</main>', _kp2, re.S).group(0)), 'kit parents : ni prix ni achat tant qu\'il est « Bientôt »')
+_ap = [p for p in ('famille', 'famille/cycle', 'famille/webinaire') if '<form' in open(f'{R}/{p}/index.html', encoding='utf-8').read() and ('data-apercu-seul' in open(f'{R}/{p}/index.html', encoding='utf-8').read()) == FM.D['formulaires_branches']]
+dis(not _ap, 'famille : formulaires conformes au réglage formulaires_branches')
+dis(os.path.exists(f"{R}/media/ressources/{FM.D['guide']['fichier']}.pdf"), 'le guide « L\'IA après 60 ans » est là')
+for x in FM.en_attente(): print('   en attente de Renaud :', x)
 toml = open(R + '/_serveur/wrangler.toml', encoding='utf-8').read()
 bloquants += [f'{v} vide dans wrangler.toml (paiement non livré)' for v in ('LIEN_KIT_PAPIERS', 'LIEN_KIT_DEVOIRS', 'LIEN_KIT_BUDGET', 'LIEN_PACK_KITS', 'LIEN_KIT_TACHES') if re.search(v + r'\s*=\s*""', toml)] + (['base D1 pas encore créée (wrangler.toml)'] if 'A-REMPLIR' in toml else [])
+if FM.D['cycle']['lien_stripe'] and not re.search(r'LIEN_CYCLE\s*=\s*"plink_', toml): bloquants.append('cycle famille payable, mais le Worker ne le reconnaît pas (LIEN_CYCLE et email de confirmation à ajouter)')
+if FM.D['cycle']['bon_cadeau'] and not re.search(r'LIEN_BON_CYCLE\s*=\s*"plink_', toml): bloquants.append('bon cadeau du cycle payable, mais le Worker ne le reconnaît pas (LIEN_BON_CYCLE et email à ajouter)')
+if FM.D['cycle']['bon_cadeau'] and not FM.D['cycle']['prix']: bloquants.append('bon cadeau du cycle rempli sans prix du cycle')
+if FM.D['webinaire']['date'] and not FM.D['webinaire']['emails_prets']: bloquants.append('webinaire daté, mais confirmation et rappel avec le lien Google Meet pas en place (webinaire.emails_prets)')
+for d in FM.passees(): bloquants.append(f'date passée dans _content/famille.json : {d}')
+if not FM.D['formulaires_branches']: bloquants.append('formulaires famille en aperçu : déployer le Worker, puis formulaires_branches à true (_content/famille.json)')
 for x in bloquants: print('⛔ avant la mise en ligne :', x)
 if bloquants and '--branche' not in sys.argv: ko += len(bloquants)
 print(f'{ko} échec(s)' if ko else 'contrôles : tout est bon'); sys.exit(1 if ko else 0)

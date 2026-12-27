@@ -7,7 +7,8 @@
 
 const ORIGINE = 'https://lab.isaxio.com';
 const SITE = 'https://lab.isaxio.com/media/ressources/';
-const SOURCES = ['quiz', 'kits', 'kits-fiche', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte', 'cercle', 'atelier'];
+const SOURCES = ['quiz', 'kits', 'kits-fiche', 'gratuit-donnees', 'gratuit-voix', 'gratuit-jouet', 'gratuit-charte', 'cercle', 'atelier',
+  'gratuit-guide', 'famille-cycle', 'famille-webinaire']; // entrée « famille » (27/12/2026) : à déployer avant de passer formulaires_branches à true dans _content/famille.json
 const FORMULES = { essentiel: 'Essentiel', pro: 'Pro' }; // le Cercle Isaxio (liste d'attente des membres fondateurs)
 const PROFILS = { inquiet: "L'inquiet", curieux: 'Le curieux', deborde: 'Le débordé', accro: "L'accro" };
 const KITS = { parents: 'Protéger tes parents', entretien: 'CV, LinkedIn et entretien sans mentir', mails: 'Boîte mail zen', artisans: "L'IA pour les artisans et le bâtiment",
@@ -31,6 +32,9 @@ function ressource(d) {
     case 'gratuit-voix': return { lien: SITE + 'checklist-voix.pdf', nom: 'les 5 réflexes contre la voix clonée' };
     case 'gratuit-jouet': return { lien: SITE + 'checklist-jouet.pdf', nom: 'la checklist jouet' };
     case 'gratuit-charte': return { lien: SITE + 'charte-ia-equipe-modele.pdf', nom: "le modèle de charte d'équipe" };
+    case 'gratuit-guide': return { lien: SITE + 'guide-ia-apres-60-ans.pdf', nom: 'le guide « L\'IA après 60 ans »' };
+    case 'famille-cycle': return { lien: 'https://lab.isaxio.com/famille/cycle/', nom: 'ta place sur la liste du cycle « L\'IA en famille »' };
+    case 'famille-webinaire': return { lien: 'https://lab.isaxio.com/famille/webinaire/', nom: 'ta place sur la liste du webinaire gratuit « L\'IA en famille »' };
     case 'atelier': return { lien: 'https://lab.isaxio.com/atelier/', nom: "ta place sur la liste de l'atelier gratuit" };
     case 'cercle': return { lien: 'https://lab.isaxio.com/cercle/', nom: 'ta place sur la liste des membres fondateurs du Cercle Isaxio (' + (FORMULES[d.formule] || 'formule à choisir') + ')' };
     case 'kits-fiche': return { lien: 'https://lab.isaxio.com/kits/fiche-offerte/', nom: 'ta fiche gratuite « Écrire un mail délicat »' };
